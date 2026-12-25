@@ -23,6 +23,7 @@ export const TARGET_SERVERS_POOL: TargetServerItem[] = [
 
 export interface LoadBalancersVisualState {
   currentStepIndex: number;
+  view: "algorithms" | "l4-vs-l7" | "health";
   algorithm: LoadBalancingAlgorithm;
   layerMode: "layer4" | "layer7";
   routedServerId: number;
@@ -65,6 +66,7 @@ export const loadBalancersLesson: Lesson = {
       },
       visualState: {
         currentStepIndex: 0,
+        view: "algorithms",
         algorithm: "round-robin",
         layerMode: "layer7",
         routedServerId: 1,
@@ -83,6 +85,7 @@ export const loadBalancersLesson: Lesson = {
       },
       visualState: {
         currentStepIndex: 1,
+        view: "algorithms",
         algorithm: "least-connections",
         layerMode: "layer7",
         routedServerId: 3,
@@ -101,6 +104,7 @@ export const loadBalancersLesson: Lesson = {
       },
       visualState: {
         currentStepIndex: 2,
+        view: "l4-vs-l7",
         algorithm: "round-robin",
         layerMode: "layer7",
         routedServerId: 2,
@@ -119,6 +123,7 @@ export const loadBalancersLesson: Lesson = {
       },
       visualState: {
         currentStepIndex: 3,
+        view: "health",
         algorithm: "round-robin",
         layerMode: "layer7",
         routedServerId: 4,

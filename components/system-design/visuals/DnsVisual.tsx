@@ -124,7 +124,7 @@ export default function DnsVisual({ visualState, accentHex }: DnsVisualProps) {
 
   return (
     <div
-      className="relative w-full h-full flex flex-col items-center justify-between p-6 select-none overflow-hidden"
+      className="relative w-full h-full flex flex-col items-center justify-between p-4 @xl:p-6 select-none overflow-x-hidden overflow-y-auto"
       style={{ backgroundColor: "var(--sd-bg)" }}
     >
       {/* Background grid */}
@@ -138,7 +138,7 @@ export default function DnsVisual({ visualState, accentHex }: DnsVisualProps) {
       />
 
       {/* Top Banner — Target domain and resolved IP */}
-      <div className="z-10 flex items-center justify-between w-full max-w-4xl bg-[#111111] border border-white/10 rounded-xl px-5 py-3 text-xs shadow-lg">
+      <div className="z-10 flex flex-wrap items-center justify-between gap-2 w-full max-w-4xl bg-[#111111] border border-white/10 rounded-xl px-5 py-3 text-xs shadow-lg">
         <div className="flex items-center gap-3 font-mono">
           <span className="text-zinc-400">Target:</span>
           <span className="px-2.5 py-1 rounded bg-amber-400/10 border border-amber-400/30 text-amber-400 font-bold">
@@ -168,7 +168,7 @@ export default function DnsVisual({ visualState, accentHex }: DnsVisualProps) {
       </div>
 
       {/* ── CENTER STAGE: Clean Visual Diagram with directional arrows ───────── */}
-      <div className="relative flex-1 w-full max-w-5xl flex items-center justify-between gap-2 my-4 px-2">
+      <div className="relative flex-1 w-full max-w-5xl grid grid-cols-3 content-center gap-2 @3xl:flex @3xl:items-center @3xl:justify-between my-4 @3xl:px-2">
         {NODES.map((node, index) => {
           const isActive =
             (node.id === activeNodeId) ||
@@ -192,7 +192,7 @@ export default function DnsVisual({ visualState, accentHex }: DnsVisualProps) {
             <div key={node.id} className="relative flex-1 flex flex-col items-center">
               {/* Connecting Line & Arrow to next node */}
               {index < NODES.length - 1 && (
-                <div className="absolute top-10 left-1/2 w-full flex items-center z-0 px-2 pointer-events-none">
+                <div className="absolute top-10 left-1/2 w-full hidden @3xl:flex items-center z-0 px-2 pointer-events-none">
                   {/* Line */}
                   <div className="flex-1 h-0.5 bg-zinc-800 relative">
                     {/* Active packet animation */}
@@ -221,7 +221,7 @@ export default function DnsVisual({ visualState, accentHex }: DnsVisualProps) {
                 whileTap={{ scale: 0.96 }}
                 onMouseEnter={() => setHoveredNodeId(node.id)}
                 onMouseLeave={() => setHoveredNodeId(null)}
-                className={`z-10 flex flex-col items-center gap-2 p-4 rounded-2xl border w-full max-w-[155px] text-center transition-all ${
+                className={`z-10 flex flex-col items-center gap-2 p-2 @xl:p-4 rounded-2xl border w-full max-w-[155px] text-center transition-all ${
                   isActive
                     ? "bg-[#18181b] border-amber-400 shadow-2xl shadow-amber-400/25 ring-2 ring-amber-400/30"
                     : isInspected
@@ -247,9 +247,9 @@ export default function DnsVisual({ visualState, accentHex }: DnsVisualProps) {
                 </div>
 
                 {/* Node Title & Subtitle */}
-                <div>
+                <div className="w-full min-w-0">
                   <p
-                    className="text-xs font-bold transition-colors truncate max-w-[130px]"
+                    className="text-xs font-bold transition-colors @3xl:truncate @3xl:max-w-[130px]"
                     style={{ color: isActive ? "#fbbf24" : "var(--sd-text)" }}
                   >
                     {node.title}
@@ -285,7 +285,7 @@ export default function DnsVisual({ visualState, accentHex }: DnsVisualProps) {
             exit={{ opacity: 0, y: 10 }}
             className="z-20 w-full max-w-2xl bg-[#121214] border border-amber-400/40 rounded-xl p-3.5 text-xs flex flex-col gap-1 shadow-2xl backdrop-blur-md"
           >
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="font-bold text-amber-400 flex items-center gap-2">
                 <span>🔍</span> {inspectedNode.title} [{inspectedNode.sub}]
               </span>

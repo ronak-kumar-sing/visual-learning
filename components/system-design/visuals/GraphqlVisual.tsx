@@ -1,11 +1,11 @@
 "use client";
 
-import { useState } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import {
   USER_SCHEMA_FIELDS,
   type GraphqlVisualState,
 } from "@/lib/system-design/lessons/web-apis/graphql";
+import { useStepState } from "@/hooks/useStepState";
 
 interface GraphqlVisualProps {
   visualState: GraphqlVisualState;
@@ -101,12 +101,8 @@ function GraphqlDbCard({ active }: { active?: boolean }) {
 
 export default function GraphqlVisual({ visualState, accentHex }: GraphqlVisualProps) {
   const reduced = useReducedMotion() ?? false;
-  const [tabMode, setTabMode] = useState<"builder" | "comparison" | "operations">("builder");
-  const [activeFields, setActiveFields] = useState<string[]>(
-    visualState.selectedFields && visualState.selectedFields.length > 0
-      ? visualState.selectedFields
-      : ["id", "name"]
-  );
+  const [tabMode, setTabMode] = useStepState(visualState, (s): "builder" | "comparison" | "operations" => s.operationType === "mutation" ? "operations" : "builder");
+  const [activeFields, setActiveFields] = useStepState(visualState, (s) => s.selectedFields);
 
   const toggleField = (id: string) => {
     setActiveFields((prev) =>
@@ -137,7 +133,7 @@ export default function GraphqlVisual({ visualState, accentHex }: GraphqlVisualP
       />
 
       {/* ── HEADER BANNER ─────────────────────────────────────────────────── */}
-      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-fuchsia-400/30 rounded-2xl px-5 py-2.5 flex flex-col md:flex-row items-center justify-between gap-3 shadow-xl">
+      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-fuchsia-400/30 rounded-2xl px-5 py-2.5 flex flex-col @3xl:flex-row @3xl:flex-wrap items-center justify-between gap-3 shadow-xl">
         <div>
           <h2 className="text-base font-bold text-fuchsia-400 font-mono tracking-wide flex items-center gap-2">
             <span>⚡</span> GraphQL Architecture &amp; Precision Fetching
@@ -148,7 +144,7 @@ export default function GraphqlVisual({ visualState, accentHex }: GraphqlVisualP
         </div>
 
         {/* View Mode Switcher */}
-        <div className="join bg-[#18181b] border border-white/10 p-0.5 rounded-lg">
+        <div className="join flex-wrap justify-center max-w-full bg-[#18181b] border border-white/10 p-0.5 rounded-lg">
           <button
             className={`join-item btn btn-xs font-mono ${
               tabMode === "builder"
@@ -213,7 +209,7 @@ export default function GraphqlVisual({ visualState, accentHex }: GraphqlVisualP
           </div>
 
           {/* Center Stage Diagram with Live Query and Response */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-3 p-4 bg-[#18181b] border border-white/10 rounded-xl">
+          <div className="grid grid-cols-1 @3xl:grid-cols-3 gap-3 p-4 bg-[#18181b] border border-white/10 rounded-xl">
             {/* Left: Client Query AST */}
             <div className="flex flex-col gap-1.5">
               <span className="text-[11px] font-mono font-bold text-fuchsia-400">
@@ -265,7 +261,7 @@ ${activeFields.map((f) => `    ${f}`).join("\n")}
 
       {/* ── MODE 2: REST VS GRAPHQL COMPARISON ────────────────────────────── */}
       {tabMode === "comparison" && (
-        <div className="z-10 w-full max-w-5xl grid grid-cols-1 md:grid-cols-2 gap-4 font-mono text-xs">
+        <div className="z-10 w-full max-w-5xl grid grid-cols-1 @3xl:grid-cols-2 gap-4 font-mono text-xs">
           {/* REST Card */}
           <div className="bg-[#121214] border border-red-500/30 rounded-2xl p-4 space-y-3 shadow-lg">
             <div className="flex items-center justify-between">
@@ -308,7 +304,7 @@ ${activeFields.map((f) => `    ${f}`).join("\n")}
 
       {/* ── MODE 3: OPERATIONS MATRIX ─────────────────────────────────────── */}
       {tabMode === "operations" && (
-        <div className="z-10 w-full max-w-5xl grid grid-cols-1 md:grid-cols-3 gap-3 font-mono text-xs">
+        <div className="z-10 w-full max-w-5xl grid grid-cols-1 @3xl:grid-cols-3 gap-3 font-mono text-xs">
           <div className="bg-[#121214] border border-fuchsia-400/30 rounded-xl p-3.5 space-y-2">
             <span className="badge badge-xs badge-secondary font-bold">1. Queries (Reads)</span>
             <p className="font-bold text-fuchsia-400 text-xs">Fetch Data Precision</p>
@@ -355,7 +351,7 @@ ${activeFields.map((f) => `    ${f}`).join("\n")}
       )}
 
       {/* ── BOTTOM QUICK DIFFERENCE BAR ────────────────────────────────────── */}
-      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-xl p-3 grid grid-cols-1 md:grid-cols-2 gap-3 text-xs font-mono">
+      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-xl p-3 grid grid-cols-1 @3xl:grid-cols-2 gap-3 text-xs font-mono">
         <div className="bg-[#18181b] border border-fuchsia-400/30 p-2.5 rounded-lg flex items-center gap-2.5">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e879f9" strokeWidth="2">
             <polygon points="12,2 22,8 22,16 12,22 2,16 2,8" />

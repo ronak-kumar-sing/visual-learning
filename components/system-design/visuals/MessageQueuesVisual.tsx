@@ -7,6 +7,7 @@ import {
   type QueueEngine,
   type MessageQueuesVisualState,
 } from "@/lib/system-design/lessons/reliability/message-queues";
+import { useStepState } from "@/hooks/useStepState";
 
 interface MessageQueuesVisualProps {
   visualState: MessageQueuesVisualState;
@@ -18,9 +19,9 @@ export default function MessageQueuesVisual({
   accentHex,
 }: MessageQueuesVisualProps) {
   const reduced = useReducedMotion() ?? false;
-  const [tabMode, setTabMode] = useState<"simulator" | "matrix" | "dlq">("simulator");
-  const [engine, setEngine] = useState<QueueEngine>(visualState.selectedEngine || "kafka");
-  const [queueCount, setQueueCount] = useState<number>(visualState.queueDepth || 4);
+  const [tabMode, setTabMode] = useStepState(visualState, (s) => s.view);
+  const [engine, setEngine] = useStepState(visualState, (s) => s.selectedEngine);
+  const [queueCount, setQueueCount] = useStepState(visualState, (s) => s.queueDepth);
   const [processedCount, setProcessedCount] = useState<number>(142);
 
   const handleProduceTask = () => {
@@ -50,7 +51,7 @@ export default function MessageQueuesVisual({
       />
 
       {/* ── HEADER BANNER ─────────────────────────────────────────────────── */}
-      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-yellow-400/30 rounded-2xl px-5 py-2.5 flex flex-col md:flex-row items-center justify-between gap-3 shadow-xl">
+      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-yellow-400/30 rounded-2xl px-5 py-2.5 flex flex-col @3xl:flex-row @3xl:flex-wrap items-center justify-between gap-3 shadow-xl">
         <div>
           <h2 className="text-base font-bold text-yellow-400 font-mono tracking-wide flex items-center gap-2">
             <span>📨</span> Message Queues &amp; Asynchronous Decoupling
@@ -61,7 +62,7 @@ export default function MessageQueuesVisual({
         </div>
 
         {/* Mode Switcher */}
-        <div className="join bg-[#18181b] border border-white/10 p-0.5 rounded-lg">
+        <div className="join flex-wrap justify-center max-w-full bg-[#18181b] border border-white/10 p-0.5 rounded-lg">
           <button
             className={`join-item btn btn-xs font-mono ${
               tabMode === "simulator"
@@ -99,7 +100,7 @@ export default function MessageQueuesVisual({
       {tabMode === "simulator" && (
         <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-2xl p-4 flex flex-col gap-4 shadow-xl font-mono text-xs">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-2">
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <span className="text-zinc-300 font-bold">Interactive Stream Controls:</span>
               <button
                 onClick={handleProduceTask}
@@ -123,7 +124,7 @@ export default function MessageQueuesVisual({
           </div>
 
           {/* 3 Main Nodes: Producer ➔ Queue Buffer ➔ Worker Pool */}
-          <div className="relative flex flex-col md:flex-row items-center justify-between gap-6 p-4 bg-[#18181b] border border-white/10 rounded-xl">
+          <div className="relative flex flex-col @3xl:flex-row items-center justify-between gap-6 p-4 bg-[#18181b] border border-white/10 rounded-xl">
             {/* Producer Node */}
             <div className="p-3.5 rounded-xl border border-white/10 bg-[#161616] flex flex-col items-center gap-1.5 min-w-[130px] text-center shadow">
               <svg width="36" height="30" viewBox="0 0 44 30" fill="none">
@@ -261,7 +262,7 @@ export default function MessageQueuesVisual({
       )}
 
       {/* ── BOTTOM QUICK DIFFERENCE BAR ────────────────────────────────────── */}
-      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-xl p-3 grid grid-cols-1 md:grid-cols-2 gap-3 text-xs font-mono">
+      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-xl p-3 grid grid-cols-1 @3xl:grid-cols-2 gap-3 text-xs font-mono">
         <div className="bg-[#18181b] border border-yellow-400/30 p-2.5 rounded-lg flex items-center gap-2.5">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#facc15" strokeWidth="2">
             <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />

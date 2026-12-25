@@ -1,15 +1,21 @@
 "use client";
 
-import { useState } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import {
   CAP_SYSTEM_PROFILES,
   type CapTheoremVisualState,
 } from "@/lib/system-design/lessons/perf-consistency/cap-theorem";
+import { useStepState } from "@/hooks/useStepState";
 
 interface CapTheoremVisualProps {
   visualState: CapTheoremVisualState;
   accentHex: string;
+}
+
+function nodeBReply(partitioned: boolean, strategy: "CP" | "AP", fresh: number, stale: number) {
+  if (!partitioned) return `X = ${fresh} (Synced Fresh Value ✓)`;
+  if (strategy === "CP") return "HTTP 503 Service Unavailable (Consistency Quorum Failed)";
+  return `X = ${stale} (Local Read - 100% Available)`;
 }
 
 export default function CapTheoremVisual({
@@ -17,21 +23,20 @@ export default function CapTheoremVisual({
   accentHex,
 }: CapTheoremVisualProps) {
   const reduced = useReducedMotion() ?? false;
-  const [tabMode, setTabMode] = useState<"simulator" | "triangle" | "pacelc">("simulator");
-  const [isPartitioned, setIsPartitioned] = useState<boolean>(
-    visualState.networkPartitionActive ?? true
+  const [tabMode, setTabMode] = useStepState(visualState, (): "simulator" | "triangle" | "pacelc" => "simulator");
+  const [isPartitioned, setIsPartitioned] = useStepState(visualState, (s) => s.networkPartitionActive);
+  const [capStrategy, setCapStrategy] = useStepState(visualState, (s): "CP" | "AP" => s.selectedModel === "AP" ? "AP" : "CP");
+  // From step 3 on, the lesson has already queried Node B.
+  const [nodeBResponse, setNodeBResponse] = useStepState(visualState, (s) =>
+    s.currentStepIndex >= 2
+      ? nodeBReply(s.networkPartitionActive, s.selectedModel === "AP" ? "AP" : "CP", s.node1Val, s.node2Val)
+      : null,
   );
-  const [capStrategy, setCapStrategy] = useState<"CP" | "AP">("CP");
-  const [nodeBResponse, setNodeBResponse] = useState<string | null>(null);
+
+  const hasDiverged = visualState.node1Val !== visualState.node2Val;
 
   const handleQueryNodeB = () => {
-    if (!isPartitioned) {
-      setNodeBResponse("X = 10 (Synced Fresh Value ✓)");
-    } else if (capStrategy === "CP") {
-      setNodeBResponse("HTTP 503 Service Unavailable (Consistency Quorum Failed)");
-    } else {
-      setNodeBResponse("X = 5 (Stale Local Read - 100% Available)");
-    }
+    setNodeBResponse(nodeBReply(isPartitioned, capStrategy, visualState.node1Val, visualState.node2Val));
   };
 
   return (
@@ -50,7 +55,7 @@ export default function CapTheoremVisual({
       />
 
       {/* ── HEADER BANNER ─────────────────────────────────────────────────── */}
-      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-amber-400/30 rounded-2xl px-5 py-2.5 flex flex-col md:flex-row items-center justify-between gap-3 shadow-xl">
+      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-amber-400/30 rounded-2xl px-5 py-2.5 flex flex-col @3xl:flex-row @3xl:flex-wrap items-center justify-between gap-3 shadow-xl">
         <div>
           <h2 className="text-base font-bold text-amber-400 font-mono tracking-wide flex items-center gap-2">
             <span>⚖️</span> CAP Theorem (Consistency vs Availability)
@@ -61,7 +66,7 @@ export default function CapTheoremVisual({
         </div>
 
         {/* View Mode Switcher */}
-        <div className="join bg-[#18181b] border border-white/10 p-0.5 rounded-lg">
+        <div className="join flex-wrap justify-center max-w-full bg-[#18181b] border border-white/10 p-0.5 rounded-lg">
           <button
             className={`join-item btn btn-xs font-mono ${
               tabMode === "simulator"
@@ -102,7 +107,7 @@ export default function CapTheoremVisual({
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-2">
             <div className="flex items-center gap-2">
               <span className="text-zinc-400 font-bold">Partition Strategy:</span>
-              <div className="join bg-[#18181b] border border-white/10 p-0.5 rounded-lg">
+              <div className="join flex-wrap justify-center max-w-full bg-[#18181b] border border-white/10 p-0.5 rounded-lg">
                 <button
                   onClick={() => setCapStrategy("CP")}
                   className={`join-item btn btn-xs font-mono ${
@@ -136,7 +141,7 @@ export default function CapTheoremVisual({
           </div>
 
           {/* Nodes Stage */}
-          <div className="relative flex flex-col md:flex-row items-center justify-between gap-6 p-4 bg-[#18181b] border border-white/10 rounded-xl">
+          <div className="relative flex flex-col @3xl:flex-row items-center justify-between gap-6 p-4 bg-[#18181b] border border-white/10 rounded-xl">
             {/* Node A */}
             <div className="p-4 rounded-2xl border border-emerald-400 bg-[#161616] flex flex-col items-center text-center gap-2 shadow-xl min-w-[150px]">
               <svg width="36" height="36" viewBox="0 0 40 40" fill="none" stroke="#34d399" strokeWidth="2">
@@ -145,9 +150,9 @@ export default function CapTheoremVisual({
               </svg>
               <div>
                 <p className="text-xs font-bold text-emerald-400">Node A (US West)</p>
-                <span className="badge badge-xs badge-success text-black font-bold mt-0.5">X = 10 (Updated)</span>
+                <span className="badge badge-xs badge-success text-black font-bold mt-0.5">{`X = ${visualState.node1Val}${hasDiverged ? " (Updated)" : ""}`}</span>
               </div>
-              <p className="text-[10px] text-zinc-400">Received new write</p>
+              <p className="text-[10px] text-zinc-400">{hasDiverged ? "Received new write" : "Same value as Node B"}</p>
             </div>
 
             {/* Partition Break SVG */}
@@ -191,7 +196,9 @@ export default function CapTheoremVisual({
               <div>
                 <p className="text-xs font-bold text-zinc-100">Node B (US East)</p>
                 <span className={`badge badge-xs font-bold mt-0.5 ${isPartitioned ? "badge-warning text-black" : "badge-success text-black"}`}>
-                  {isPartitioned ? "X = 5 (Stale Copy)" : "X = 10 (Synced)"}
+                  {isPartitioned
+                    ? `X = ${visualState.node2Val} (${hasDiverged ? "Stale Copy" : "Isolated Copy"})`
+                    : `X = ${visualState.node1Val} (Synced)`}
                 </span>
               </div>
               <button
@@ -219,7 +226,7 @@ export default function CapTheoremVisual({
 
       {/* ── MODE 2: CAP TRIANGLE MATRIX ───────────────────────────────────── */}
       {tabMode === "triangle" && (
-        <div className="z-10 w-full max-w-5xl grid grid-cols-1 md:grid-cols-3 gap-3 font-mono text-xs">
+        <div className="z-10 w-full max-w-5xl grid grid-cols-1 @3xl:grid-cols-3 gap-3 font-mono text-xs">
           {CAP_SYSTEM_PROFILES.map((sys) => (
             <div key={sys.category} className="p-4 rounded-2xl border border-white/10 bg-[#121214] space-y-2.5 shadow-lg">
               <div className="flex items-center justify-between">
@@ -244,7 +251,7 @@ export default function CapTheoremVisual({
             <span className="badge badge-xs badge-info">If Partition (A vs C) · Else (L vs C)</span>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 @3xl:grid-cols-2 gap-4">
             <div className="p-3.5 rounded-xl bg-[#18181b] border border-amber-400/30 space-y-2">
               <span className="badge badge-xs badge-warning font-bold">During Network Partition (P)</span>
               <p className="text-zinc-200 text-xs">Trade-off: <strong>Availability (A)</strong> vs <strong>Consistency (C)</strong></p>
@@ -261,7 +268,7 @@ export default function CapTheoremVisual({
       )}
 
       {/* ── BOTTOM QUICK DIFFERENCE BAR ────────────────────────────────────── */}
-      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-xl p-3 grid grid-cols-1 md:grid-cols-2 gap-3 text-xs font-mono">
+      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-xl p-3 grid grid-cols-1 @3xl:grid-cols-2 gap-3 text-xs font-mono">
         <div className="bg-[#18181b] border border-amber-400/30 p-2.5 rounded-lg flex items-center gap-2.5">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" strokeWidth="2">
             <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2" />

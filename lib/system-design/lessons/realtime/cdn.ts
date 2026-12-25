@@ -20,6 +20,7 @@ export interface CdnVisualState {
   currentStepIndex: number;
   selectedEdgeId: string;
   isEdgeHit: boolean;
+  cdnEnabled: boolean;
   assetType: "static" | "dynamic";
 }
 
@@ -55,6 +56,7 @@ export const cdnLesson: Lesson = {
       },
       visualState: {
         currentStepIndex: 0,
+        cdnEnabled: false,
         selectedEdgeId: "tyo",
         isEdgeHit: false,
         assetType: "static",
@@ -73,6 +75,7 @@ export const cdnLesson: Lesson = {
       },
       visualState: {
         currentStepIndex: 1,
+        cdnEnabled: true,
         selectedEdgeId: "tyo",
         isEdgeHit: true,
         assetType: "static",
@@ -91,6 +94,7 @@ export const cdnLesson: Lesson = {
       },
       visualState: {
         currentStepIndex: 2,
+        cdnEnabled: true,
         selectedEdgeId: "syd",
         isEdgeHit: false,
         assetType: "static",

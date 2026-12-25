@@ -71,6 +71,10 @@ export const indexingLesson: Lesson = {
     "  while currNode.isNotLeaf():",
     "    currNode = currNode.traversePointer(targetId)",
     "  return currNode.getLeafRow(targetId) // Only 3 disk page reads!",
+    "  ",
+    "function insertUser(id, name):",
+    "  table.append(id, name)",
+    "  btree.insert(id) // Extra work: split a full page, rebalance, log to WAL",
   ],
 
   steps: [
@@ -115,7 +119,7 @@ export const indexingLesson: Lesson = {
     {
       narration:
         "Step 3: The Write Penalty Trade-off. Every INSERT/UPDATE/DELETE requires rebalancing the B-Tree and updating index files, increasing write latency.",
-      activeLine: 12,
+      activeLine: 15,
       state: {
         query: "INSERT INTO users (id, name) VALUES (95, 'Ivy')",
         strategy: "B-Tree Page Split & Rebalance",

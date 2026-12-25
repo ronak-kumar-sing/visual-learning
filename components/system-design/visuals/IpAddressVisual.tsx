@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import type { IpAddressVisualState } from "@/lib/system-design/lessons/networking/ip-address";
+import { useStepState } from "@/hooks/useStepState";
 
 interface IpAddressVisualProps {
   visualState: IpAddressVisualState;
@@ -73,9 +74,7 @@ export default function IpAddressVisual({
   onSelectDevice,
 }: IpAddressVisualProps) {
   const reduced = useReducedMotion() ?? false;
-  const [selectedId, setSelectedId] = useState<string>(
-    visualState.selectedDeviceId || "laptop-1"
-  );
+  const [selectedId, setSelectedId] = useStepState(visualState, (s) => s.selectedDeviceId);
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [activeSubnetMask, setActiveSubnetMask] = useState<string>("/24");
 
@@ -94,7 +93,7 @@ export default function IpAddressVisual({
 
   return (
     <div
-      className="relative w-full h-full flex flex-col items-center justify-between p-6 select-none overflow-hidden"
+      className="relative w-full h-full flex flex-col items-center justify-between p-4 @xl:p-6 select-none overflow-x-hidden overflow-y-auto"
       style={{ backgroundColor: "var(--sd-bg)" }}
     >
       {/* Background subtle grid */}
@@ -108,8 +107,8 @@ export default function IpAddressVisual({
       />
 
       {/* Top Bar — Subnet Mask Selector */}
-      <div className="z-10 flex items-center justify-between w-full max-w-4xl bg-[#111111] border border-white/10 rounded-xl px-5 py-2.5 text-xs shadow-lg">
-        <div className="flex items-center gap-3">
+      <div className="z-10 flex flex-wrap items-center justify-between gap-2 w-full max-w-4xl bg-[#111111] border border-white/10 rounded-xl px-5 py-2.5 text-xs shadow-lg">
+        <div className="flex flex-wrap items-center gap-3">
           <span className="font-mono text-zinc-400">Subnet Mask:</span>
           <div className="join">
             <button
@@ -146,10 +145,10 @@ export default function IpAddressVisual({
       </div>
 
       {/* ── CENTER STAGE: Clean Visual Diagram with directional arrows ───────── */}
-      <div className="relative flex-1 w-full max-w-5xl flex items-center justify-between gap-6 my-4 px-4">
+      <div className="relative flex-1 w-full max-w-5xl flex flex-col @3xl:flex-row items-center justify-center @3xl:justify-between gap-4 @3xl:gap-6 my-4 @3xl:px-4">
         {/* Local Network Container */}
         <div
-          className={`relative flex-1 p-5 rounded-2xl border transition-all duration-300 ${
+          className={`relative w-full @3xl:w-auto @3xl:flex-1 p-3 pt-5 @xl:p-5 rounded-2xl border transition-all duration-300 ${
             activeSubnetMask === "/24"
               ? "bg-emerald-500/5 border-emerald-500/30"
               : "bg-blue-500/5 border-blue-500/30"
@@ -162,7 +161,7 @@ export default function IpAddressVisual({
               : "Expanded LAN (192.168.0.0/16)"}
           </div>
 
-          <div className="grid grid-cols-3 gap-3">
+          <div className="grid grid-cols-3 gap-2 @xl:gap-3">
             {DEVICES.filter((d) => d.isPrivate).map((device) => {
               const isSelected = device.id === currentSelected;
               return (
@@ -173,7 +172,7 @@ export default function IpAddressVisual({
                   onClick={() => handleDeviceClick(device.id)}
                   onMouseEnter={() => setHoveredId(device.id)}
                   onMouseLeave={() => setHoveredId(null)}
-                  className={`relative flex flex-col items-center gap-2 p-3.5 rounded-xl border text-center transition-all ${
+                  className={`relative flex flex-col items-center gap-2 p-2 @xl:p-3.5 rounded-xl border text-center transition-all ${
                     isSelected
                       ? "bg-amber-400/15 border-amber-400 shadow-xl shadow-amber-400/15 ring-2 ring-amber-400/30"
                       : "bg-[#161616] border-white/10 hover:border-white/20"
@@ -205,7 +204,7 @@ export default function IpAddressVisual({
 
         {/* Directional Arrow to Router */}
         <div className="flex flex-col items-center text-zinc-500 font-mono text-xs">
-          <span>➔</span>
+          <span className="inline-block rotate-90 @3xl:rotate-0">➔</span>
           <span className="text-[9px]">LAN</span>
         </div>
 
@@ -237,7 +236,7 @@ export default function IpAddressVisual({
 
         {/* Directional Arrow to Internet */}
         <div className="relative flex flex-col items-center text-zinc-500 font-mono text-xs">
-          <span>➔</span>
+          <span className="inline-block rotate-90 @3xl:rotate-0">➔</span>
           <span className="text-[9px]">WAN</span>
           {isNATActive && (
             <motion.div
@@ -293,7 +292,7 @@ export default function IpAddressVisual({
             exit={{ opacity: 0, y: 10 }}
             className="z-20 w-full max-w-2xl bg-[#121214] border border-amber-400/40 rounded-xl p-3.5 text-xs flex flex-col gap-1 shadow-2xl backdrop-blur-md"
           >
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="font-bold text-amber-400 flex items-center gap-2">
                 <span>🔍</span> {inspectedDevice.name} [{inspectedDevice.ip}]
               </span>

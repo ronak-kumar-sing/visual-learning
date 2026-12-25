@@ -7,6 +7,7 @@ import {
   type RateLimitAlgorithm,
   type RateLimitingVisualState,
 } from "@/lib/system-design/lessons/reliability/rate-limiting";
+import { useStepState } from "@/hooks/useStepState";
 
 interface RateLimitingVisualProps {
   visualState: RateLimitingVisualState;
@@ -18,20 +19,24 @@ export default function RateLimitingVisual({
   accentHex,
 }: RateLimitingVisualProps) {
   const reduced = useReducedMotion() ?? false;
-  const [tabMode, setTabMode] = useState<"simulator" | "matrix" | "headers">("simulator");
-  const [tokens, setTokens] = useState<number>(visualState.currentTokens ?? 4);
+  const [tabMode, setTabMode] = useStepState(visualState, (): "simulator" | "matrix" | "headers" => "simulator");
+  const [tokens, setTokens] = useStepState(visualState, (s) => s.currentTokens);
   const [capacity] = useState<number>(5);
-  const [lastStatus, setLastStatus] = useState<"allowed" | "blocked" | null>(null);
+  // Refill only once the reader plays with the buttons, so a step's token count stays put.
+  const [isLive, setIsLive] = useStepState(visualState, () => false);
+  const [lastStatus, setLastStatus] = useStepState(visualState, (s): "allowed" | "blocked" | null => s.isRateLimited ? "blocked" : "allowed");
 
   // Auto-refill 1 token every 2.5s up to capacity
   useEffect(() => {
+    if (!isLive) return;
     const timer = setInterval(() => {
       setTokens((prev) => Math.min(capacity, prev + 1));
     }, 2500);
     return () => clearInterval(timer);
-  }, [capacity]);
+  }, [capacity, isLive]);
 
   const handleSendRequest = () => {
+    setIsLive(true);
     if (tokens >= 1) {
       setTokens((prev) => prev - 1);
       setLastStatus("allowed");
@@ -56,7 +61,7 @@ export default function RateLimitingVisual({
       />
 
       {/* ── HEADER BANNER ─────────────────────────────────────────────────── */}
-      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-yellow-400/30 rounded-2xl px-5 py-2.5 flex flex-col md:flex-row items-center justify-between gap-3 shadow-xl">
+      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-yellow-400/30 rounded-2xl px-5 py-2.5 flex flex-col @3xl:flex-row @3xl:flex-wrap items-center justify-between gap-3 shadow-xl">
         <div>
           <h2 className="text-base font-bold text-yellow-400 font-mono tracking-wide flex items-center gap-2">
             <span>🛡️</span> Rate Limiting Algorithms &amp; Traffic Throttling
@@ -67,7 +72,7 @@ export default function RateLimitingVisual({
         </div>
 
         {/* Mode Switcher */}
-        <div className="join bg-[#18181b] border border-white/10 p-0.5 rounded-lg">
+        <div className="join flex-wrap justify-center max-w-full bg-[#18181b] border border-white/10 p-0.5 rounded-lg">
           <button
             className={`join-item btn btn-xs font-mono ${
               tabMode === "simulator"
@@ -105,7 +110,7 @@ export default function RateLimitingVisual({
       {tabMode === "simulator" && (
         <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-2xl p-4 flex flex-col gap-4 shadow-xl font-mono text-xs">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-2">
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <button
                 onClick={handleSendRequest}
                 className="btn btn-xs btn-accent bg-yellow-400 text-black font-bold font-mono"
@@ -113,7 +118,10 @@ export default function RateLimitingVisual({
                 Send Request (Consume 1 Token) ➔
               </button>
               <button
-                onClick={() => setTokens((prev) => Math.min(capacity, prev + 1))}
+                onClick={() => {
+                  setIsLive(true);
+                  setTokens((prev) => Math.min(capacity, prev + 1));
+                }}
                 className="btn btn-xs btn-outline btn-success font-mono"
               >
                 + Refill 1 Token
@@ -129,7 +137,7 @@ export default function RateLimitingVisual({
           </div>
 
           {/* Bucket Visual Stage */}
-          <div className="flex flex-col md:flex-row items-center justify-between gap-6 p-4 bg-[#18181b] border border-white/10 rounded-xl">
+          <div className="flex flex-col @3xl:flex-row items-center justify-between gap-6 p-4 bg-[#18181b] border border-white/10 rounded-xl">
             {/* Client Device Node */}
             <div className="p-3.5 rounded-xl border border-white/10 bg-[#161616] flex flex-col items-center gap-1.5 min-w-[130px] text-center shadow">
               <svg width="36" height="30" viewBox="0 0 44 30" fill="none">
@@ -232,7 +240,7 @@ export default function RateLimitingVisual({
             <span className="badge badge-xs badge-warning text-black font-bold">IETF Draft</span>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 @3xl:grid-cols-3 gap-3">
             <div className="p-3.5 rounded-xl bg-[#18181b] border border-blue-400/30 space-y-1.5">
               <span className="badge badge-xs badge-info font-bold">X-RateLimit-Limit</span>
               <p className="text-zinc-200 font-bold">100</p>
@@ -255,7 +263,7 @@ export default function RateLimitingVisual({
       )}
 
       {/* ── BOTTOM QUICK DIFFERENCE BAR ────────────────────────────────────── */}
-      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-xl p-3 grid grid-cols-1 md:grid-cols-2 gap-3 text-xs font-mono">
+      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-xl p-3 grid grid-cols-1 @3xl:grid-cols-2 gap-3 text-xs font-mono">
         <div className="bg-[#18181b] border border-yellow-400/30 p-2.5 rounded-lg flex items-center gap-2.5">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#facc15" strokeWidth="2">
             <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />

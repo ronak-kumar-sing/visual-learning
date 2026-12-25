@@ -73,7 +73,7 @@ export default function CacheEvictionVisual({
       />
 
       {/* ── HEADER BANNER ─────────────────────────────────────────────────── */}
-      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-amber-400/30 rounded-2xl px-5 py-2.5 flex flex-col md:flex-row items-center justify-between gap-3 shadow-xl">
+      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-amber-400/30 rounded-2xl px-5 py-2.5 flex flex-col @3xl:flex-row @3xl:flex-wrap items-center justify-between gap-3 shadow-xl">
         <div>
           <h2 className="text-base font-bold text-amber-400 font-mono tracking-wide flex items-center gap-2">
             <span>🗑️</span> Cache Eviction Policies &amp; Memory Management
@@ -84,7 +84,7 @@ export default function CacheEvictionVisual({
         </div>
 
         {/* View Mode Switcher */}
-        <div className="join bg-[#18181b] border border-white/10 p-0.5 rounded-lg">
+        <div className="join flex-wrap justify-center max-w-full bg-[#18181b] border border-white/10 p-0.5 rounded-lg">
           <button
             className={`join-item btn btn-xs font-mono ${
               tabMode === "simulator"
@@ -123,7 +123,7 @@ export default function CacheEvictionVisual({
         <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-2xl p-4 flex flex-col gap-4 shadow-xl font-mono text-xs">
           {/* Policy Selector & Action Buttons */}
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-2">
-            <div className="join bg-[#18181b] border border-white/10 p-0.5 rounded-lg">
+            <div className="join flex-wrap justify-center max-w-full bg-[#18181b] border border-white/10 p-0.5 rounded-lg">
               {(["lru", "lfu", "fifo"] as EvictionPolicy[]).map((p) => (
                 <button
                   key={p}
@@ -154,7 +154,7 @@ export default function CacheEvictionVisual({
           </div>
 
           {/* 4 Cache Slot Cards Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
+          <div className="grid grid-cols-1 @xl:grid-cols-2 @3xl:grid-cols-4 gap-3">
             <AnimatePresence>
               {slots.map((slot, idx) => {
                 const isHead = idx === 0;
@@ -207,7 +207,7 @@ export default function CacheEvictionVisual({
             <span className="badge badge-xs badge-warning">Hash Map + Doubly Linked List</span>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 @3xl:grid-cols-2 gap-4">
             <div className="p-3.5 rounded-xl bg-[#18181b] border border-amber-400/30 space-y-2">
               <span className="badge badge-xs badge-warning font-bold">1. Hash Map (O(1) Lookups)</span>
               <p className="text-zinc-200">Maps keys directly to Linked List Node pointers.</p>
@@ -265,7 +265,7 @@ map["user:20"] ➔ Node(Bob)`}
       )}
 
       {/* ── BOTTOM QUICK DIFFERENCE BAR ────────────────────────────────────── */}
-      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-xl p-3 grid grid-cols-1 md:grid-cols-2 gap-3 text-xs font-mono">
+      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-xl p-3 grid grid-cols-1 @3xl:grid-cols-2 gap-3 text-xs font-mono">
         <div className="bg-[#18181b] border border-amber-400/30 p-2.5 rounded-lg flex items-center gap-2.5">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" strokeWidth="2">
             <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />

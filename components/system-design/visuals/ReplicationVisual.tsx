@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import type { ReplicationVisualState } from "@/lib/system-design/lessons/db-internals/replication";
+import { useStepState } from "@/hooks/useStepState";
 
 interface ReplicationVisualProps {
   visualState: ReplicationVisualState;
@@ -14,9 +14,11 @@ export default function ReplicationVisual({
   accentHex,
 }: ReplicationVisualProps) {
   const reduced = useReducedMotion() ?? false;
-  const [tabMode, setTabMode] = useState<"pipeline" | "sync-vs-async" | "failover">("pipeline");
-  const [primaryAlive, setPrimaryAlive] = useState(visualState.primaryAlive ?? true);
-  const [promotedLeader, setPromotedLeader] = useState<boolean>(visualState.promotedLeaderId !== null);
+  const [tabMode, setTabMode] = useStepState(visualState, (s): "pipeline" | "sync-vs-async" | "failover" => s.primaryAlive ? "pipeline" : "failover");
+  const [primaryAlive, setPrimaryAlive] = useStepState(visualState, (s) => s.primaryAlive);
+  const [promotedLeader, setPromotedLeader] = useStepState(visualState, (s) => s.promotedLeaderId !== null);
+
+  const { phase } = visualState;
 
   const togglePrimaryCrash = () => {
     if (primaryAlive) {
@@ -44,7 +46,7 @@ export default function ReplicationVisual({
       />
 
       {/* ── HEADER BANNER ─────────────────────────────────────────────────── */}
-      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-orange-400/30 rounded-2xl px-5 py-2.5 flex flex-col md:flex-row items-center justify-between gap-3 shadow-xl">
+      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-orange-400/30 rounded-2xl px-5 py-2.5 flex flex-col @3xl:flex-row @3xl:flex-wrap items-center justify-between gap-3 shadow-xl">
         <div>
           <h2 className="text-base font-bold text-orange-400 font-mono tracking-wide flex items-center gap-2">
             <span>🔄</span> Database Replication (Leader-Follower Architecture)
@@ -55,7 +57,7 @@ export default function ReplicationVisual({
         </div>
 
         {/* View Mode Switcher */}
-        <div className="join bg-[#18181b] border border-white/10 p-0.5 rounded-lg">
+        <div className="join flex-wrap justify-center max-w-full bg-[#18181b] border border-white/10 p-0.5 rounded-lg">
           <button
             className={`join-item btn btn-xs font-mono ${
               tabMode === "pipeline"
@@ -91,11 +93,11 @@ export default function ReplicationVisual({
 
       {/* ── MODE 1: REPLICATION PIPELINE ──────────────────────────────────── */}
       {tabMode === "pipeline" && (
-        <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-2xl p-5 flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
+        <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-2xl p-5 flex flex-col @3xl:flex-row items-center justify-between gap-6 shadow-xl">
           {/* Left: Primary Leader Node */}
           <motion.div
             animate={{ scale: primaryAlive ? 1 : 0.95, opacity: primaryAlive ? 1 : 0.4 }}
-            className="w-full md:w-64 bg-[#18181b] border border-orange-400/50 rounded-2xl p-4 flex flex-col items-center text-center gap-2.5 shadow-xl shadow-orange-400/10"
+            className={`w-full @3xl:w-64 bg-[#18181b] border border-orange-400/50 rounded-2xl p-4 flex flex-col items-center text-center gap-2.5 shadow-xl shadow-orange-400/10 ${phase === "write" ? "ring-2 ring-orange-400" : ""}`}
           >
             <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
               <rect x="6" y="6" width="28" height="28" rx="4" fill="#18181b" stroke="#fb923c" strokeWidth="2" />
@@ -110,7 +112,7 @@ export default function ReplicationVisual({
           </motion.div>
 
           {/* Middle: Binlog Streaming SVG Connectors */}
-          <div className="flex flex-col items-center gap-2">
+          <div className={`flex flex-col items-center gap-2 rounded-xl p-2 transition-all ${phase === "stream" ? "bg-orange-400/10 ring-2 ring-orange-400" : ""}`}>
             <span className="text-[10px] font-mono text-orange-300">Binlog Stream (Async)</span>
             <svg width="60" height="40" viewBox="0 0 60 40" fill="none">
               <motion.line
@@ -142,7 +144,7 @@ export default function ReplicationVisual({
           </div>
 
           {/* Right: Read Replicas Pool */}
-          <div className="flex-1 flex flex-col gap-3 w-full">
+          <div className={`flex-1 flex flex-col gap-3 w-full rounded-2xl transition-all ${phase === "read" ? "p-2 ring-2 ring-blue-400" : ""}`}>
             <div className="p-3.5 rounded-xl border border-blue-400/40 bg-[#161616] flex items-center justify-between font-mono text-xs shadow">
               <div className="flex items-center gap-2.5">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" strokeWidth="1.5">
@@ -176,7 +178,7 @@ export default function ReplicationVisual({
 
       {/* ── MODE 2: SYNC VS ASYNC REPLICATION ─────────────────────────────── */}
       {tabMode === "sync-vs-async" && (
-        <div className="z-10 w-full max-w-5xl grid grid-cols-1 md:grid-cols-2 gap-4 font-mono text-xs">
+        <div className="z-10 w-full max-w-5xl grid grid-cols-1 @3xl:grid-cols-2 gap-4 font-mono text-xs">
           <div className="bg-[#121214] border border-blue-400/30 rounded-2xl p-4 space-y-3 shadow-lg">
             <span className="badge badge-info font-bold">Synchronous Replication</span>
             <div className="space-y-1.5 text-[11px] text-zinc-300">
@@ -212,7 +214,7 @@ export default function ReplicationVisual({
             </button>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 @3xl:grid-cols-2 gap-4">
             {/* Primary State */}
             <div className={`p-4 rounded-xl border ${primaryAlive ? "border-orange-400/40 bg-[#161616]" : "border-red-500 bg-red-950/20 opacity-50"}`}>
               <p className="font-bold text-zinc-100">{primaryAlive ? "Primary Leader (Active)" : "Primary Leader (OFFLINE / CRASHED)"}</p>
@@ -235,7 +237,7 @@ export default function ReplicationVisual({
       )}
 
       {/* ── BOTTOM QUICK DIFFERENCE BAR ────────────────────────────────────── */}
-      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-xl p-3 grid grid-cols-1 md:grid-cols-2 gap-3 text-xs font-mono">
+      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-xl p-3 grid grid-cols-1 @3xl:grid-cols-2 gap-3 text-xs font-mono">
         <div className="bg-[#18181b] border border-orange-400/30 p-2.5 rounded-lg flex items-center gap-2.5">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fb923c" strokeWidth="2">
             <polyline points="23 4 23 10 17 10" />

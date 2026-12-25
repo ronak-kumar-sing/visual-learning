@@ -1,11 +1,11 @@
 "use client";
 
-import { useState } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import {
   SQL_VS_NOSQL_COMPARISON,
   type SqlVsNosqlVisualState,
 } from "@/lib/system-design/lessons/scaling/sql-vs-nosql";
+import { useStepState } from "@/hooks/useStepState";
 
 interface SqlVsNosqlVisualProps {
   visualState: SqlVsNosqlVisualState;
@@ -66,10 +66,8 @@ export default function SqlVsNosqlVisual({
   accentHex,
 }: SqlVsNosqlVisualProps) {
   const reduced = useReducedMotion() ?? false;
-  const [tabMode, setTabMode] = useState<"sql" | "nosql" | "cap" | "matrix">(
-    visualState.activeModel || "sql"
-  );
-  const [capFocus, setCapFocus] = useState<"ca" | "cp" | "ap">("cp");
+  const [tabMode, setTabMode] = useStepState(visualState, (s): "sql" | "nosql" | "cap" | "matrix" => s.activeModel);
+  const [capFocus, setCapFocus] = useStepState(visualState, (s) => s.activeCapFocus);
 
   return (
     <div
@@ -87,7 +85,7 @@ export default function SqlVsNosqlVisual({
       />
 
       {/* ── HEADER BANNER ─────────────────────────────────────────────────── */}
-      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-blue-400/30 rounded-2xl px-5 py-2.5 flex flex-col md:flex-row items-center justify-between gap-3 shadow-xl">
+      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-blue-400/30 rounded-2xl px-5 py-2.5 flex flex-col @3xl:flex-row @3xl:flex-wrap items-center justify-between gap-3 shadow-xl">
         <div>
           <h2 className="text-base font-bold text-blue-400 font-mono tracking-wide flex items-center gap-2">
             <span>⚖️</span> SQL (Relational) vs NoSQL (Non-Relational)
@@ -98,7 +96,7 @@ export default function SqlVsNosqlVisual({
         </div>
 
         {/* Mode Switcher */}
-        <div className="join bg-[#18181b] border border-white/10 p-0.5 rounded-lg">
+        <div className="join flex-wrap justify-center max-w-full bg-[#18181b] border border-white/10 p-0.5 rounded-lg">
           <button
             className={`join-item btn btn-xs font-mono ${
               tabMode === "sql"
@@ -223,7 +221,7 @@ export default function SqlVsNosqlVisual({
             <span className="text-amber-400">Pick 2: Consistency, Availability, Partition Tolerance</span>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 @3xl:grid-cols-3 gap-3">
             <button
               onClick={() => setCapFocus("cp")}
               className={`p-3.5 rounded-xl border text-left space-y-1.5 transition-all ${
@@ -297,7 +295,7 @@ export default function SqlVsNosqlVisual({
       )}
 
       {/* ── BOTTOM QUICK DIFFERENCE BAR ────────────────────────────────────── */}
-      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-xl p-3 grid grid-cols-1 md:grid-cols-2 gap-3 text-xs font-mono">
+      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-xl p-3 grid grid-cols-1 @3xl:grid-cols-2 gap-3 text-xs font-mono">
         <div className="bg-[#18181b] border border-blue-400/30 p-2.5 rounded-lg flex items-center gap-2.5">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" strokeWidth="2">
             <rect x="3" y="3" width="18" height="18" rx="2" />

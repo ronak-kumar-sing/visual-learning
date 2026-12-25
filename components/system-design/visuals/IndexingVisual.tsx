@@ -1,11 +1,11 @@
 "use client";
 
-import { useState } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import {
   SAMPLE_BTREE_NODES,
   type IndexingVisualState,
 } from "@/lib/system-design/lessons/db-internals/indexing";
+import { useStepState } from "@/hooks/useStepState";
 
 interface IndexingVisualProps {
   visualState: IndexingVisualState;
@@ -17,10 +17,8 @@ export default function IndexingVisual({
   accentHex,
 }: IndexingVisualProps) {
   const reduced = useReducedMotion() ?? false;
-  const [tabMode, setTabMode] = useState<"btree" | "scan" | "hash-compare">(
-    visualState.lookupMode === "full-scan" ? "scan" : "btree"
-  );
-  const [selectedTarget, setSelectedTarget] = useState<number>(visualState.targetId || 70);
+  const [tabMode, setTabMode] = useStepState(visualState, (s): "btree" | "scan" | "hash-compare" => s.lookupMode === "full-scan" ? "scan" : "btree");
+  const [selectedTarget, setSelectedTarget] = useStepState(visualState, (s) => s.targetId);
 
   // Compute active path nodes based on target ID
   const getActivePath = (id: number): string[] => {
@@ -31,6 +29,7 @@ export default function IndexingVisual({
   };
 
   const activePath = getActivePath(selectedTarget);
+  const isWrite = visualState.lookupMode === "write-penalty" && selectedTarget === visualState.targetId;
 
   return (
     <div
@@ -48,7 +47,7 @@ export default function IndexingVisual({
       />
 
       {/* ── HEADER BANNER ─────────────────────────────────────────────────── */}
-      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-orange-400/30 rounded-2xl px-5 py-2.5 flex flex-col md:flex-row items-center justify-between gap-3 shadow-xl">
+      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-orange-400/30 rounded-2xl px-5 py-2.5 flex flex-col @3xl:flex-row @3xl:flex-wrap items-center justify-between gap-3 shadow-xl">
         <div>
           <h2 className="text-base font-bold text-orange-400 font-mono tracking-wide flex items-center gap-2">
             <span>🌳</span> Database Indexing &amp; B-Tree Traversal
@@ -59,7 +58,7 @@ export default function IndexingVisual({
         </div>
 
         {/* Mode Switcher */}
-        <div className="join bg-[#18181b] border border-white/10 p-0.5 rounded-lg">
+        <div className="join flex-wrap justify-center max-w-full bg-[#18181b] border border-white/10 p-0.5 rounded-lg">
           <button
             className={`join-item btn btn-xs font-mono ${
               tabMode === "btree"
@@ -99,9 +98,14 @@ export default function IndexingVisual({
           {/* Target Selector Buttons */}
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-2">
             <span className="font-mono text-xs text-zinc-300 font-bold">
-              Select Record to Query: <code className="text-orange-400">SELECT * FROM users WHERE id = {selectedTarget}</code>
+              {isWrite ? "Write:" : "Select Record to Query:"}{" "}
+              <code className="text-orange-400">
+                {isWrite
+                  ? `INSERT INTO users (id, name) VALUES (${selectedTarget}, 'Ivy')`
+                  : `SELECT * FROM users WHERE id = ${selectedTarget}`}
+              </code>
             </span>
-            <div className="join bg-[#18181b] border border-white/10 p-0.5 rounded-lg">
+            <div className="join flex-wrap justify-center max-w-full bg-[#18181b] border border-white/10 p-0.5 rounded-lg">
               {[20, 40, 70, 90].map((id) => (
                 <button
                   key={id}
@@ -164,7 +168,7 @@ export default function IndexingVisual({
             </div>
 
             {/* Level 3: Leaf Nodes (Data Rows) */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5 w-full mt-2">
+            <div className="grid grid-cols-2 @3xl:grid-cols-4 gap-2.5 w-full mt-2">
               {[
                 { id: "leaf-1", label: "Leaf 1", keys: "10, 20 (Alice, Bob)" },
                 { id: "leaf-2", label: "Leaf 2", keys: "30, 40 (Charlie, David)" },
@@ -195,9 +199,9 @@ export default function IndexingVisual({
           </div>
 
           <div className="p-2.5 rounded-xl bg-[#161616] border border-orange-400/20 font-mono text-xs flex items-center justify-between">
-            <span className="text-zinc-400 text-[11px]">Pages Read in Tree Traversal:</span>
+            <span className="text-zinc-400 text-[11px]">{isWrite ? "Extra Work on Every Write:" : "Pages Read in Tree Traversal:"}</span>
             <span className="text-emerald-400 font-bold text-xs bg-black/60 px-3 py-1 rounded border border-white/5">
-              3 Page Reads (0.8 ms) vs 1,000,000 in Full Scan!
+              {isWrite ? "Leaf page split, tree rebalance and WAL append" : "3 Page Reads (0.8 ms) vs 1,000,000 in Full Scan!"}
             </span>
           </div>
         </div>
@@ -233,7 +237,7 @@ export default function IndexingVisual({
 
       {/* ── MODE 3: B-TREE VS HASH INDEX ──────────────────────────────────── */}
       {tabMode === "hash-compare" && (
-        <div className="z-10 w-full max-w-5xl grid grid-cols-1 md:grid-cols-2 gap-4 font-mono text-xs">
+        <div className="z-10 w-full max-w-5xl grid grid-cols-1 @3xl:grid-cols-2 gap-4 font-mono text-xs">
           <div className="bg-[#121214] border border-orange-400/30 rounded-2xl p-4 space-y-3 shadow-lg">
             <span className="badge badge-warning font-bold">B-Tree Index (Default in RDBMS)</span>
             <div className="space-y-1.5 text-[11px] text-zinc-300">
@@ -248,14 +252,14 @@ export default function IndexingVisual({
             <div className="space-y-1.5 text-[11px] text-zinc-300">
               <p>⚡ <strong>Time Complexity:</strong> $O(1)$ constant time lookup.</p>
               <p>❌ <strong>Range Queries:</strong> NOT supported (hashes destroy natural ordering).</p>
-              <p>🎯 <strong>Best For:</strong> Pure key-value lookups (<code className="text-blue-300">WHERE session_token = 'xyz'</code>).</p>
+              <p>🎯 <strong>Best For:</strong> Pure key-value lookups (<code className="text-blue-300">WHERE session_token = &apos;xyz&apos;</code>).</p>
             </div>
           </div>
         </div>
       )}
 
       {/* ── BOTTOM QUICK DIFFERENCE BAR ────────────────────────────────────── */}
-      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-xl p-3 grid grid-cols-1 md:grid-cols-2 gap-3 text-xs font-mono">
+      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-xl p-3 grid grid-cols-1 @3xl:grid-cols-2 gap-3 text-xs font-mono">
         <div className="bg-[#18181b] border border-orange-400/30 p-2.5 rounded-lg flex items-center gap-2.5">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fb923c" strokeWidth="2">
             <polygon points="12 2 2 22 22 22" />

@@ -6,21 +6,30 @@ import {
   SAMPLE_WEBHOOK_EVENT,
   type WebhooksVisualState,
 } from "@/lib/system-design/lessons/realtime/webhooks";
+import { useStepState } from "@/hooks/useStepState";
 
 interface WebhooksVisualProps {
   visualState: WebhooksVisualState;
   accentHex: string;
 }
 
+// Which of the four pipeline cards each lesson stage lights up.
+const PIPELINE_CARD: Record<WebhooksVisualState["activeStage"], number> = {
+  emission: 1,
+  hmac: 2,
+  idempotency: 3,
+  "async-ack": 4,
+};
+
 export default function WebhooksVisual({
   visualState,
   accentHex,
 }: WebhooksVisualProps) {
   const reduced = useReducedMotion() ?? false;
-  const [tabMode, setTabMode] = useState<"simulator" | "hmac" | "retries">("simulator");
+  const [tabMode, setTabMode] = useStepState(visualState, (): "simulator" | "hmac" | "retries" => "simulator");
   const [isSimulating, setIsSimulating] = useState<boolean>(false);
-  const [currentStep, setCurrentStep] = useState<number>(1);
-  const [isDuplicate, setIsDuplicate] = useState<boolean>(false);
+  const [currentStep, setCurrentStep] = useStepState(visualState, (s) => PIPELINE_CARD[s.activeStage]);
+  const [isDuplicate, setIsDuplicate] = useStepState(visualState, () => false);
 
   const handleTriggerWebhook = () => {
     setIsSimulating(true);
@@ -69,7 +78,7 @@ export default function WebhooksVisual({
       />
 
       {/* ── HEADER BANNER ─────────────────────────────────────────────────── */}
-      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-green-400/30 rounded-2xl px-5 py-2.5 flex flex-col md:flex-row items-center justify-between gap-3 shadow-xl">
+      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-green-400/30 rounded-2xl px-5 py-2.5 flex flex-col @3xl:flex-row @3xl:flex-wrap items-center justify-between gap-3 shadow-xl">
         <div>
           <h2 className="text-base font-bold text-green-400 font-mono tracking-wide flex items-center gap-2">
             <span>🪝</span> Webhooks (Event-Driven Reverse APIs)
@@ -80,7 +89,7 @@ export default function WebhooksVisual({
         </div>
 
         {/* Mode Switcher */}
-        <div className="join bg-[#18181b] border border-white/10 p-0.5 rounded-lg">
+        <div className="join flex-wrap justify-center max-w-full bg-[#18181b] border border-white/10 p-0.5 rounded-lg">
           <button
             className={`join-item btn btn-xs font-mono ${
               tabMode === "simulator"
@@ -119,7 +128,7 @@ export default function WebhooksVisual({
         <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-2xl p-4 flex flex-col gap-4 shadow-xl font-mono text-xs">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-2">
             <span className="text-zinc-300 font-bold">Simulate Webhook Delivery:</span>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <button
                 onClick={handleTriggerWebhook}
                 disabled={isSimulating}
@@ -138,7 +147,7 @@ export default function WebhooksVisual({
           </div>
 
           {/* Diagram Nodes: Stripe ➔ Webhook Gateway ➔ Redis / Queue */}
-          <div className="relative flex flex-col md:flex-row items-center justify-between gap-6 p-4 bg-[#18181b] border border-white/10 rounded-xl">
+          <div className="relative flex flex-col @3xl:flex-row items-center justify-between gap-6 p-4 bg-[#18181b] border border-white/10 rounded-xl">
             {/* Emitter Node (Stripe) */}
             <div className="p-3.5 rounded-xl border border-white/10 bg-[#161616] flex flex-col items-center gap-1.5 min-w-[130px] text-center shadow">
               <svg width="36" height="30" viewBox="0 0 44 30" fill="none">
@@ -224,7 +233,7 @@ export default function WebhooksVisual({
           </div>
 
           {/* 4 Pipeline Stages Indicator */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2.5">
+          <div className="grid grid-cols-1 @xl:grid-cols-2 @3xl:grid-cols-4 gap-2.5">
             {[
               { num: 1, title: "1. Event Triggered", desc: "Stripe issues HTTP POST with payload" },
               { num: 2, title: "2. HMAC Verified", desc: "Checks Stripe-Signature header" },
@@ -255,7 +264,7 @@ export default function WebhooksVisual({
             <span className="badge badge-xs badge-success text-black font-bold">Anti-Spoofing</span>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 @3xl:grid-cols-2 gap-4">
             <div className="p-3.5 rounded-xl bg-[#18181b] border border-white/10 space-y-2">
               <span className="badge badge-xs badge-info font-bold">1. Header Components</span>
               <p className="text-zinc-200 text-xs">Stripe sends signature with timestamp:</p>
@@ -290,7 +299,7 @@ if (expectedSig === v1):
             <span className="badge badge-xs badge-warning text-black font-bold">Transient Fault Recovery</span>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
+          <div className="grid grid-cols-1 @xl:grid-cols-4 gap-3">
             {[
               { attempt: "Attempt 1", delay: "Instant (0s)", status: "HTTP 500 Timeout", color: "border-red-400/40" },
               { attempt: "Attempt 2", delay: "Wait 5s + Jitter", status: "HTTP 503 Overload", color: "border-amber-400/40" },
@@ -308,7 +317,7 @@ if (expectedSig === v1):
       )}
 
       {/* ── BOTTOM QUICK DIFFERENCE BAR ────────────────────────────────────── */}
-      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-xl p-3 grid grid-cols-1 md:grid-cols-2 gap-3 text-xs font-mono">
+      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-xl p-3 grid grid-cols-1 @3xl:grid-cols-2 gap-3 text-xs font-mono">
         <div className="bg-[#18181b] border border-green-400/30 p-2.5 rounded-lg flex items-center gap-2.5">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4ade80" strokeWidth="2">
             <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />

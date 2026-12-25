@@ -1,12 +1,12 @@
 "use client";
 
-import { useState } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import {
   CACHING_STRATEGIES_DETAIL,
   type CachingPattern,
   type CachingVisualState,
 } from "@/lib/system-design/lessons/perf-consistency/caching";
+import { useStepState } from "@/hooks/useStepState";
 
 interface CachingVisualProps {
   visualState: CachingVisualState;
@@ -18,12 +18,8 @@ export default function CachingVisual({
   accentHex,
 }: CachingVisualProps) {
   const reduced = useReducedMotion() ?? false;
-  const [tabMode, setTabMode] = useState<"simulator" | "write-patterns" | "lru-eviction">(
-    "simulator"
-  );
-  const [simAction, setSimAction] = useState<"hit" | "miss" | "write">(
-    visualState.cacheHit ? "hit" : "miss"
-  );
+  const [tabMode, setTabMode] = useStepState(visualState, (s): "simulator" | "write-patterns" | "lru-eviction" => s.activePattern === "lru-eviction" ? "lru-eviction" : "simulator");
+  const [simAction, setSimAction] = useStepState(visualState, (s): "hit" | "miss" | "write" => s.cacheHit ? "hit" : "miss");
 
   return (
     <div
@@ -41,7 +37,7 @@ export default function CachingVisual({
       />
 
       {/* ── HEADER BANNER ─────────────────────────────────────────────────── */}
-      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-pink-400/30 rounded-2xl px-5 py-2.5 flex flex-col md:flex-row items-center justify-between gap-3 shadow-xl">
+      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-pink-400/30 rounded-2xl px-5 py-2.5 flex flex-col @3xl:flex-row @3xl:flex-wrap items-center justify-between gap-3 shadow-xl">
         <div>
           <h2 className="text-base font-bold text-pink-400 font-mono tracking-wide flex items-center gap-2">
             <span>⚡</span> Caching Architecture &amp; Eviction Patterns
@@ -52,7 +48,7 @@ export default function CachingVisual({
         </div>
 
         {/* Mode Switcher */}
-        <div className="join bg-[#18181b] border border-white/10 p-0.5 rounded-lg">
+        <div className="join flex-wrap justify-center max-w-full bg-[#18181b] border border-white/10 p-0.5 rounded-lg">
           <button
             className={`join-item btn btn-xs font-mono ${
               tabMode === "simulator"
@@ -92,7 +88,7 @@ export default function CachingVisual({
           {/* Action Selector */}
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-2">
             <span className="text-zinc-300 font-bold">Simulate Query Lifecycle:</span>
-            <div className="join bg-[#18181b] border border-white/10 p-0.5 rounded-lg">
+            <div className="join flex-wrap justify-center max-w-full bg-[#18181b] border border-white/10 p-0.5 rounded-lg">
               <button
                 onClick={() => setSimAction("hit")}
                 className={`join-item btn btn-xs font-mono ${
@@ -121,7 +117,7 @@ export default function CachingVisual({
           </div>
 
           {/* Flow Diagram */}
-          <div className="relative flex flex-col md:flex-row items-center justify-between gap-6 p-4 bg-[#18181b] border border-white/10 rounded-xl">
+          <div className="relative flex flex-col @3xl:flex-row items-center justify-between gap-6 p-4 bg-[#18181b] border border-white/10 rounded-xl">
             {/* App Server */}
             <div className="p-3.5 rounded-xl border border-white/10 bg-[#161616] flex flex-col items-center gap-1.5 min-w-[130px] text-center shadow">
               <svg width="36" height="30" viewBox="0 0 44 30" fill="none">
@@ -225,7 +221,7 @@ export default function CachingVisual({
 
       {/* ── MODE 2: WRITE PATTERNS ────────────────────────────────────────── */}
       {tabMode === "write-patterns" && (
-        <div className="z-10 w-full max-w-5xl grid grid-cols-1 md:grid-cols-3 gap-3 font-mono text-xs">
+        <div className="z-10 w-full max-w-5xl grid grid-cols-1 @3xl:grid-cols-3 gap-3 font-mono text-xs">
           {CACHING_STRATEGIES_DETAIL.slice(0, 3).map((item) => (
             <div key={item.id} className="p-4 rounded-2xl border border-white/10 bg-[#121214] space-y-2 shadow-lg">
               <div className="flex items-center justify-between">
@@ -247,7 +243,7 @@ export default function CachingVisual({
             <span className="badge badge-xs badge-error text-white">Full: 4 / 4 Slots</span>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+          <div className="grid grid-cols-2 @3xl:grid-cols-4 gap-3">
             {[
               { key: "user:99 (Emma)", tag: "HEAD (MRU)", color: "border-emerald-400" },
               { key: "user:42 (Alex)", tag: "Active", color: "border-white/10" },
@@ -264,7 +260,7 @@ export default function CachingVisual({
       )}
 
       {/* ── BOTTOM QUICK DIFFERENCE BAR ────────────────────────────────────── */}
-      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-xl p-3 grid grid-cols-1 md:grid-cols-2 gap-3 text-xs font-mono">
+      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-xl p-3 grid grid-cols-1 @3xl:grid-cols-2 gap-3 text-xs font-mono">
         <div className="bg-[#18181b] border border-pink-400/30 p-2.5 rounded-lg flex items-center gap-2.5">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f472b6" strokeWidth="2">
             <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />

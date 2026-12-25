@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import type { LatencyVisualState } from "@/lib/system-design/lessons/networking/latency";
+import { useStepState } from "@/hooks/useStepState";
 
 interface LatencyVisualProps {
   visualState: LatencyVisualState;
@@ -14,9 +15,7 @@ export default function LatencyVisual({
   accentHex,
 }: LatencyVisualProps) {
   const reduced = useReducedMotion() ?? false;
-  const [activeRegion, setActiveRegion] = useState<
-    "local" | "cross-country" | "intercontinental"
-  >(visualState.region || "local");
+  const [activeRegion, setActiveRegion] = useStepState(visualState, (s) => s.region);
   const [hoveredComponent, setHoveredComponent] = useState<string | null>(null);
 
   const region = activeRegion;
@@ -56,11 +55,21 @@ export default function LatencyVisual({
     }
   };
 
-  const details = getDistanceDetails();
+  // The step's own numbers apply to its region (the last step adds congestion).
+  const details =
+    region === visualState.region
+      ? {
+          ...getDistanceDetails(),
+          rtt: visualState.totalRttMs,
+          prop: visualState.propagationMs,
+          queue: visualState.queuingMs,
+          proc: visualState.processingMs,
+        }
+      : getDistanceDetails();
 
   return (
     <div
-      className="relative w-full h-full flex flex-col items-center justify-between p-6 select-none overflow-hidden"
+      className="relative w-full h-full flex flex-col items-center justify-between p-4 @xl:p-6 select-none overflow-x-hidden overflow-y-auto"
       style={{ backgroundColor: "var(--sd-bg)" }}
     >
       {/* Background grid */}
@@ -74,10 +83,10 @@ export default function LatencyVisual({
       />
 
       {/* Top Distance Selector (DaisyUI Join) */}
-      <div className="z-10 flex items-center justify-between w-full max-w-3xl bg-[#111111] border border-white/10 rounded-xl px-4 py-2 text-xs">
-        <div className="flex items-center gap-2">
+      <div className="z-10 flex flex-wrap items-center justify-between gap-2 w-full max-w-3xl bg-[#111111] border border-white/10 rounded-xl px-4 py-2 text-xs">
+        <div className="flex flex-wrap items-center gap-2">
           <span className="font-mono text-zinc-400">Distance Scenario:</span>
-          <div className="join">
+          <div className="join flex-wrap">
             <button
               className={`join-item btn btn-xs ${
                 region === "local"
@@ -117,7 +126,7 @@ export default function LatencyVisual({
       </div>
 
       {/* Interactive Fiber Cable Diagram */}
-      <div className="relative flex-1 w-full max-w-4xl flex items-center justify-between gap-6 my-4 px-4">
+      <div className="relative flex-1 w-full max-w-4xl flex items-center justify-between gap-2 @xl:gap-6 my-4 @xl:px-4">
         {/* Source Client */}
         <motion.button
           whileHover={{ scale: 1.05 }}
@@ -213,7 +222,7 @@ export default function LatencyVisual({
         </div>
 
         {/* Legend */}
-        <div className="flex items-center justify-between text-[11px] font-mono text-zinc-400 pt-1">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-zinc-400 pt-1">
           <span className="flex items-center gap-1">
             <span className="w-2.5 h-2.5 rounded bg-amber-400" /> Propagation ({details.prop}ms)
           </span>
