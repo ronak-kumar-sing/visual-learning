@@ -96,7 +96,7 @@ The main app uses the **white-canvas / emerald-green** Supabase-inspired palette
   --sd-border-strong:rgba(255,255,255,0.14);
   --sd-text:         #f4f4f5;    /* zinc-100 */
   --sd-text-muted:   #a1a1aa;    /* zinc-400 */
-  --sd-text-faint:   #52525b;    /* zinc-600 */
+  --sd-text-faint:   #808089;    /* 4.5:1 contrast on dark surfaces */
   --sd-code-bg:      #0d0d0d;    /* pseudocode panel */
   --sd-accent-line:  3px;        /* left accent bar width in PseudocodePanel */
 }

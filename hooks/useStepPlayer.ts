@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 export type Speed = 0.5 | 1 | 2 | 4;
 
@@ -25,24 +25,23 @@ export interface UseStepPlayerReturn {
 }
 
 export function useStepPlayer(totalSteps: number): UseStepPlayerReturn {
-  const [currentStep, setCurrentStep] = useState(0);
+  const lastStep = totalSteps - 1;
+  const [storedStep, setCurrentStep] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
   const [speed, setSpeedState] = useState<Speed>(1);
-  const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  // Derived, so a shorter lesson can never leave the player out of range.
+  const currentStep = Math.min(storedStep, lastStep);
 
-  const clearTimer = useCallback(() => {
-    if (intervalRef.current) {
-      clearInterval(intervalRef.current);
-      intervalRef.current = null;
-    }
-  }, []);
-
-  const play = useCallback(() => setIsPlaying(true), []);
+  // Pressing Play on the last step replays the lesson from the start.
+  const play = useCallback(() => {
+    setCurrentStep((s) => (s >= lastStep ? 0 : s));
+    setIsPlaying(true);
+  }, [lastStep]);
   const pause = useCallback(() => setIsPlaying(false), []);
 
   const next = useCallback(
-    () => setCurrentStep((s) => Math.min(s + 1, totalSteps - 1)),
-    [totalSteps],
+    () => setCurrentStep((s) => Math.min(s + 1, lastStep)),
+    [lastStep],
   );
 
   const prev = useCallback(
@@ -59,32 +58,26 @@ export function useStepPlayer(totalSteps: number): UseStepPlayerReturn {
 
   const goToStep = useCallback(
     (n: number) =>
-      setCurrentStep(Math.max(0, Math.min(Math.floor(n), totalSteps - 1))),
-    [totalSteps],
+      setCurrentStep(Math.max(0, Math.min(Math.floor(n), lastStep))),
+    [lastStep],
   );
 
-  // Auto-advance interval
+  // Auto-advance. Each step gets its own timer, so a manual jump restarts the wait.
   useEffect(() => {
-    clearTimer();
     if (!isPlaying) return;
 
-    intervalRef.current = setInterval(() => {
-      setCurrentStep((s) => {
-        if (s >= totalSteps - 1) {
-          setIsPlaying(false);
-          return s;
-        }
-        return s + 1;
-      });
-    }, SPEED_MS[speed]);
+    const timer = setTimeout(
+      () => {
+        const nextStep = Math.min(currentStep + 1, lastStep);
+        setCurrentStep(nextStep);
+        if (nextStep === lastStep) setIsPlaying(false);
+      },
+      // Already at the end (the reader jumped there): stop straight away.
+      currentStep === lastStep ? 0 : SPEED_MS[speed],
+    );
 
-    return clearTimer;
-  }, [isPlaying, speed, totalSteps, clearTimer]);
-
-  // Stop if totalSteps shrinks below currentStep
-  useEffect(() => {
-    setCurrentStep((s) => Math.min(s, totalSteps - 1));
-  }, [totalSteps]);
+    return () => clearTimeout(timer);
+  }, [isPlaying, currentStep, speed, lastStep]);
 
   return {
     currentStep,

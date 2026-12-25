@@ -129,3 +129,29 @@
     @apply font-sans;
   }
 }
+
+/* Dark palette for /system-design (see .agents/skills/system-design-viz). */
+.sd-dark {
+  --sd-bg: #0a0a0a;
+  --sd-surface: #111111;
+  --sd-surface-2: #1a1a1a;
+  --sd-surface-3: #262626;
+  --sd-border: rgba(255, 255, 255, 0.08);
+  --sd-border-strong: rgba(255, 255, 255, 0.14);
+  --sd-text: #f4f4f5;
+  --sd-text-muted: #a1a1aa;
+  /* Small labels use this, so it keeps 4.5:1 contrast on the dark surfaces. */
+  --sd-text-faint: #808089;
+  --sd-code-bg: #0d0d0d;
+  --sd-core: #4ade80;
+  --sd-intermediate: #fbbf24;
+  --sd-advanced: #f87171;
+}
+
+/* daisyUI badges have a fixed height, so a label that wraps spills out of its pill. */
+.sd-dark .badge {
+  height: auto;
+  min-height: var(--size);
+  padding-block: 0.125rem;
+  text-align: center;
+}
