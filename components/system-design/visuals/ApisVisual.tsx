@@ -127,7 +127,7 @@ export default function ApisVisual({ visualState, accentHex }: ApisVisualProps) 
       />
 
       {/* ── HEADER BANNER ─────────────────────────────────────────────────── */}
-      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-emerald-400/30 rounded-2xl px-5 py-2.5 flex flex-col md:flex-row items-center justify-between gap-3 shadow-xl">
+      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-emerald-400/30 rounded-2xl px-5 py-2.5 flex flex-col @3xl:flex-row @3xl:flex-wrap items-center justify-between gap-3 shadow-xl">
         <div>
           <h2 className="text-base font-bold text-emerald-400 font-mono tracking-wide flex items-center gap-2">
             <span>🔌</span> API (Application Programming Interface)
@@ -138,7 +138,7 @@ export default function ApisVisual({ visualState, accentHex }: ApisVisualProps) 
         </div>
 
         {/* Mode Selector Join */}
-        <div className="join bg-[#18181b] border border-white/10 p-0.5 rounded-lg">
+        <div className="join flex-wrap justify-center max-w-full bg-[#18181b] border border-white/10 p-0.5 rounded-lg">
           <button
             className={`join-item btn btn-xs font-mono ${
               activeTabMode === "flow"
@@ -176,7 +176,7 @@ export default function ApisVisual({ visualState, accentHex }: ApisVisualProps) 
       {activeTabMode === "flow" && (
         <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-2xl p-4 flex flex-col gap-4 shadow-xl">
           {/* Step Sequence Indicator Bar */}
-          <div className="grid grid-cols-4 gap-2 font-mono text-center text-xs">
+          <div className="grid grid-cols-2 @xl:grid-cols-4 gap-2 font-mono text-center text-xs">
             {[
               { num: 1, title: "1. Request (API Call)", sub: "GET /api/weather" },
               { num: 2, title: "2. Auth & Route", sub: "API Gateway" },
@@ -201,13 +201,13 @@ export default function ApisVisual({ visualState, accentHex }: ApisVisualProps) 
           </div>
 
           {/* Center Stage Diagram Flow with SVG Connectors & Animated Pulses */}
-          <div className="relative flex items-center justify-between gap-4 p-5 bg-[#18181b] border border-white/10 rounded-xl overflow-hidden">
+          <div className="relative flex flex-col @2xl:flex-row items-center justify-between gap-4 p-5 bg-[#18181b] border border-white/10 rounded-xl overflow-hidden">
             {/* Left: Client Application */}
             <ClientAppCard active={stepIndex === 0 || stepIndex === 3} />
 
             {/* SVG Link Connector 1 with Animated Dashoffset */}
             <div className="flex flex-col items-center">
-              <svg width="48" height="12" viewBox="0 0 48 12" fill="none">
+              <svg className="my-4 rotate-90 @2xl:my-0 @2xl:rotate-0" width="48" height="12" viewBox="0 0 48 12" fill="none">
                 <motion.line
                   x1="0"
                   y1="6"
@@ -229,7 +229,7 @@ export default function ApisVisual({ visualState, accentHex }: ApisVisualProps) 
 
             {/* SVG Link Connector 2 with Animated Dashoffset */}
             <div className="flex flex-col items-center">
-              <svg width="48" height="12" viewBox="0 0 48 12" fill="none">
+              <svg className="my-4 rotate-90 @2xl:my-0 @2xl:rotate-0" width="48" height="12" viewBox="0 0 48 12" fill="none">
                 <motion.line
                   x1="0"
                   y1="6"
@@ -254,7 +254,7 @@ export default function ApisVisual({ visualState, accentHex }: ApisVisualProps) 
 
       {/* ── MODE 2: API ENDPOINTS & HTTP METHODS ──────────────────────────── */}
       {activeTabMode === "endpoints" && (
-        <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-2xl p-4 flex flex-col md:flex-row items-center justify-between gap-4 shadow-xl">
+        <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-2xl p-4 flex flex-col @3xl:flex-row items-center justify-between gap-4 shadow-xl">
           {/* Endpoints Table */}
           <div className="flex-1 w-full space-y-2">
             <h3 className="text-xs font-mono font-bold text-emerald-400 uppercase tracking-wider">
@@ -297,7 +297,7 @@ export default function ApisVisual({ visualState, accentHex }: ApisVisualProps) 
           </div>
 
           {/* Active Endpoint Tester Box */}
-          <div className="w-full md:w-80 bg-[#18181b] border border-emerald-400/30 rounded-xl p-4 flex flex-col gap-2 font-mono text-xs">
+          <div className="w-full @3xl:w-80 bg-[#18181b] border border-emerald-400/30 rounded-xl p-4 flex flex-col gap-2 font-mono text-xs">
             <div className="flex items-center justify-between border-b border-white/10 pb-2">
               <span className="font-bold text-emerald-400">Response Payload</span>
               <span className="badge badge-xs badge-success">200 OK</span>
@@ -312,7 +312,7 @@ export default function ApisVisual({ visualState, accentHex }: ApisVisualProps) 
 
       {/* ── MODE 3: TYPES OF APIS ─────────────────────────────────────────── */}
       {activeTabMode === "types" && (
-        <div className="z-10 w-full max-w-5xl grid grid-cols-1 md:grid-cols-4 gap-3">
+        <div className="z-10 w-full max-w-5xl grid grid-cols-1 @3xl:grid-cols-4 gap-3">
           <div className="bg-[#121214] border border-emerald-400/30 rounded-xl p-3.5 space-y-1.5">
             <span className="badge badge-xs badge-success font-mono">Public APIs</span>
             <p className="text-xs font-bold text-zinc-200 font-mono">Open for Public Use</p>
@@ -348,7 +348,7 @@ export default function ApisVisual({ visualState, accentHex }: ApisVisualProps) 
       )}
 
       {/* ── BOTTOM QUICK DIFFERENCE BAR ────────────────────────────────────── */}
-      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-xl p-3 grid grid-cols-1 md:grid-cols-2 gap-3 text-xs font-mono">
+      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-xl p-3 grid grid-cols-1 @3xl:grid-cols-2 gap-3 text-xs font-mono">
         <div className="bg-[#18181b] border border-emerald-400/30 p-2.5 rounded-lg flex items-center gap-2.5">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#34d399" strokeWidth="2">
             <path d="M8 9l3 3-3 3M13 15h3M3 5h18a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z" />

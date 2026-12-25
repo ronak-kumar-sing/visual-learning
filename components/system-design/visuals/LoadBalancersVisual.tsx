@@ -1,12 +1,12 @@
 "use client";
 
-import { useState } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import {
   TARGET_SERVERS_POOL,
   type LoadBalancingAlgorithm,
   type LoadBalancersVisualState,
 } from "@/lib/system-design/lessons/scaling/load-balancers";
+import { useStepState } from "@/hooks/useStepState";
 
 interface LoadBalancersVisualProps {
   visualState: LoadBalancersVisualState;
@@ -18,11 +18,9 @@ export default function LoadBalancersVisual({
   accentHex,
 }: LoadBalancersVisualProps) {
   const reduced = useReducedMotion() ?? false;
-  const [tabMode, setTabMode] = useState<"algorithms" | "l4-vs-l7" | "health">("algorithms");
-  const [selectedAlgo, setSelectedAlgo] = useState<LoadBalancingAlgorithm>(
-    visualState.algorithm || "round-robin"
-  );
-  const [routedId, setRoutedId] = useState<number>(visualState.routedServerId || 1);
+  const [tabMode, setTabMode] = useStepState(visualState, (s) => s.view);
+  const [selectedAlgo, setSelectedAlgo] = useStepState(visualState, (s) => s.algorithm);
+  const [routedId, setRoutedId] = useStepState(visualState, (s) => s.routedServerId);
 
   const simulateDispatch = (algo: LoadBalancingAlgorithm) => {
     setSelectedAlgo(algo);
@@ -53,7 +51,7 @@ export default function LoadBalancersVisual({
       />
 
       {/* ── HEADER BANNER ─────────────────────────────────────────────────── */}
-      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-blue-400/30 rounded-2xl px-5 py-2.5 flex flex-col md:flex-row items-center justify-between gap-3 shadow-xl">
+      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-blue-400/30 rounded-2xl px-5 py-2.5 flex flex-col @3xl:flex-row @3xl:flex-wrap items-center justify-between gap-3 shadow-xl">
         <div>
           <h2 className="text-base font-bold text-blue-400 font-mono tracking-wide flex items-center gap-2">
             <span>⚖️</span> Load Balancer Architecture &amp; Routing
@@ -64,7 +62,7 @@ export default function LoadBalancersVisual({
         </div>
 
         {/* View Mode Switcher */}
-        <div className="join bg-[#18181b] border border-white/10 p-0.5 rounded-lg">
+        <div className="join flex-wrap justify-center max-w-full bg-[#18181b] border border-white/10 p-0.5 rounded-lg">
           <button
             className={`join-item btn btn-xs font-mono ${
               tabMode === "algorithms"
@@ -104,7 +102,7 @@ export default function LoadBalancersVisual({
           {/* Algorithm Selector Buttons */}
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-2">
             <span className="font-mono text-xs text-zinc-400 font-bold">Select Routing Algorithm:</span>
-            <div className="join bg-[#18181b] border border-white/10 p-0.5 rounded-lg">
+            <div className="join flex-wrap justify-center max-w-full bg-[#18181b] border border-white/10 p-0.5 rounded-lg">
               {[
                 { id: "round-robin", label: "Round Robin" },
                 { id: "least-connections", label: "Least Connections" },
@@ -127,7 +125,7 @@ export default function LoadBalancersVisual({
           </div>
 
           {/* Center Stage Diagram */}
-          <div className="relative flex flex-col md:flex-row items-center justify-between gap-6 p-4 bg-[#18181b] border border-white/10 rounded-xl">
+          <div className="relative flex flex-col @3xl:flex-row items-center justify-between gap-6 p-4 bg-[#18181b] border border-white/10 rounded-xl">
             {/* Left: Client */}
             <div className="p-3.5 rounded-xl border bg-[#161616] border-white/10 flex flex-col items-center gap-1.5 min-w-[120px] text-center shadow">
               <svg width="36" height="30" viewBox="0 0 44 30" fill="none">
@@ -159,7 +157,7 @@ export default function LoadBalancersVisual({
             </div>
 
             {/* Right: Target Server Pool */}
-            <div className="flex-1 grid grid-cols-1 sm:grid-cols-2 gap-2.5 w-full">
+            <div className="flex-1 grid grid-cols-1 @xl:grid-cols-2 gap-2.5 w-full">
               {TARGET_SERVERS_POOL.map((s) => {
                 const isSelected = routedId === s.id;
                 return (
@@ -198,7 +196,7 @@ export default function LoadBalancersVisual({
 
       {/* ── MODE 2: LAYER 4 VS LAYER 7 ────────────────────────────────────── */}
       {tabMode === "l4-vs-l7" && (
-        <div className="z-10 w-full max-w-5xl grid grid-cols-1 md:grid-cols-2 gap-4 font-mono text-xs">
+        <div className="z-10 w-full max-w-5xl grid grid-cols-1 @3xl:grid-cols-2 gap-4 font-mono text-xs">
           {/* Layer 4 Card */}
           <div className="bg-[#121214] border border-blue-500/30 rounded-2xl p-4 space-y-3 shadow-lg">
             <div className="flex items-center justify-between">
@@ -237,7 +235,7 @@ export default function LoadBalancersVisual({
             <span className="badge badge-xs badge-success">Periodic Ping Every 5s</span>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 @3xl:grid-cols-3 gap-3">
             <div className="p-3.5 rounded-xl bg-[#18181b] border border-emerald-400/30 space-y-1.5">
               <span className="badge badge-xs badge-success font-bold">1. Periodic Probe</span>
               <p className="font-bold text-zinc-200 text-xs">GET /healthz</p>
@@ -266,7 +264,7 @@ export default function LoadBalancersVisual({
       )}
 
       {/* ── BOTTOM QUICK DIFFERENCE BAR ────────────────────────────────────── */}
-      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-xl p-3 grid grid-cols-1 md:grid-cols-2 gap-3 text-xs font-mono">
+      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-xl p-3 grid grid-cols-1 @3xl:grid-cols-2 gap-3 text-xs font-mono">
         <div className="bg-[#18181b] border border-blue-400/30 p-2.5 rounded-lg flex items-center gap-2.5">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" strokeWidth="2">
             <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />

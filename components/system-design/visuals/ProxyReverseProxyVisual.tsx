@@ -144,7 +144,7 @@ export default function ProxyReverseProxyVisual({
       />
 
       {/* ── HEADER BANNER ─────────────────────────────────────────────────── */}
-      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-amber-400/30 rounded-2xl px-5 py-2.5 flex flex-col md:flex-row items-center justify-between gap-3 shadow-xl">
+      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-amber-400/30 rounded-2xl px-5 py-2.5 flex flex-col @3xl:flex-row @3xl:flex-wrap items-center justify-between gap-3 shadow-xl">
         <div>
           <h2 className="text-base font-bold text-amber-400 font-mono tracking-wide flex items-center gap-2">
             <span>🛡️</span> Reverse Proxy <span className="text-zinc-500">vs</span> ⚙️ Gateway Proxy <span className="text-zinc-500">vs</span> ⚖️ Load Balancer
@@ -155,7 +155,7 @@ export default function ProxyReverseProxyVisual({
         </div>
 
         {/* View Filter Buttons */}
-        <div className="join bg-[#18181b] border border-white/10 p-0.5 rounded-lg">
+        <div className="join flex-wrap justify-center max-w-full bg-[#18181b] border border-white/10 p-0.5 rounded-lg">
           <button
             className={`join-item btn btn-xs font-mono ${
               activeFilter === "all"
@@ -204,14 +204,14 @@ export default function ProxyReverseProxyVisual({
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          className={`z-10 w-full max-w-5xl bg-[#121214] border rounded-2xl p-4 flex flex-col md:flex-row items-center justify-between gap-4 transition-all shadow-lg ${
+          className={`z-10 w-full max-w-5xl bg-[#121214] border rounded-2xl p-4 flex flex-col items-center justify-between gap-4 transition-all shadow-lg ${
             effectiveMode === "reverse-proxy"
               ? "border-amber-400 ring-2 ring-amber-400/20 shadow-amber-400/10"
               : "border-white/10 opacity-80"
           }`}
         >
           {/* Left Description Card */}
-          <div className="w-full md:w-72 bg-[#18181b] border border-white/10 rounded-xl p-3.5 flex flex-col justify-between gap-2.5">
+          <div className="w-full bg-[#18181b] border border-white/10 rounded-xl p-3.5 flex flex-col justify-between gap-2.5">
             <div>
               <div className="flex items-center justify-between mb-1">
                 <span className="px-2 py-0.5 rounded bg-amber-400/20 text-amber-400 font-mono font-bold text-xs">
@@ -234,13 +234,13 @@ export default function ProxyReverseProxyVisual({
           </div>
 
           {/* Right Diagram Flow with SVG Connecting Lines */}
-          <div className="relative flex-1 flex items-center justify-between gap-3 w-full pl-2">
+          <div className="relative flex-1 flex flex-col @2xl:flex-row items-center justify-between gap-1.5 w-full @2xl:pl-2">
             {/* Requester Node */}
             <BrowserClientCard label="Users / Browsers" active={effectiveMode === "reverse-proxy"} />
 
             {/* SVG Link Connector */}
             <div className="flex flex-col items-center">
-              <svg width="32" height="12" viewBox="0 0 32 12" fill="none">
+              <svg className="my-2.5 rotate-90 @2xl:my-0 @2xl:rotate-0" width="32" height="12" viewBox="0 0 32 12" fill="none">
                 <line x1="0" y1="6" x2="26" y2="6" stroke="#fbbf24" strokeWidth="2" strokeDasharray="3 3" />
                 <polygon points="26,2 32,6 26,10" fill="#fbbf24" />
               </svg>
@@ -268,7 +268,7 @@ export default function ProxyReverseProxyVisual({
 
             {/* SVG Link Connector */}
             <div className="flex flex-col items-center">
-              <svg width="32" height="12" viewBox="0 0 32 12" fill="none">
+              <svg className="my-2.5 rotate-90 @2xl:my-0 @2xl:rotate-0" width="32" height="12" viewBox="0 0 32 12" fill="none">
                 <line x1="0" y1="6" x2="26" y2="6" stroke="#fbbf24" strokeWidth="2" strokeDasharray="3 3" />
                 <polygon points="26,2 32,6 26,10" fill="#fbbf24" />
               </svg>
@@ -284,7 +284,7 @@ export default function ProxyReverseProxyVisual({
 
             {/* SVG Link Connector */}
             <div className="flex flex-col items-center">
-              <svg width="32" height="12" viewBox="0 0 32 12" fill="none">
+              <svg className="my-2.5 rotate-90 @2xl:my-0 @2xl:rotate-0" width="32" height="12" viewBox="0 0 32 12" fill="none">
                 <line x1="0" y1="6" x2="26" y2="6" stroke="#fbbf24" strokeWidth="2" strokeDasharray="3 3" />
                 <polygon points="26,2 32,6 26,10" fill="#fbbf24" />
               </svg>
@@ -305,14 +305,14 @@ export default function ProxyReverseProxyVisual({
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          className={`z-10 w-full max-w-5xl bg-[#121214] border rounded-2xl p-4 flex flex-col md:flex-row items-center justify-between gap-4 transition-all shadow-lg ${
+          className={`z-10 w-full max-w-5xl bg-[#121214] border rounded-2xl p-4 flex flex-col items-center justify-between gap-4 transition-all shadow-lg ${
             effectiveMode === "gateway-proxy"
               ? "border-teal-400 ring-2 ring-teal-400/20 shadow-teal-400/10"
               : "border-white/10 opacity-80"
           }`}
         >
           {/* Left Description Card */}
-          <div className="w-full md:w-72 bg-[#18181b] border border-white/10 rounded-xl p-3.5 flex flex-col justify-between gap-2.5">
+          <div className="w-full bg-[#18181b] border border-white/10 rounded-xl p-3.5 flex flex-col justify-between gap-2.5">
             <div>
               <div className="flex items-center justify-between mb-1">
                 <span className="px-2 py-0.5 rounded bg-teal-400/20 text-teal-400 font-mono font-bold text-xs">
@@ -335,7 +335,7 @@ export default function ProxyReverseProxyVisual({
           </div>
 
           {/* Right Diagram Flow with SVG Connecting Lines */}
-          <div className="relative flex-1 flex items-center justify-between gap-3 w-full pl-2">
+          <div className="relative flex-1 flex flex-col @2xl:flex-row items-center justify-between gap-1.5 w-full @2xl:pl-2">
             {/* Requester Nodes Stack */}
             <div className="flex flex-col gap-1 min-w-[90px]">
               <div className="px-2 py-1 rounded bg-[#161616] border border-white/10 text-[9px] font-mono text-zinc-300 text-center">
@@ -351,7 +351,7 @@ export default function ProxyReverseProxyVisual({
 
             {/* SVG Link Connector */}
             <div className="flex flex-col items-center">
-              <svg width="32" height="12" viewBox="0 0 32 12" fill="none">
+              <svg className="my-2.5 rotate-90 @2xl:my-0 @2xl:rotate-0" width="32" height="12" viewBox="0 0 32 12" fill="none">
                 <line x1="0" y1="6" x2="26" y2="6" stroke="#2dd4bf" strokeWidth="2" strokeDasharray="3 3" />
                 <polygon points="26,2 32,6 26,10" fill="#2dd4bf" />
               </svg>
@@ -381,7 +381,7 @@ export default function ProxyReverseProxyVisual({
 
             {/* SVG Link Connector */}
             <div className="flex flex-col items-center">
-              <svg width="32" height="12" viewBox="0 0 32 12" fill="none">
+              <svg className="my-2.5 rotate-90 @2xl:my-0 @2xl:rotate-0" width="32" height="12" viewBox="0 0 32 12" fill="none">
                 <line x1="0" y1="6" x2="26" y2="6" stroke="#2dd4bf" strokeWidth="2" strokeDasharray="3 3" />
                 <polygon points="26,2 32,6 26,10" fill="#2dd4bf" />
               </svg>
@@ -397,7 +397,7 @@ export default function ProxyReverseProxyVisual({
 
             {/* SVG Link Connector */}
             <div className="flex flex-col items-center">
-              <svg width="32" height="12" viewBox="0 0 32 12" fill="none">
+              <svg className="my-2.5 rotate-90 @2xl:my-0 @2xl:rotate-0" width="32" height="12" viewBox="0 0 32 12" fill="none">
                 <line x1="0" y1="6" x2="26" y2="6" stroke="#2dd4bf" strokeWidth="2" strokeDasharray="3 3" />
                 <polygon points="26,2 32,6 26,10" fill="#2dd4bf" />
               </svg>
@@ -420,14 +420,14 @@ export default function ProxyReverseProxyVisual({
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          className={`z-10 w-full max-w-5xl bg-[#121214] border rounded-2xl p-4 flex flex-col md:flex-row items-center justify-between gap-4 transition-all shadow-lg ${
+          className={`z-10 w-full max-w-5xl bg-[#121214] border rounded-2xl p-4 flex flex-col items-center justify-between gap-4 transition-all shadow-lg ${
             effectiveMode === "load-balancer"
               ? "border-blue-400 ring-2 ring-blue-400/20 shadow-blue-400/10"
               : "border-white/10 opacity-80"
           }`}
         >
           {/* Left Description Card */}
-          <div className="w-full md:w-72 bg-[#18181b] border border-white/10 rounded-xl p-3.5 flex flex-col justify-between gap-2.5">
+          <div className="w-full bg-[#18181b] border border-white/10 rounded-xl p-3.5 flex flex-col justify-between gap-2.5">
             <div>
               <div className="flex items-center justify-between mb-1">
                 <span className="px-2 py-0.5 rounded bg-blue-400/20 text-blue-400 font-mono font-bold text-xs">
@@ -450,13 +450,13 @@ export default function ProxyReverseProxyVisual({
           </div>
 
           {/* Right Diagram Flow with SVG Connecting Lines */}
-          <div className="relative flex-1 flex items-center justify-between gap-3 w-full pl-2">
+          <div className="relative flex-1 flex flex-col @2xl:flex-row items-center justify-between gap-1.5 w-full @2xl:pl-2">
             {/* Requester Node */}
             <BrowserClientCard label="Clients" active={effectiveMode === "load-balancer"} />
 
             {/* SVG Link Connector */}
             <div className="flex flex-col items-center">
-              <svg width="32" height="12" viewBox="0 0 32 12" fill="none">
+              <svg className="my-2.5 rotate-90 @2xl:my-0 @2xl:rotate-0" width="32" height="12" viewBox="0 0 32 12" fill="none">
                 <line x1="0" y1="6" x2="26" y2="6" stroke="#60a5fa" strokeWidth="2" strokeDasharray="3 3" />
                 <polygon points="26,2 32,6 26,10" fill="#60a5fa" />
               </svg>
@@ -484,7 +484,7 @@ export default function ProxyReverseProxyVisual({
 
             {/* SVG Link Connector */}
             <div className="flex flex-col items-center">
-              <svg width="32" height="12" viewBox="0 0 32 12" fill="none">
+              <svg className="my-2.5 rotate-90 @2xl:my-0 @2xl:rotate-0" width="32" height="12" viewBox="0 0 32 12" fill="none">
                 <line x1="0" y1="6" x2="26" y2="6" stroke="#60a5fa" strokeWidth="2" strokeDasharray="3 3" />
                 <polygon points="26,2 32,6 26,10" fill="#60a5fa" />
               </svg>
@@ -500,7 +500,7 @@ export default function ProxyReverseProxyVisual({
 
             {/* SVG Link Connector */}
             <div className="flex flex-col items-center">
-              <svg width="32" height="12" viewBox="0 0 32 12" fill="none">
+              <svg className="my-2.5 rotate-90 @2xl:my-0 @2xl:rotate-0" width="32" height="12" viewBox="0 0 32 12" fill="none">
                 <line x1="0" y1="6" x2="26" y2="6" stroke="#60a5fa" strokeWidth="2" strokeDasharray="3 3" />
                 <polygon points="26,2 32,6 26,10" fill="#60a5fa" />
               </svg>
@@ -521,7 +521,7 @@ export default function ProxyReverseProxyVisual({
         <div className="text-[11px] font-mono font-bold text-zinc-400 uppercase tracking-wider text-center">
           ── Quick Difference Summary ──
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+        <div className="grid grid-cols-1 @3xl:grid-cols-3 gap-3 text-xs">
           <div className="bg-[#18181b] border border-amber-400/30 p-2.5 rounded-lg flex items-center gap-2.5">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" strokeWidth="2">
               <path d="M12 2L3 7v6c0 5.5 3.8 10 9 11 5.2-1 9-5.5 9-11V7l-9-5z" />

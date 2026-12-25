@@ -16,6 +16,7 @@ export const SAMPLE_REPLICAS: ReplicaNodeItem[] = [
 
 export interface ReplicationVisualState {
   currentStepIndex: number;
+  phase: "write" | "stream" | "read" | "failover";
   replicationType: "async" | "sync";
   primaryAlive: boolean;
   promotedLeaderId: number | null;
@@ -54,6 +55,7 @@ export const replicationLesson: Lesson = {
       },
       visualState: {
         currentStepIndex: 0,
+        phase: "write",
         replicationType: "async",
         primaryAlive: true,
         promotedLeaderId: null,
@@ -72,6 +74,7 @@ export const replicationLesson: Lesson = {
       },
       visualState: {
         currentStepIndex: 1,
+        phase: "stream",
         replicationType: "async",
         primaryAlive: true,
         promotedLeaderId: null,
@@ -90,6 +93,7 @@ export const replicationLesson: Lesson = {
       },
       visualState: {
         currentStepIndex: 2,
+        phase: "read",
         replicationType: "async",
         primaryAlive: true,
         promotedLeaderId: null,
@@ -108,9 +112,10 @@ export const replicationLesson: Lesson = {
       },
       visualState: {
         currentStepIndex: 3,
+        phase: "failover",
         replicationType: "async",
         primaryAlive: false,
-        promotedLeaderId: 2,
+        promotedLeaderId: 1,
         writeInProgress: false,
       } satisfies ReplicationVisualState,
     },

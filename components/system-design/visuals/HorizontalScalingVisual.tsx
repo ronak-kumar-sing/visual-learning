@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import type { HorizontalScalingVisualState } from "@/lib/system-design/lessons/scaling/horizontal-scaling";
+import { useStepState } from "@/hooks/useStepState";
 
 interface HorizontalScalingVisualProps {
   visualState: HorizontalScalingVisualState;
@@ -60,8 +60,8 @@ export default function HorizontalScalingVisual({
   accentHex,
 }: HorizontalScalingVisualProps) {
   const reduced = useReducedMotion() ?? false;
-  const [nodeCount, setNodeCount] = useState(visualState.nodeCount || 3);
-  const [deadNodeId, setDeadNodeId] = useState<number | null>(visualState.deadNodeId);
+  const [nodeCount, setNodeCount] = useStepState(visualState, (s) => s.nodeCount);
+  const [deadNodeId, setDeadNodeId] = useStepState(visualState, (s) => s.deadNodeId);
 
   const addNode = () => setNodeCount((prev) => Math.min(prev + 1, 8));
   const removeNode = () => setNodeCount((prev) => Math.max(prev - 1, 1));
@@ -87,7 +87,7 @@ export default function HorizontalScalingVisual({
       />
 
       {/* ── HEADER BANNER ─────────────────────────────────────────────────── */}
-      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-blue-400/30 rounded-2xl px-5 py-2.5 flex flex-col md:flex-row items-center justify-between gap-3 shadow-xl">
+      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-blue-400/30 rounded-2xl px-5 py-2.5 flex flex-col @3xl:flex-row @3xl:flex-wrap items-center justify-between gap-3 shadow-xl">
         <div>
           <h2 className="text-base font-bold text-blue-400 font-mono tracking-wide flex items-center gap-2">
             <span>🌐</span> Horizontal Scaling (Scale-Out Architecture)
@@ -99,7 +99,7 @@ export default function HorizontalScalingVisual({
 
         {/* Dynamic Controls */}
         <div className="flex items-center gap-2 font-mono text-xs">
-          <div className="join bg-[#18181b] border border-white/10 p-0.5 rounded-lg">
+          <div className="join flex-wrap justify-center max-w-full bg-[#18181b] border border-white/10 p-0.5 rounded-lg">
             <button
               onClick={removeNode}
               disabled={nodeCount <= 1}
@@ -131,7 +131,7 @@ export default function HorizontalScalingVisual({
       </div>
 
       {/* ── CENTER STAGE: LOAD BALANCER & DISTRIBUTED WORKER POOL ─────────── */}
-      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-2xl p-5 flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
+      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-2xl p-5 flex flex-col @3xl:flex-row items-center justify-between gap-6 shadow-xl">
         {/* Left: Incoming Traffic */}
         <div className="p-3.5 rounded-xl border bg-[#161616] border-white/10 flex flex-col items-center gap-1.5 min-w-[120px] text-center">
           <svg width="36" height="30" viewBox="0 0 44 30" fill="none">
@@ -194,7 +194,7 @@ export default function HorizontalScalingVisual({
         </div>
 
         {/* Right: Worker Nodes Pool Grid */}
-        <div className="flex-1 grid grid-cols-1 sm:grid-cols-2 gap-2.5 w-full">
+        <div className="flex-1 grid grid-cols-1 @xl:grid-cols-2 gap-2.5 w-full">
           <AnimatePresence>
             {activeNodes.map((id) => (
               <WorkerNodeCard
@@ -209,7 +209,7 @@ export default function HorizontalScalingVisual({
       </div>
 
       {/* ── BOTTOM QUICK DIFFERENCE BAR ────────────────────────────────────── */}
-      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-xl p-3 grid grid-cols-1 md:grid-cols-2 gap-3 text-xs font-mono">
+      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-xl p-3 grid grid-cols-1 @3xl:grid-cols-2 gap-3 text-xs font-mono">
         <div className="bg-[#18181b] border border-blue-400/30 p-2.5 rounded-lg flex items-center gap-2.5">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" strokeWidth="2">
             <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />

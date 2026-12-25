@@ -33,6 +33,7 @@ export const QUEUE_COMPARISONS: QueueSystemComparison[] = [
 
 export interface MessageQueuesVisualState {
   currentStepIndex: number;
+  view: "simulator" | "matrix" | "dlq";
   selectedEngine: QueueEngine;
   queueDepth: number;
   isConsumerLagging: boolean;
@@ -71,6 +72,7 @@ export const messageQueuesLesson: Lesson = {
       },
       visualState: {
         currentStepIndex: 0,
+        view: "simulator",
         selectedEngine: "kafka",
         queueDepth: 1420,
         isConsumerLagging: true,
@@ -88,6 +90,7 @@ export const messageQueuesLesson: Lesson = {
       },
       visualState: {
         currentStepIndex: 1,
+        view: "simulator",
         selectedEngine: "kafka",
         queueDepth: 800,
         isConsumerLagging: false,
@@ -105,6 +108,7 @@ export const messageQueuesLesson: Lesson = {
       },
       visualState: {
         currentStepIndex: 2,
+        view: "dlq",
         selectedEngine: "rabbitmq",
         queueDepth: 12,
         isConsumerLagging: false,

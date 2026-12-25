@@ -6,6 +6,7 @@ import {
   USER_TABLE_COLUMNS,
   type VerticalPartitioningVisualState,
 } from "@/lib/system-design/lessons/db-internals/vertical-partitioning";
+import { useStepState } from "@/hooks/useStepState";
 
 interface VerticalPartitioningVisualProps {
   visualState: VerticalPartitioningVisualState;
@@ -17,9 +18,7 @@ export default function VerticalPartitioningVisual({
   accentHex,
 }: VerticalPartitioningVisualProps) {
   const reduced = useReducedMotion() ?? false;
-  const [tabMode, setTabMode] = useState<"monolith" | "partitioned" | "page-packing">(
-    visualState.viewMode || "partitioned"
-  );
+  const [tabMode, setTabMode] = useStepState(visualState, (s) => s.viewMode);
   const [activeQuery, setActiveQuery] = useState<"core" | "full">("core");
 
   return (
@@ -38,7 +37,7 @@ export default function VerticalPartitioningVisual({
       />
 
       {/* ── HEADER BANNER ─────────────────────────────────────────────────── */}
-      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-orange-400/30 rounded-2xl px-5 py-2.5 flex flex-col md:flex-row items-center justify-between gap-3 shadow-xl">
+      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-orange-400/30 rounded-2xl px-5 py-2.5 flex flex-col @3xl:flex-row @3xl:flex-wrap items-center justify-between gap-3 shadow-xl">
         <div>
           <h2 className="text-base font-bold text-orange-400 font-mono tracking-wide flex items-center gap-2">
             <span>✂️</span> Vertical Partitioning (Column-Based Splitting)
@@ -49,7 +48,7 @@ export default function VerticalPartitioningVisual({
         </div>
 
         {/* View Mode Switcher */}
-        <div className="join bg-[#18181b] border border-white/10 p-0.5 rounded-lg">
+        <div className="join flex-wrap justify-center max-w-full bg-[#18181b] border border-white/10 p-0.5 rounded-lg">
           <button
             className={`join-item btn btn-xs font-mono ${
               tabMode === "monolith"
@@ -86,12 +85,12 @@ export default function VerticalPartitioningVisual({
       {/* ── MODE 1: BLOATED MONOLITH ──────────────────────────────────────── */}
       {tabMode === "monolith" && (
         <div className="z-10 w-full max-w-5xl bg-[#121214] border border-red-500/30 rounded-2xl p-4 flex flex-col gap-4 shadow-xl font-mono text-xs">
-          <div className="flex items-center justify-between border-b border-white/10 pb-2">
+          <div className="flex flex-wrap items-center justify-between gap-1 border-b border-white/10 pb-2">
             <span className="badge badge-error font-bold text-white">Bloated Monolithic Table (users)</span>
             <span className="text-red-400">Row Size: ~10,174 Bytes (10KB / row)</span>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-2.5">
+          <div className="grid grid-cols-2 @3xl:grid-cols-3 gap-2.5">
             {USER_TABLE_COLUMNS.map((col, idx) => (
               <div
                 key={idx}
@@ -101,8 +100,8 @@ export default function VerticalPartitioningVisual({
                     : "bg-red-950/20 border-red-500/40"
                 }`}
               >
-                <div className="flex items-center justify-between">
-                  <span className="font-bold text-zinc-200">{col.name}</span>
+                <div className="flex flex-wrap items-center justify-between gap-1">
+                  <span className="font-bold text-zinc-200 break-all">{col.name}</span>
                   <span className={`badge badge-xs ${col.frequency === "hot" ? "badge-info" : "badge-error text-white"}`}>
                     {col.frequency.toUpperCase()}
                   </span>
@@ -121,10 +120,10 @@ export default function VerticalPartitioningVisual({
       {/* ── MODE 2: PARTITIONED HOT VS COLD ───────────────────────────────── */}
       {tabMode === "partitioned" && (
         <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-2xl p-4 flex flex-col gap-4 shadow-xl font-mono text-xs">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 @3xl:grid-cols-2 gap-4">
             {/* Hot Table */}
             <div className="p-4 rounded-xl border border-emerald-400/40 bg-[#18181b] space-y-2.5 shadow-lg">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-1">
                 <span className="badge badge-success font-bold text-black">users_core (Hot Table)</span>
                 <span className="text-emerald-400 text-[10px]">174 Bytes / row (Small &amp; Fast)</span>
               </div>
@@ -139,7 +138,7 @@ export default function VerticalPartitioningVisual({
 
             {/* Cold Table */}
             <div className="p-4 rounded-xl border border-blue-400/40 bg-[#18181b] space-y-2.5 shadow-lg">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-1">
                 <span className="badge badge-info font-bold">users_profile (Cold Table)</span>
                 <span className="text-blue-400 text-[10px]">10,000 Bytes / row (Heavy)</span>
               </div>
@@ -157,12 +156,12 @@ export default function VerticalPartitioningVisual({
       {/* ── MODE 3: 8KB PAGE DENSITY COMPARISON ───────────────────────────── */}
       {tabMode === "page-packing" && (
         <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-2xl p-4 flex flex-col gap-4 font-mono text-xs shadow-xl">
-          <div className="flex items-center justify-between border-b border-white/10 pb-2">
+          <div className="flex flex-wrap items-center justify-between gap-1 border-b border-white/10 pb-2">
             <span className="font-bold text-orange-400">8KB Disk Page Packing Density Comparison:</span>
             <span className="badge badge-xs badge-success">46x Memory Multiplier</span>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 @3xl:grid-cols-2 gap-4">
             <div className="p-4 rounded-xl border border-red-500/30 bg-[#18181b] space-y-2">
               <span className="badge badge-xs badge-error text-white">Before (Bloated 10KB Rows)</span>
               <p className="text-zinc-200 font-bold text-sm">0.8 Rows per 8KB Page</p>
@@ -183,7 +182,7 @@ export default function VerticalPartitioningVisual({
       )}
 
       {/* ── BOTTOM QUICK DIFFERENCE BAR ────────────────────────────────────── */}
-      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-xl p-3 grid grid-cols-1 md:grid-cols-2 gap-3 text-xs font-mono">
+      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-xl p-3 grid grid-cols-1 @3xl:grid-cols-2 gap-3 text-xs font-mono">
         <div className="bg-[#18181b] border border-orange-400/30 p-2.5 rounded-lg flex items-center gap-2.5">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fb923c" strokeWidth="2">
             <line x1="12" y1="2" x2="12" y2="22" />

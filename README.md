@@ -1,36 +1,106 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# System Design Visualizer
 
-## Getting Started
+Thirty step-by-step animated lessons on how web systems work, from IP addresses to
+idempotent APIs. Each lesson pairs a diagram with the pseudocode line that is running,
+the current state, a short narration, and interview notes.
 
-First, run the development server:
+**Live demo:** https://visual-learning-eight.vercel.app
+
+![A lesson page with the diagram, pseudocode, state and step controls](docs/screenshots/lesson.png)
+
+| Lesson catalogue | Phone layout |
+| --- | --- |
+| ![Lesson catalogue](docs/screenshots/catalogue.png) | <img src="docs/screenshots/phone.png" alt="The DNS lesson on a phone" width="260"> |
+
+## Features
+
+- Play, pause, step forward and back, restart, and four playback speeds.
+- The diagram, highlighted pseudocode line, state panel and narration move together.
+- Interactive controls inside many diagrams, such as choosing a load-balancing
+  algorithm, spending rate-limit tokens or emitting a duplicate webhook.
+- Overview, definition and interview-prep notes for every lesson.
+- Three resizable columns on wide screens and a single scrolling column on phones.
+
+## Lessons
+
+| Group | Lessons |
+| --- | --- |
+| Networking Fundamentals | Client-Server Architecture, IP Address, DNS, Proxy & Reverse Proxy, Latency |
+| Web & APIs | HTTP / HTTPS, APIs, REST API, GraphQL, Databases |
+| Scaling Foundations | SQL vs NoSQL, Vertical Scaling, Horizontal Scaling, Load Balancers |
+| Database Internals | Indexing, Replication, Sharding, Vertical Partitioning |
+| Performance & Consistency | Caching, Denormalization, CAP Theorem, Blob Storage |
+| Real-Time & Architecture | CDN, WebSockets, Webhooks, Microservices |
+| Reliability & Traffic | Message Queues, Rate Limiting, API Gateways, Idempotency |
+
+The figures in the diagrams (latencies, request rates, costs) are illustrative teaching
+values, not measurements.
+
+## Run it locally
+
+You need Node.js 22.13 or newer (or 20.19 on the 20.x line). The app needs no
+environment variables, database or API keys.
 
 ```bash
+git clone https://github.com/ronak-kumar-sing/visual-learning.git
+cd visual-learning
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000. The root address redirects to `/system-design`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+For a production build:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm start
+```
 
-## Learn More
+## Check that it works
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm test            # Vitest: lessons, step player, lesson data and theme tokens
+npm run typecheck   # generates Next.js route types, then runs tsc
+npm run lint        # ESLint
+npm run build
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The tests render every lesson and step through it, so a diagram that stops reacting to
+the step controls fails the run. They also check that every highlighted pseudocode line
+exists and that every `--sd-*` colour in use is defined. They do not check layout, so
+look at a narrow and a wide window after changing a diagram.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## How it works
 
-## Deploy on Vercel
+Each lesson is a list of steps. A step holds the narration, the pseudocode line to
+highlight, the values for the state panel and the data the diagram draws.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+| Path | What it holds |
+| --- | --- |
+| `lib/system-design/topics.ts` | The catalogue of groups and lessons |
+| `lib/system-design/lessons/` | Step data for each lesson |
+| `components/system-design/lessons/` | Lesson wrappers and their notes |
+| `components/system-design/visuals/` | The diagrams |
+| `components/lesson/` | Shared layout, controls and panels |
+| `hooks/useStepPlayer.ts` | Playback: current step, speed, play and pause |
+| `hooks/useStepState.ts` | Diagram state that follows the step and can still be clicked |
+| `app/system-design/` | Routes |
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+A diagram that lets you click around keeps its own state, but must take the step's
+values again when the step changes. Use `useStepState` for that. Copying step data into
+`useState` leaves the diagram frozen on the first step.
+
+Contributor notes for coding agents are in [AGENTS.md](AGENTS.md) and
+`.agents/skills/system-design-viz/`.
+
+## Built with
+
+Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, daisyUI, Framer Motion,
+Vitest and Testing Library.
+
+## Known limitations
+
+- `npm run lint` passes with unused-variable warnings.
+- Diagrams for cache eviction, caching strategies and consistency patterns are in the
+  code but have no lesson page yet.

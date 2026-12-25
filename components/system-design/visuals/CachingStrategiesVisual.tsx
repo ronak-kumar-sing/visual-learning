@@ -44,7 +44,7 @@ export default function CachingStrategiesVisual({
       />
 
       {/* ── HEADER BANNER ─────────────────────────────────────────────────── */}
-      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-amber-400/30 rounded-2xl px-5 py-2.5 flex flex-col md:flex-row items-center justify-between gap-3 shadow-xl">
+      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-amber-400/30 rounded-2xl px-5 py-2.5 flex flex-col @3xl:flex-row @3xl:flex-wrap items-center justify-between gap-3 shadow-xl">
         <div>
           <h2 className="text-base font-bold text-amber-400 font-mono tracking-wide flex items-center gap-2">
             <span>⚡</span> Caching Strategies &amp; Invalidation Patterns
@@ -55,7 +55,7 @@ export default function CachingStrategiesVisual({
         </div>
 
         {/* Strategy Selector Join Buttons */}
-        <div className="join bg-[#18181b] border border-white/10 p-0.5 rounded-lg">
+        <div className="join flex-wrap justify-center max-w-full bg-[#18181b] border border-white/10 p-0.5 rounded-lg">
           {CACHING_STRATEGIES.map((strat) => (
             <button
               key={strat.id}
@@ -77,7 +77,7 @@ export default function CachingStrategiesVisual({
         {/* Action Buttons */}
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-2">
           <span className="text-zinc-300 font-bold">Simulate Request Pattern:</span>
-          <div className="join bg-[#18181b] border border-white/10 p-0.5 rounded-lg">
+          <div className="join flex-wrap justify-center max-w-full bg-[#18181b] border border-white/10 p-0.5 rounded-lg">
             <button
               onClick={() => setSimAction("hit")}
               className={`join-item btn btn-xs font-mono ${
@@ -106,7 +106,7 @@ export default function CachingStrategiesVisual({
         </div>
 
         {/* Diagram Nodes */}
-        <div className="relative flex flex-col md:flex-row items-center justify-between gap-6 p-4 bg-[#18181b] border border-white/10 rounded-xl">
+        <div className="relative flex flex-col @3xl:flex-row items-center justify-between gap-6 p-4 bg-[#18181b] border border-white/10 rounded-xl">
           {/* Node 1: Application Server */}
           <div className="p-3.5 rounded-xl border border-white/10 bg-[#161616] flex flex-col items-center gap-1.5 min-w-[130px] text-center shadow">
             <svg width="36" height="30" viewBox="0 0 44 30" fill="none">
@@ -218,7 +218,7 @@ export default function CachingStrategiesVisual({
       </div>
 
       {/* ── BOTTOM QUICK DIFFERENCE BAR ────────────────────────────────────── */}
-      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-xl p-3 grid grid-cols-1 md:grid-cols-2 gap-3 text-xs font-mono">
+      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-xl p-3 grid grid-cols-1 @3xl:grid-cols-2 gap-3 text-xs font-mono">
         <div className="bg-[#18181b] border border-amber-400/30 p-2.5 rounded-lg flex items-center gap-2.5">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" strokeWidth="2">
             <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />

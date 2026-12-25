@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
 type StateValue = string | number | boolean;
@@ -22,25 +22,24 @@ function formatValue(v: StateValue): string {
   return String(v);
 }
 
-export default function StatePanel({ state, accentHex }: StatePanelProps) {
-  const prevRef = useRef<Record<string, StateValue>>({});
-  const [flashKeys, setFlashKeys] = useState<Set<string>>(new Set());
+const NOTHING = new Set<string>();
 
+export default function StatePanel({ state, accentHex }: StatePanelProps) {
+  // The rows that differ from the previous step (all of them on the first).
+  const [latest, setLatest] = useState(() => ({ state, changed: new Set(Object.keys(state)) }));
+  if (latest.state !== state) {
+    const changed = Object.keys(state).filter((key) => latest.state[key] !== state[key]);
+    setLatest({ state, changed: new Set(changed) });
+  }
+
+  // The highlight fades 600ms after a step arrives.
+  const [settled, setSettled] = useState<Record<string, StateValue> | null>(null);
   useEffect(() => {
-    const changed = new Set<string>();
-    for (const key of Object.keys(state)) {
-      if (prevRef.current[key] !== state[key]) {
-        changed.add(key);
-      }
-    }
-    if (changed.size > 0) {
-      setFlashKeys(changed);
-      const timer = setTimeout(() => setFlashKeys(new Set()), 600);
-      prevRef.current = { ...state };
-      return () => clearTimeout(timer);
-    }
-    prevRef.current = { ...state };
+    const timer = setTimeout(() => setSettled(state), 600);
+    return () => clearTimeout(timer);
   }, [state]);
+
+  const flashKeys = settled === state ? NOTHING : latest.changed;
 
   const entries = Object.entries(state);
 

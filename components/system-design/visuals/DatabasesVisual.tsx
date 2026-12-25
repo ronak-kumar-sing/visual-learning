@@ -6,6 +6,7 @@ import {
   ACID_PROPERTIES,
   type DatabasesVisualState,
 } from "@/lib/system-design/lessons/web-apis/databases";
+import { useStepState } from "@/hooks/useStepState";
 
 interface DatabasesVisualProps {
   visualState: DatabasesVisualState;
@@ -82,29 +83,39 @@ function TransactionEngineCard({ active }: { active?: boolean }) {
   );
 }
 
+// The ACID property each lesson step is about.
+const STEP_ACID = ["A", "I", "C", "D"];
+
 export default function DatabasesVisual({ visualState, accentHex }: DatabasesVisualProps) {
   const reduced = useReducedMotion() ?? false;
-  const [tabMode, setTabMode] = useState<"acid" | "sql-vs-nosql" | "storage-engine">("acid");
-  const [simAccountA, setSimAccountA] = useState(500);
-  const [simAccountB, setSimAccountB] = useState(500);
-  const [simStatus, setSimStatus] = useState<"idle" | "in-flight" | "committed" | "rolled-back">("idle");
-  const [selectedAcid, setSelectedAcid] = useState(ACID_PROPERTIES[0]);
+  const [tabMode, setTabMode] = useStepState(visualState, (): "acid" | "sql-vs-nosql" | "storage-engine" => "acid");
+  const [simAccountA, setSimAccountA] = useStepState(visualState, (s) => s.accountA);
+  const [simAccountB, setSimAccountB] = useStepState(visualState, (s) => s.accountB);
+  const [simStatus, setSimStatus] = useStepState(visualState, (s): "idle" | "in-flight" | "committed" | "rolled-back" => s.transactionStatus);
+  const [selectedAcid, setSelectedAcid] = useStepState(visualState, (s) => ACID_PROPERTIES.find((p) => p.letter === STEP_ACID[s.currentStepIndex]) ?? ACID_PROPERTIES[0]);
+
+  // True only while the reader's own simulation is running.
+  const [isBusy, setIsBusy] = useState(false);
 
   const handleSimTransfer = () => {
+    setIsBusy(true);
     setSimStatus("in-flight");
     setTimeout(() => {
       setSimAccountA((prev) => prev - 100);
       setSimAccountB((prev) => prev + 100);
       setSimStatus("committed");
+      setIsBusy(false);
     }, 900);
   };
 
   const handleSimRollback = () => {
+    setIsBusy(true);
     setSimStatus("rolled-back");
     setTimeout(() => {
       setSimAccountA(500);
       setSimAccountB(500);
       setSimStatus("idle");
+      setIsBusy(false);
     }, 1200);
   };
 
@@ -127,7 +138,7 @@ export default function DatabasesVisual({ visualState, accentHex }: DatabasesVis
       />
 
       {/* ── HEADER BANNER ─────────────────────────────────────────────────── */}
-      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-emerald-400/30 rounded-2xl px-5 py-2.5 flex flex-col md:flex-row items-center justify-between gap-3 shadow-xl">
+      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-emerald-400/30 rounded-2xl px-5 py-2.5 flex flex-col @3xl:flex-row @3xl:flex-wrap items-center justify-between gap-3 shadow-xl">
         <div>
           <h2 className="text-base font-bold text-emerald-400 font-mono tracking-wide flex items-center gap-2">
             <span>🗄️</span> Databases &amp; ACID Transaction Engine
@@ -138,7 +149,7 @@ export default function DatabasesVisual({ visualState, accentHex }: DatabasesVis
         </div>
 
         {/* View Mode Switcher */}
-        <div className="join bg-[#18181b] border border-white/10 p-0.5 rounded-lg">
+        <div className="join flex-wrap justify-center max-w-full bg-[#18181b] border border-white/10 p-0.5 rounded-lg">
           <button
             className={`join-item btn btn-xs font-mono ${
               tabMode === "acid"
@@ -176,7 +187,7 @@ export default function DatabasesVisual({ visualState, accentHex }: DatabasesVis
       {tabMode === "acid" && (
         <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-2xl p-4 flex flex-col gap-4 shadow-xl">
           {/* ACID Properties 4-Chip Bar */}
-          <div className="grid grid-cols-4 gap-2 font-mono text-center text-xs">
+          <div className="grid grid-cols-2 @xl:grid-cols-4 gap-2 font-mono text-center text-xs">
             {ACID_PROPERTIES.map((p) => {
               const isSelected = selectedAcid.letter === p.letter;
               return (
@@ -199,7 +210,7 @@ export default function DatabasesVisual({ visualState, accentHex }: DatabasesVis
           </div>
 
           {/* Interactive Bank Transfer Stage with Live SVG Connectors */}
-          <div className="relative flex items-center justify-between gap-4 p-5 bg-[#18181b] border border-white/10 rounded-xl overflow-hidden">
+          <div className="relative flex flex-col @2xl:flex-row items-center justify-between gap-4 p-5 bg-[#18181b] border border-white/10 rounded-xl overflow-hidden">
             {/* Account A */}
             <AccountCard
               name="Account A (Sender)"
@@ -212,7 +223,8 @@ export default function DatabasesVisual({ visualState, accentHex }: DatabasesVis
             <div className="flex-1 flex flex-col items-center justify-center px-4 gap-2">
               <TransactionEngineCard active={simStatus === "in-flight" || stepIndex > 0} />
 
-              <svg width="100%" height="12" viewBox="0 0 240 12" fill="none">
+              <span aria-hidden="true" className="@2xl:hidden text-zinc-500 text-sm leading-none">↓</span>
+              <svg className="hidden @2xl:block" width="100%" height="12" viewBox="0 0 240 12" fill="none">
                 <motion.line
                   x1="0"
                   y1="6"
@@ -227,17 +239,17 @@ export default function DatabasesVisual({ visualState, accentHex }: DatabasesVis
                 <polygon points="230,2 240,6 230,10" fill="#34d399" />
               </svg>
 
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center justify-center gap-2">
                 <button
                   onClick={handleSimTransfer}
-                  disabled={simStatus === "in-flight"}
+                  disabled={isBusy}
                   className="btn btn-xs btn-success font-mono font-bold"
                 >
                   Transfer $100 (COMMIT)
                 </button>
                 <button
                   onClick={handleSimRollback}
-                  disabled={simStatus === "in-flight"}
+                  disabled={isBusy}
                   className="btn btn-xs btn-error font-mono font-bold"
                 >
                   Simulate Crash (ROLLBACK)
@@ -267,7 +279,7 @@ export default function DatabasesVisual({ visualState, accentHex }: DatabasesVis
 
       {/* ── MODE 2: SQL VS NOSQL BREAKDOWN ────────────────────────────────── */}
       {tabMode === "sql-vs-nosql" && (
-        <div className="z-10 w-full max-w-5xl grid grid-cols-1 md:grid-cols-2 gap-4 font-mono text-xs">
+        <div className="z-10 w-full max-w-5xl grid grid-cols-1 @3xl:grid-cols-2 gap-4 font-mono text-xs">
           {/* SQL Card */}
           <div className="bg-[#121214] border border-blue-500/30 rounded-2xl p-4 space-y-3 shadow-lg">
             <div className="flex items-center justify-between">
@@ -304,7 +316,7 @@ export default function DatabasesVisual({ visualState, accentHex }: DatabasesVis
           <h3 className="font-bold text-emerald-400 uppercase tracking-wider text-xs">
             Storage Engine Internals (Buffer Pool ➔ WAL ➔ Disk):
           </h3>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 @3xl:grid-cols-3 gap-3">
             <div className="p-3.5 rounded-xl bg-[#18181b] border border-blue-400/30 space-y-1.5">
               <span className="badge badge-xs badge-info">1. Buffer Pool (RAM)</span>
               <p className="font-bold text-zinc-200 text-xs">In-Memory Page Cache</p>
@@ -333,7 +345,7 @@ export default function DatabasesVisual({ visualState, accentHex }: DatabasesVis
       )}
 
       {/* ── BOTTOM QUICK DIFFERENCE BAR ────────────────────────────────────── */}
-      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-xl p-3 grid grid-cols-1 md:grid-cols-2 gap-3 text-xs font-mono">
+      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-xl p-3 grid grid-cols-1 @3xl:grid-cols-2 gap-3 text-xs font-mono">
         <div className="bg-[#18181b] border border-emerald-400/30 p-2.5 rounded-lg flex items-center gap-2.5">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#34d399" strokeWidth="2">
             <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />

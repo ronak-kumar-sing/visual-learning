@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState, useCallback, useEffect, type ReactNode } from "react";
+import { useState, useCallback, useEffect, type CSSProperties, type ReactNode } from "react";
 import type { Topic, Group } from "@/lib/system-design/topics";
 import type { Lesson, LessonStep } from "@/lib/system-design/types";
 import { useStepPlayer } from "@/hooks/useStepPlayer";
@@ -47,8 +47,8 @@ export default function LessonShell({
   const [activeTab, setActiveTab] = useState<"overview" | "definition" | "interview">("overview");
 
   // Resizable sidebar states (pixels) - expanded bounds up to 800px / 900px
-  const [leftWidth, setLeftWidth] = useState(320);
-  const [rightWidth, setRightWidth] = useState(360);
+  const [leftWidth, setLeftWidth] = useState(280);
+  const [rightWidth, setRightWidth] = useState(320);
   const [isResizingLeft, setIsResizingLeft] = useState(false);
   const [isResizingRight, setIsResizingRight] = useState(false);
 
@@ -83,12 +83,12 @@ export default function LessonShell({
 
   return (
     <div
-      className="flex flex-col h-screen overflow-hidden select-none"
+      className="flex flex-col min-h-screen lg:h-screen lg:overflow-hidden select-none"
       style={{ backgroundColor: "var(--sd-bg)", color: "var(--sd-text)" }}
     >
       {/* ── Top bar ───────────────────────────────────────────────────────── */}
       <header
-        className="flex-shrink-0 flex items-center gap-3 px-5 py-2.5 border-b z-20"
+        className="flex-shrink-0 flex items-center gap-3 px-3 sm:px-5 py-2.5 border-b z-20"
         style={{
           backgroundColor: "var(--sd-surface)",
           borderColor: "var(--sd-border)",
@@ -111,7 +111,7 @@ export default function LessonShell({
 
         <div className="ml-auto flex items-center gap-2">
           <span
-            className="rounded-full px-2.5 py-0.5 text-[11px] font-medium"
+            className="hidden sm:inline-block rounded-full px-2.5 py-0.5 text-[11px] font-medium"
             style={{
               backgroundColor: group.accentHex + "18",
               color: group.accentHex,
@@ -136,17 +136,18 @@ export default function LessonShell({
         </div>
       </header>
 
-      {/* ── Main 3-column area ────────────────────────────────────────────── */}
-      <div className="flex flex-1 min-h-0 overflow-hidden relative">
+      {/* ── Three columns on large screens, one scrolling column below that ── */}
+      <div className="flex flex-col lg:flex-row flex-1 min-h-0 lg:overflow-hidden relative">
 
         {/* Left Sidebar */}
         <aside
-          className="hidden lg:flex flex-col flex-shrink-0 border-r overflow-y-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden transition-all duration-75 relative"
+          aria-label="Lesson notes"
+          className="order-3 lg:order-none flex flex-col flex-shrink-0 w-full lg:w-(--panel-width) border-t lg:border-t-0 lg:border-r lg:overflow-y-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden transition-all duration-75 relative"
           style={{
-            width: `${leftWidth}px`,
+            "--panel-width": `${leftWidth}px`,
             borderColor: "var(--sd-border)",
             backgroundColor: "var(--sd-surface)",
-          }}
+          } as CSSProperties}
         >
           {/* Sidebar Navigation Tabs */}
           <div className="p-3 border-b" style={{ borderColor: "var(--sd-border)" }}>
@@ -276,10 +277,11 @@ export default function LessonShell({
 
         {/* Center: Animation stage */}
         <main
-          className="flex-1 min-w-0 flex flex-col overflow-hidden"
+          className="order-1 lg:order-none flex-none lg:flex-1 h-[65vh] min-h-[360px] lg:h-auto lg:min-h-0 min-w-0 flex flex-col overflow-hidden"
           style={{ backgroundColor: "var(--sd-bg)" }}
         >
-          <div className="flex-1 min-h-0 relative">
+          {/* A size container, so the diagrams lay out for the room they really have. */}
+          <div className="@container flex-1 min-h-0 relative">
             {visual(step, player.currentStep)}
           </div>
         </main>
@@ -287,7 +289,7 @@ export default function LessonShell({
         {/* Right resizer handle with grip dots */}
         <div
           onMouseDown={startResizingRight}
-          className="hidden md:flex w-2.5 hover:w-3 bg-transparent hover:bg-amber-400/40 active:bg-amber-400 cursor-col-resize z-30 transition-all items-center justify-center group"
+          className="hidden lg:flex w-2.5 hover:w-3 bg-transparent hover:bg-amber-400/40 active:bg-amber-400 cursor-col-resize z-30 transition-all items-center justify-center group"
           title="Drag to resize Right Panel (expandable up to 900px)"
         >
           <div className="w-0.5 h-8 rounded bg-zinc-600 group-hover:bg-amber-400" />
@@ -295,12 +297,13 @@ export default function LessonShell({
 
         {/* Right: panels (Pseudocode, State, Narration) */}
         <aside
-          className="hidden md:flex flex-col flex-shrink-0 border-l overflow-y-auto gap-3 p-3 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden transition-all duration-75"
+          aria-label="Step details"
+          className="order-2 lg:order-none flex flex-col flex-shrink-0 w-full lg:w-(--panel-width) border-t lg:border-t-0 lg:border-l lg:overflow-y-auto gap-3 p-3 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden transition-all duration-75"
           style={{
-            width: `${rightWidth}px`,
+            "--panel-width": `${rightWidth}px`,
             borderColor: "var(--sd-border)",
             backgroundColor: "var(--sd-surface)",
-          }}
+          } as CSSProperties}
         >
           <PseudocodePanel
             lines={lesson.pseudocode}
@@ -308,14 +311,11 @@ export default function LessonShell({
             accentHex={group.accentHex}
           />
           <StatePanel state={step.state} accentHex={group.accentHex} />
-          <NarrationBar text={step.narration} stepKey={player.currentStep} />
+          {/* On small screens the explanation comes first. */}
+          <div className="order-first lg:order-none">
+            <NarrationBar text={step.narration} stepKey={player.currentStep} />
+          </div>
         </aside>
-      </div>
-
-      {/* Mobile: panels stacked below animation */}
-      <div className="md:hidden flex flex-col gap-3 p-3 border-t" style={{ borderColor: "var(--sd-border)" }}>
-        <NarrationBar text={step.narration} stepKey={player.currentStep} />
-        <StatePanel state={step.state} accentHex={group.accentHex} />
       </div>
 
       {/* ── Bottom: step controls ─────────────────────────────────────────── */}

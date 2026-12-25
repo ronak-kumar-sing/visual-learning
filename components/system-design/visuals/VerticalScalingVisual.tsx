@@ -1,11 +1,11 @@
 "use client";
 
-import { useState } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import {
   HARDWARE_TIERS,
   type VerticalScalingVisualState,
 } from "@/lib/system-design/lessons/scaling/vertical-scaling";
+import { useStepState } from "@/hooks/useStepState";
 
 interface VerticalScalingVisualProps {
   visualState: VerticalScalingVisualState;
@@ -17,9 +17,7 @@ export default function VerticalScalingVisual({
   accentHex,
 }: VerticalScalingVisualProps) {
   const reduced = useReducedMotion() ?? false;
-  const [selectedTierId, setSelectedTierId] = useState(
-    visualState.activeTierId || "small"
-  );
+  const [selectedTierId, setSelectedTierId] = useStepState(visualState, (s) => s.activeTierId);
 
   const activeTier =
     HARDWARE_TIERS.find((t) => t.id === selectedTierId) || HARDWARE_TIERS[0];
@@ -40,7 +38,7 @@ export default function VerticalScalingVisual({
       />
 
       {/* ── HEADER BANNER ─────────────────────────────────────────────────── */}
-      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-blue-400/30 rounded-2xl px-5 py-2.5 flex flex-col md:flex-row items-center justify-between gap-3 shadow-xl">
+      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-blue-400/30 rounded-2xl px-5 py-2.5 flex flex-col @3xl:flex-row @3xl:flex-wrap items-center justify-between gap-3 shadow-xl">
         <div>
           <h2 className="text-base font-bold text-blue-400 font-mono tracking-wide flex items-center gap-2">
             <span>🚀</span> Vertical Scaling (Scale-Up Architecture)
@@ -51,7 +49,7 @@ export default function VerticalScalingVisual({
         </div>
 
         {/* Tier Selector Join Buttons */}
-        <div className="join bg-[#18181b] border border-white/10 p-0.5 rounded-lg">
+        <div className="join flex-wrap justify-center max-w-full bg-[#18181b] border border-white/10 p-0.5 rounded-lg">
           {HARDWARE_TIERS.map((tier) => (
             <button
               key={tier.id}
@@ -71,7 +69,7 @@ export default function VerticalScalingVisual({
       </div>
 
       {/* ── MAIN HARDWARE RACK STAGE ───────────────────────────────────────── */}
-      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-2xl p-5 flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
+      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-2xl p-5 flex flex-col @3xl:flex-row items-center justify-between gap-6 shadow-xl">
         {/* Left: Server Hardware Visualization */}
         <motion.div
           animate={{
@@ -79,7 +77,7 @@ export default function VerticalScalingVisual({
             borderColor: activeTier.isNearCeiling ? "#ef4444" : "#60a5fa",
           }}
           transition={{ duration: 0.3 }}
-          className="w-full md:w-80 bg-[#18181b] border rounded-2xl p-4 flex flex-col gap-3.5 shadow-2xl"
+          className="w-full @3xl:w-80 bg-[#18181b] border rounded-2xl p-4 flex flex-col gap-3.5 shadow-2xl"
           style={{ borderColor: activeTier.isNearCeiling ? "#ef4444" : "#60a5fa" }}
         >
           <div className="flex items-center justify-between border-b border-white/10 pb-2">
@@ -171,7 +169,7 @@ export default function VerticalScalingVisual({
       </div>
 
       {/* ── BOTTOM QUICK DIFFERENCE BAR ────────────────────────────────────── */}
-      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-xl p-3 grid grid-cols-1 md:grid-cols-2 gap-3 text-xs font-mono">
+      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-xl p-3 grid grid-cols-1 @3xl:grid-cols-2 gap-3 text-xs font-mono">
         <div className="bg-[#18181b] border border-blue-400/30 p-2.5 rounded-lg flex items-center gap-2.5">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" strokeWidth="2">
             <path d="M12 19V5M5 12l7-7 7 7" />

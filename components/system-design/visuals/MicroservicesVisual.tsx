@@ -1,11 +1,11 @@
 "use client";
 
-import { useState } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import {
   MICROSERVICE_NODES,
   type MicroservicesVisualState,
 } from "@/lib/system-design/lessons/realtime/microservices";
+import { useStepState } from "@/hooks/useStepState";
 
 interface MicroservicesVisualProps {
   visualState: MicroservicesVisualState;
@@ -17,9 +17,9 @@ export default function MicroservicesVisual({
   accentHex,
 }: MicroservicesVisualProps) {
   const reduced = useReducedMotion() ?? false;
-  const [tabMode, setTabMode] = useState<"cluster" | "matrix" | "saga">("cluster");
-  const [activeNode, setActiveNode] = useState<string>("order");
-  const [sagaOutcome, setSagaOutcome] = useState<"success" | "compensating">("success");
+  const [tabMode, setTabMode] = useStepState(visualState, (s): "cluster" | "matrix" | "saga" => s.sagaStatus === "compensating-refund" ? "saga" : "cluster");
+  const [activeNode, setActiveNode] = useStepState(visualState, (s) => s.activeServiceId);
+  const [sagaOutcome, setSagaOutcome] = useStepState(visualState, (s): "success" | "compensating" => s.sagaStatus === "compensating-refund" ? "compensating" : "success");
 
   return (
     <div
@@ -37,7 +37,7 @@ export default function MicroservicesVisual({
       />
 
       {/* ── HEADER BANNER ─────────────────────────────────────────────────── */}
-      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-green-400/30 rounded-2xl px-5 py-2.5 flex flex-col md:flex-row items-center justify-between gap-3 shadow-xl">
+      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-green-400/30 rounded-2xl px-5 py-2.5 flex flex-col @3xl:flex-row @3xl:flex-wrap items-center justify-between gap-3 shadow-xl">
         <div>
           <h2 className="text-base font-bold text-green-400 font-mono tracking-wide flex items-center gap-2">
             <span>🧩</span> Microservices Architecture &amp; Saga Patterns
@@ -48,7 +48,7 @@ export default function MicroservicesVisual({
         </div>
 
         {/* Mode Switcher */}
-        <div className="join bg-[#18181b] border border-white/10 p-0.5 rounded-lg">
+        <div className="join flex-wrap justify-center max-w-full bg-[#18181b] border border-white/10 p-0.5 rounded-lg">
           <button
             className={`join-item btn btn-xs font-mono ${
               tabMode === "cluster"
@@ -109,7 +109,7 @@ export default function MicroservicesVisual({
             </div>
 
             {/* 4 Isolated Microservices Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
+            <div className="grid grid-cols-1 @xl:grid-cols-2 @3xl:grid-cols-4 gap-3">
               {MICROSERVICE_NODES.map((node) => (
                 <div
                   key={node.id}
@@ -198,7 +198,7 @@ export default function MicroservicesVisual({
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
+          <div className="grid grid-cols-1 @xl:grid-cols-4 gap-3">
             {[
               { step: "Step 1", title: "Create Pending Order", status: "Order Service ✓", color: "border-green-400" },
               { step: "Step 2", title: "Charge Credit Card ($149)", status: "Payment Service ✓", color: "border-green-400" },
@@ -226,7 +226,7 @@ export default function MicroservicesVisual({
       )}
 
       {/* ── BOTTOM QUICK DIFFERENCE BAR ────────────────────────────────────── */}
-      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-xl p-3 grid grid-cols-1 md:grid-cols-2 gap-3 text-xs font-mono">
+      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-xl p-3 grid grid-cols-1 @3xl:grid-cols-2 gap-3 text-xs font-mono">
         <div className="bg-[#18181b] border border-green-400/30 p-2.5 rounded-lg flex items-center gap-2.5">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4ade80" strokeWidth="2">
             <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />

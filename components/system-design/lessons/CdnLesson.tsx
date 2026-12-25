@@ -4,7 +4,7 @@ import type { Topic, Group } from "@/lib/system-design/topics";
 import type { Lesson, LessonStep } from "@/lib/system-design/types";
 import LessonShell from "@/components/lesson/LessonShell";
 import CdnVisual from "@/components/system-design/visuals/CdnVisual";
-import type { CdnVisualState } from "@/lib/system-design/lessons/perf-consistency/cdn";
+import type { CdnVisualState } from "@/lib/system-design/lessons/realtime/cdn";
 
 interface CdnLessonProps {
   topic: Topic;

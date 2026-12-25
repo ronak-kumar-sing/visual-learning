@@ -68,7 +68,7 @@ export default function HorizontalScalingLesson({
           </div>
 
           <div className="bg-blue-400/10 border border-blue-400/30 p-2 rounded-xl text-[10px] text-blue-300 font-mono">
-            💡 <strong>Pro-Tip:</strong> Always store session tokens in a central Redis cache so users don't get logged out when load balancers switch server nodes!
+            💡 <strong>Pro-Tip:</strong> Always store session tokens in a central Redis cache so users don&apos;t get logged out when load balancers switch server nodes!
           </div>
         </div>
       }

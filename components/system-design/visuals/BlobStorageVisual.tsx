@@ -1,11 +1,11 @@
 "use client";
 
-import { useState } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import {
   PRESIGNED_UPLOAD_STEPS,
   type BlobStorageVisualState,
 } from "@/lib/system-design/lessons/perf-consistency/blob-storage";
+import { useStepState } from "@/hooks/useStepState";
 
 interface BlobStorageVisualProps {
   visualState: BlobStorageVisualState;
@@ -17,20 +17,16 @@ export default function BlobStorageVisual({
   accentHex,
 }: BlobStorageVisualProps) {
   const reduced = useReducedMotion() ?? false;
-  const [tabMode, setTabMode] = useState<"presigned-flow" | "db-vs-s3" | "multipart">(
-    visualState.activeMode || "presigned-flow"
-  );
-  const [activeStep, setActiveStep] = useState<number>(1);
-  const [uploadPct, setUploadPct] = useState<number>(50);
+  const [tabMode, setTabMode] = useStepState(visualState, (s) => s.activeMode);
+  const [activeStep, setActiveStep] = useStepState(visualState, (s): number => (s.uploadProgressPct === 100 ? 4 : 1));
+  const showsAntiPattern = visualState.currentStepIndex === 0;
 
   const handleSimulateDirectUpload = () => {
     setActiveStep(1);
-    setUploadPct(0);
     setTimeout(() => {
       setActiveStep(2);
       setTimeout(() => {
         setActiveStep(3);
-        setUploadPct(100);
         setTimeout(() => setActiveStep(4), 1000);
       }, 900);
     }, 700);
@@ -52,7 +48,7 @@ export default function BlobStorageVisual({
       />
 
       {/* ── HEADER BANNER ─────────────────────────────────────────────────── */}
-      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-pink-400/30 rounded-2xl px-5 py-2.5 flex flex-col md:flex-row items-center justify-between gap-3 shadow-xl">
+      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-pink-400/30 rounded-2xl px-5 py-2.5 flex flex-col @3xl:flex-row @3xl:flex-wrap items-center justify-between gap-3 shadow-xl">
         <div>
           <h2 className="text-base font-bold text-pink-400 font-mono tracking-wide flex items-center gap-2">
             <span>📦</span> Blob &amp; Object Storage Architecture (S3 / GCS)
@@ -63,7 +59,7 @@ export default function BlobStorageVisual({
         </div>
 
         {/* Mode Switcher */}
-        <div className="join bg-[#18181b] border border-white/10 p-0.5 rounded-lg">
+        <div className="join flex-wrap justify-center max-w-full bg-[#18181b] border border-white/10 p-0.5 rounded-lg">
           <button
             className={`join-item btn btn-xs font-mono ${
               tabMode === "presigned-flow"
@@ -111,7 +107,7 @@ export default function BlobStorageVisual({
           </div>
 
           {/* 3 Main Nodes: Client, Backend App Server, Amazon S3 */}
-          <div className="relative flex flex-col md:flex-row items-center justify-between gap-6 p-4 bg-[#18181b] border border-white/10 rounded-xl">
+          <div className="relative flex flex-col @3xl:flex-row items-center justify-between gap-6 p-4 bg-[#18181b] border border-white/10 rounded-xl">
             {/* Client */}
             <div className="p-3.5 rounded-xl border border-white/10 bg-[#161616] flex flex-col items-center gap-1.5 min-w-[130px] text-center shadow">
               <svg width="36" height="30" viewBox="0 0 44 30" fill="none">
@@ -159,7 +155,7 @@ export default function BlobStorageVisual({
           </div>
 
           {/* Step Progression Cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2.5">
+          <div className="grid grid-cols-1 @xl:grid-cols-2 @3xl:grid-cols-4 gap-2.5">
             {PRESIGNED_UPLOAD_STEPS.map((s) => (
               <div
                 key={s.stepNumber}
@@ -183,9 +179,9 @@ export default function BlobStorageVisual({
 
       {/* ── MODE 2: DB BLOB VS S3 COMPARISON ──────────────────────────────── */}
       {tabMode === "db-vs-s3" && (
-        <div className="z-10 w-full max-w-5xl grid grid-cols-1 md:grid-cols-2 gap-4 font-mono text-xs">
+        <div className="z-10 w-full max-w-5xl grid grid-cols-1 @3xl:grid-cols-2 gap-4 font-mono text-xs">
           {/* Anti-Pattern Card */}
-          <div className="bg-[#121214] border border-red-500/30 rounded-2xl p-4 space-y-3 shadow-lg">
+          <div className={`bg-[#121214] border rounded-2xl p-4 space-y-3 shadow-lg transition-all ${showsAntiPattern ? "border-red-500 ring-2 ring-red-500/40" : "border-red-500/30 opacity-50"}`}>
             <div className="flex items-center justify-between">
               <span className="badge badge-error text-white font-bold">Database BLOB Anti-Pattern</span>
               <span className="text-red-400 text-[10px]">BYTEA in PostgreSQL</span>
@@ -198,7 +194,7 @@ export default function BlobStorageVisual({
           </div>
 
           {/* S3 Object Storage Card */}
-          <div className="bg-[#121214] border border-emerald-500/30 rounded-2xl p-4 space-y-3 shadow-lg">
+          <div className={`bg-[#121214] border rounded-2xl p-4 space-y-3 shadow-lg transition-all ${showsAntiPattern ? "border-emerald-500/30 opacity-50" : "border-emerald-500 ring-2 ring-emerald-500/40"}`}>
             <div className="flex items-center justify-between">
               <span className="badge badge-success text-black font-bold">Metadata in DB + File in S3</span>
               <span className="text-emerald-400 text-[10px]">Modern System Design Standard</span>
@@ -220,7 +216,7 @@ export default function BlobStorageVisual({
             <span className="badge badge-xs badge-info">High-Throughput Parallel Uploads</span>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 @3xl:grid-cols-3 gap-3">
             <div className="p-3.5 rounded-xl bg-[#18181b] border border-blue-400/30 space-y-1.5">
               <span className="badge badge-xs badge-info">1. Parallel Chunking</span>
               <p className="text-zinc-200 font-bold text-xs">Multipart Upload</p>
@@ -243,7 +239,7 @@ export default function BlobStorageVisual({
       )}
 
       {/* ── BOTTOM QUICK DIFFERENCE BAR ────────────────────────────────────── */}
-      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-xl p-3 grid grid-cols-1 md:grid-cols-2 gap-3 text-xs font-mono">
+      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-xl p-3 grid grid-cols-1 @3xl:grid-cols-2 gap-3 text-xs font-mono">
         <div className="bg-[#18181b] border border-pink-400/30 p-2.5 rounded-lg flex items-center gap-2.5">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f472b6" strokeWidth="2">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />

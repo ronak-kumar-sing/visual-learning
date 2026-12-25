@@ -1,11 +1,11 @@
 "use client";
 
-import { useState } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import {
   GATEWAY_MIDDLEWARE_PIPELINE,
   type ApiGatewaysVisualState,
 } from "@/lib/system-design/lessons/reliability/api-gateways";
+import { useStepState } from "@/hooks/useStepState";
 
 interface ApiGatewaysVisualProps {
   visualState: ApiGatewaysVisualState;
@@ -17,9 +17,9 @@ export default function ApiGatewaysVisual({
   accentHex,
 }: ApiGatewaysVisualProps) {
   const reduced = useReducedMotion() ?? false;
-  const [tabMode, setTabMode] = useState<"routing" | "bff" | "matrix">("routing");
-  const [selectedRoute, setSelectedRoute] = useState<string>("/api/v1/orders");
-  const [activeStep, setActiveStep] = useState<number>(4);
+  const [tabMode, setTabMode] = useStepState(visualState, (): "routing" | "bff" | "matrix" => "routing");
+  const [selectedRoute, setSelectedRoute] = useStepState(visualState, (s) => s.activePath);
+  const [activeStep, setActiveStep] = useStepState(visualState, (s) => s.middlewarePassed);
 
   const handleTriggerRoute = (path: string) => {
     setSelectedRoute(path);
@@ -55,7 +55,7 @@ export default function ApiGatewaysVisual({
       />
 
       {/* ── HEADER BANNER ─────────────────────────────────────────────────── */}
-      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-yellow-400/30 rounded-2xl px-5 py-2.5 flex flex-col md:flex-row items-center justify-between gap-3 shadow-xl">
+      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-yellow-400/30 rounded-2xl px-5 py-2.5 flex flex-col @3xl:flex-row @3xl:flex-wrap items-center justify-between gap-3 shadow-xl">
         <div>
           <h2 className="text-base font-bold text-yellow-400 font-mono tracking-wide flex items-center gap-2">
             <span>🚪</span> API Gateways &amp; Reverse Proxy Dispatch
@@ -66,7 +66,7 @@ export default function ApiGatewaysVisual({
         </div>
 
         {/* Mode Switcher */}
-        <div className="join bg-[#18181b] border border-white/10 p-0.5 rounded-lg">
+        <div className="join flex-wrap justify-center max-w-full bg-[#18181b] border border-white/10 p-0.5 rounded-lg">
           <button
             className={`join-item btn btn-xs font-mono ${
               tabMode === "routing"
@@ -105,7 +105,7 @@ export default function ApiGatewaysVisual({
         <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-2xl p-4 flex flex-col gap-4 shadow-xl font-mono text-xs">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-2">
             <span className="text-zinc-300 font-bold">Select Request Path:</span>
-            <div className="join bg-[#18181b] border border-white/10 p-0.5 rounded-lg">
+            <div className="join flex-wrap justify-center max-w-full bg-[#18181b] border border-white/10 p-0.5 rounded-lg">
               {["/api/v1/orders", "/api/v1/users", "/api/v1/payments"].map((p) => (
                 <button
                   key={p}
@@ -123,7 +123,7 @@ export default function ApiGatewaysVisual({
           </div>
 
           {/* 3 Main Stages: Client ➔ Gateway (Middleware) ➔ Internal Service */}
-          <div className="relative flex flex-col md:flex-row items-center justify-between gap-6 p-4 bg-[#18181b] border border-white/10 rounded-xl">
+          <div className="relative flex flex-col @3xl:flex-row items-center justify-between gap-6 p-4 bg-[#18181b] border border-white/10 rounded-xl">
             {/* Client Device Node */}
             <div className="p-3.5 rounded-xl border border-white/10 bg-[#161616] flex flex-col items-center gap-1.5 min-w-[130px] text-center shadow">
               <svg width="36" height="30" viewBox="0 0 44 30" fill="none">
@@ -173,7 +173,7 @@ export default function ApiGatewaysVisual({
           </div>
 
           {/* 4 Pipeline Middleware Steps */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2.5">
+          <div className="grid grid-cols-1 @xl:grid-cols-2 @3xl:grid-cols-4 gap-2.5">
             {GATEWAY_MIDDLEWARE_PIPELINE.map((m, i) => (
               <div
                 key={i}

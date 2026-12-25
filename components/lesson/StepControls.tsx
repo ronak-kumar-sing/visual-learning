@@ -59,7 +59,7 @@ export default function StepControls({
 
   return (
     <div
-      className="border-t px-6 py-4 flex flex-col gap-3"
+      className="sticky bottom-0 z-20 lg:static border-t px-3 sm:px-6 py-3 sm:py-4 flex flex-col gap-3"
       style={{ borderColor: "var(--sd-border)", backgroundColor: "var(--sd-surface)" }}
     >
       {/* Progress bar */}
@@ -112,7 +112,7 @@ export default function StepControls({
       </div>
 
       {/* Controls row */}
-      <div className="flex items-center justify-between gap-4">
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
         {/* Transport */}
         <div className="flex items-center gap-2">
           {/* Reset */}

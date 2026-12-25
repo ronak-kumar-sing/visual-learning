@@ -53,6 +53,7 @@ export const PROTOCOL_COMPARISONS: ProtocolDetailItem[] = [
 
 export interface WebsocketsVisualState {
   currentStepIndex: number;
+  view: "simulator" | "handshake" | "chat";
   selectedProtocol: RealTimeProtocol;
   activePacketCount: number;
   isUpgraded: boolean;
@@ -92,6 +93,7 @@ export const websocketsLesson: Lesson = {
       },
       visualState: {
         currentStepIndex: 0,
+        view: "simulator",
         selectedProtocol: "short-polling",
         activePacketCount: 6,
         isUpgraded: false,
@@ -109,6 +111,7 @@ export const websocketsLesson: Lesson = {
       },
       visualState: {
         currentStepIndex: 1,
+        view: "handshake",
         selectedProtocol: "websocket",
         activePacketCount: 2,
         isUpgraded: true,
@@ -126,6 +129,7 @@ export const websocketsLesson: Lesson = {
       },
       visualState: {
         currentStepIndex: 2,
+        view: "chat",
         selectedProtocol: "websocket",
         activePacketCount: 12,
         isUpgraded: true,
