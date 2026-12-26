@@ -125,6 +125,7 @@ export default function DnsVisual({ visualState }: DnsVisualProps) {
             className={`dns-node dns-${node.id}`}
             aria-current={node.id === active ? "step" : undefined}
             aria-pressed={pin === node}
+            data-inspect-step={node.id === active ? index : node.stepNum - 1}
             onMouseEnter={() => setHover(node)}
             onMouseLeave={() => setHover(null)}
             onClick={() => {
@@ -133,9 +134,7 @@ export default function DnsVisual({ visualState }: DnsVisualProps) {
             }}
             title={node.role}
           >
-            <Machine
-              type={node.id === "browser" ? "client" : node.id === "isp" ? "resolver" : "server"}
-            />
+            <Machine type={node.id === "browser" ? "client" : node.id === "isp" ? "resolver" : "server"} />
             <span>
               {node.id === "browser"
                 ? "Browser"
@@ -151,7 +150,10 @@ export default function DnsVisual({ visualState }: DnsVisualProps) {
           {focus.title} · {focus.sub}
         </strong>
         <code>{focus.ip}</code>
-        <p>{focus.role}</p>
+        <p>
+          {focus.role}
+          {pin === focus && " Use Zoom inside to inspect it."}
+        </p>
       </div>
     </div>
   );

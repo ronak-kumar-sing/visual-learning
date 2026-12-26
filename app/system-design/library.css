@@ -181,7 +181,7 @@
   border: 1px solid var(--sd-border);
 }
 .vl-pause svg { width: 13px; height: 13px; }
-.vl-scene[data-motion=paused] * { animation-play-state: paused; }
+.vl-scene[data-motion=paused] .vl-map * { animation-play-state: paused; }
 
 /* Path catalogue */
 .vl-paths { padding: 34px 0 72px; }
@@ -427,7 +427,7 @@ html:has(.vl-dialog[open]) { overflow-y: hidden; }
   .vl-query input { font-size: 14px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .vl-scene[data-motion=auto] * { animation-play-state: paused; }
+  .vl-scene[data-motion=auto] .vl-map * { animation-play-state: paused; }
   .sd-dark :is(.vl-button,.vl-path-open,.vl-machine,.vl-trace,.vl-icon) { transition: none; }
 }
 .vl-query input:focus-visible { outline: none; }

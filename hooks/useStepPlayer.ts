@@ -4,80 +4,94 @@ import { useCallback, useEffect, useState } from "react";
 
 export type Speed = 0.5 | 1 | 2 | 4;
 
-const SPEED_MS: Record<Speed, number> = {
-  0.5: 3000,
-  1: 1500,
-  2: 750,
-  4: 375,
+const SPEED_MS: Record<Speed, number> = { 0.5: 3000, 1: 1500, 2: 750, 4: 375 };
+
+type Position = {
+  step: number;
+  part: number;
+  view: "diagram" | "manual" | "auto";
+  dismissed: boolean;
+  playing: boolean;
 };
+const start: Position = { step: 0, part: 0, view: "diagram", dismissed: false, playing: false };
 
-export interface UseStepPlayerReturn {
-  currentStep: number;
-  isPlaying: boolean;
-  speed: Speed;
-  play: () => void;
-  pause: () => void;
-  next: () => void;
-  prev: () => void;
-  reset: () => void;
-  setSpeed: (s: Speed) => void;
-  goToStep: (n: number) => void;
-}
+export type UseStepPlayerReturn = ReturnType<typeof useStepPlayer>;
 
-export function useStepPlayer(totalSteps: number): UseStepPlayerReturn {
+/** A single clock controls the outer diagram and its three internal operations. */
+export function useStepPlayer(totalSteps: number, autoStep = -1) {
   const lastStep = totalSteps - 1;
-  const [storedStep, setCurrentStep] = useState(0);
-  const [isPlaying, setIsPlaying] = useState(false);
-  const [speed, setSpeedState] = useState<Speed>(1);
-  // Derived, so a shorter lesson can never leave the player out of range.
-  const currentStep = Math.min(storedStep, lastStep);
+  const [position, setPosition] = useState(start);
+  const [speed, setSpeed] = useState<Speed>(1);
+  const { part, view, playing: isPlaying, dismissed } = position;
+  const currentStep = Math.min(position.step, lastStep);
+  const inside = view !== "diagram";
+  const reveal = currentStep === autoStep && !dismissed;
 
-  // Pressing Play on the last step replays the lesson from the start.
   const play = useCallback(() => {
-    setCurrentStep((s) => (s >= lastStep ? 0 : s));
-    setIsPlaying(true);
+    setPosition((p) => {
+      if (p.view === "manual") return { ...p, part: p.part === 2 ? 0 : p.part, playing: true };
+      if (p.view === "diagram" && p.step >= lastStep) return { ...start, playing: true };
+      return { ...p, playing: true };
+    });
   }, [lastStep]);
-  const pause = useCallback(() => setIsPlaying(false), []);
-
-  const next = useCallback(
-    () => setCurrentStep((s) => Math.min(s + 1, lastStep)),
+  const pause = useCallback(() => setPosition((p) => ({ ...p, playing: false })), []);
+  const reset = useCallback(() => setPosition(start), []);
+  const move = useCallback(
+    (target: number | ((s: number) => number)) => {
+      setPosition((p) => {
+        const n = typeof target === "number" ? target : target(p.step);
+        const step = Math.max(0, Math.min(Math.floor(n), lastStep));
+        if (p.step === step) return p;
+        return { ...start, step, view: p.view === "manual" ? "manual" : "diagram", playing: p.playing };
+      });
+    },
     [lastStep],
   );
-
-  const prev = useCallback(
-    () => setCurrentStep((s) => Math.max(s - 1, 0)),
-    [],
+  const next = useCallback(() => move((n) => n + 1), [move]);
+  const prev = useCallback(() => move((n) => n - 1), [move]);
+  const zoomIn = useCallback(
+    (step: number, animate: boolean) => {
+      setPosition({
+        ...start,
+        step: Math.min(lastStep, Math.max(0, step)),
+        view: "manual",
+        playing: animate,
+      });
+    },
+    [lastStep],
   );
-
-  const reset = useCallback(() => {
-    setIsPlaying(false);
-    setCurrentStep(0);
+  const zoomOut = useCallback(() => {
+    setPosition((p) => ({
+      ...start,
+      step: p.step,
+      dismissed: true,
+      playing: p.view === "auto" && p.playing,
+    }));
+  }, []);
+  const selectPart = useCallback((part: number) => {
+    setPosition((p) => ({ ...p, part, playing: false, view: "manual" }));
   }, []);
 
-  const setSpeed = useCallback((s: Speed) => setSpeedState(s), []);
-
-  const goToStep = useCallback(
-    (n: number) =>
-      setCurrentStep(Math.max(0, Math.min(Math.floor(n), lastStep))),
-    [lastStep],
-  );
-
-  // Auto-advance. Each step gets its own timer, so a manual jump restarts the wait.
   useEffect(() => {
     if (!isPlaying) return;
-
-    const timer = setTimeout(
-      () => {
-        const nextStep = Math.min(currentStep + 1, lastStep);
-        setCurrentStep(nextStep);
-        if (nextStep === lastStep) setIsPlaying(false);
-      },
-      // Already at the end (the reader jumped there): stop straight away.
-      currentStep === lastStep ? 0 : SPEED_MS[speed],
-    );
-
+    const atEnd = currentStep === lastStep;
+    const delay = inside ? SPEED_MS[speed] * 2 : atEnd && !reveal ? 0 : SPEED_MS[speed];
+    const timer = setTimeout(() => {
+      if (!inside && reveal) {
+        setPosition({ ...position, view: "auto" });
+      } else if (inside && part < 2) {
+        // A manual inspection stays on the selected lesson step.
+        setPosition({ ...position, part: part + 1, playing: view === "auto" || part !== 1 });
+      } else if (view === "manual") {
+        pause();
+      } else {
+        const step = Math.min(lastStep, currentStep + 1);
+        const playing = !atEnd && (step < lastStep || step === autoStep);
+        setPosition({ ...start, step, playing });
+      }
+    }, delay);
     return () => clearTimeout(timer);
-  }, [isPlaying, currentStep, speed, lastStep]);
+  }, [position, isPlaying, currentStep, speed, lastStep, inside, part, view, reveal, autoStep, pause]);
 
   return {
     currentStep,
@@ -89,6 +103,13 @@ export function useStepPlayer(totalSteps: number): UseStepPlayerReturn {
     prev,
     reset,
     setSpeed,
-    goToStep,
+    goToStep: move,
+    inside,
+    part,
+    guided: view === "auto",
+    autoZoom: autoStep >= 0,
+    zoomIn,
+    zoomOut,
+    selectPart,
   };
 }

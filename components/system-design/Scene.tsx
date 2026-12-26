@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useSyncExternalStore, type ReactNode } from "react";
+import { InsidePreview } from "./InsidePreview";
 import { Pause, Play } from "lucide-react";
 
 const preference = "(prefers-reduced-motion: reduce)";
@@ -26,6 +27,7 @@ export function Scene({ children }: { children: ReactNode }) {
       data-motion={playing === undefined ? "auto" : paused ? "paused" : "playing"}
     >
       {children}
+      <InsidePreview />
       <button
         className="vl-icon vl-pause"
         onClick={() => setPlaying(paused)}

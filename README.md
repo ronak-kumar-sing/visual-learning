@@ -12,6 +12,25 @@ The interactive network links to lessons. Select the laptop to explore a client 
 | --- | --- |
 | ![Lesson catalogue](docs/screenshots/catalogue.png) | <img src="docs/screenshots/phone.png" alt="The DNS lesson on a phone" width="260"> |
 
+## Zoom inside
+
+Select **Zoom inside** on the homepage or any learning path to preview a lesson and
+switch between its steps. **Open lesson** takes you to the selected step. The preview
+alone leaves progress unchanged.
+
+Each of the 108 steps has three illustrated operations. In a lesson, choose a device
+in the client-server or DNS diagram, or open the current step directly. Select an
+operation to pause and read its explanation. The small arrows change operations and
+the main controls change lesson steps. Press **Escape** or **Back to diagram** to return.
+
+**Auto zoom** opens one key sequence during playback, then returns to the diagram.
+The switch remembers your preference on this device. With reduced motion enabled,
+manual previews start paused and the diagrams change without a zoom transition.
+The internal examples follow the guided lesson data. Edits you make in a simulator
+stay in that simulator while you inspect the same step.
+
+![Inside a web server, from parsing a request to building a page](docs/screenshots/inside.png)
+
 ## Features
 
 - Search by topic, path or difficulty with **⌘ K** or **Ctrl K**. Press Enter to open the first result.
@@ -87,6 +106,7 @@ highlight, the values for the state panel and the data the diagram draws.
 | --- | --- |
 | `lib/system-design/topics.ts` | The catalogue of groups and lessons |
 | `lib/system-design/lessons/` | Step data for each lesson |
+| `lib/system-design/internals/` | One three-operation sequence per step, with one `auto` entry per lesson |
 | `components/system-design/lessons/` | Lesson wrappers and their notes |
 | `components/system-design/visuals/` | The diagrams |
 | `components/lesson/` | Shared layout, controls and panels |

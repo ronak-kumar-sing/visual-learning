@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight, Play } from "lucide-react";
 import { GROUPS, type Group } from "@/lib/system-design/topics";
 import { lessonUrl, nextLesson, useLibrary } from "@/hooks/useLibrary";
 import { TopicCard, accent } from "./Cards";
+import { InsidePreview } from "./InsidePreview";
 import { PathArtwork } from "./Diagrams";
 
 export function PathOverview({ group }: { group: Group }) {
@@ -27,10 +28,13 @@ export function PathOverview({ group }: { group: Group }) {
           <p>
             Path {idx + 1} of {GROUPS.length} · {done} of {group.topics.length} lessons completed
           </p>
-          <Link className="vl-button vl-primary" href={lessonUrl(nextLesson(library, group.topics))}>
-            <Play fill="currentColor" size={15} />
-            {done === group.topics.length ? "Review path" : started ? "Continue path" : "Start path"}
-          </Link>
+          <div className="vl-path-actions">
+            <Link className="vl-button vl-primary" href={lessonUrl(nextLesson(library, group.topics))}>
+              <Play fill="currentColor" size={15} />
+              {done === group.topics.length ? "Review path" : started ? "Continue path" : "Start path"}
+            </Link>
+            <InsidePreview topics={group.topics} />
+          </div>
         </div>
         <div className="vl-thumbnail">
           <PathArtwork slug={group.slug} />

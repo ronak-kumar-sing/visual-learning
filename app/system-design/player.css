@@ -95,6 +95,10 @@
   border: 1px solid var(--sd-border);
   background: var(--sd-surface);
 }
+@keyframes ls-caption { from { opacity:.65; } }
+@keyframes ls-field { from { background-color:color-mix(in srgb,var(--path-color) 15%,transparent); } }
+.ls-narration p { animation:ls-caption .18s var(--ease-out); }
+.ls-state dl > div { animation:ls-field .6s ease-out; }
 .ls-narration svg { flex-shrink: 0; color: var(--path-color); }
 .ls-detail { border-left: 1px solid var(--sd-border); }
 .ls-detail h2 { gap: 9px; font-size: 14px; font-weight: 550; padding: 17px 18px; }

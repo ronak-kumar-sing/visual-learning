@@ -15,12 +15,14 @@ import {
 import { getAdjacentTopics, type Topic, type Group } from "@/lib/system-design/topics";
 import type { Lesson, LessonStep } from "@/lib/system-design/types";
 import { useStepPlayer } from "@/hooks/useStepPlayer";
-import { lessonUrl, recordStep, resumeStep } from "@/hooks/useLibrary";
+import { lessonUrl, recordStep, resumeStep, useLibrary } from "@/hooks/useLibrary";
 import { Brand } from "@/components/system-design/Navigation";
 import { SaveLesson } from "@/components/system-design/Cards";
 import PseudocodePanel from "./PseudocodePanel";
 import StatePanel from "./StatePanel";
 import NarrationBar from "./NarrationBar";
+import { internals } from "@/lib/system-design/internals";
+import { ZoomCanvas } from "./ZoomCanvas";
 import StepControls from "./StepControls";
 
 interface LessonShellProps {
@@ -84,8 +86,10 @@ export default function LessonShell({
   callout,
   visual,
 }: LessonShellProps) {
-  const player = useStepPlayer(lesson.steps.length);
-  const { currentStep, goToStep } = player;
+  const sequences = internals[topic.slug];
+  const { autoZoom } = useLibrary();
+  const player = useStepPlayer(lesson.steps.length, autoZoom ? sequences.findIndex((item) => item.auto) : -1);
+  const { currentStep, goToStep, zoomIn } = player;
   const step = lesson.steps[currentStep];
   const last = lesson.steps.length - 1;
   const previous = useRef<number | null>(null);
@@ -101,14 +105,22 @@ export default function LessonShell({
     const opening = previous.current === null;
     previous.current = currentStep;
     if (opening) {
-      const saved = resumeStep(topic.slug, last);
-      if (saved > 0) {
-        goToStep(saved);
-        return;
+      // An explicit link from a preview takes priority over saved progress.
+      const fragment = /^#inside-(\d+)$/.exec(window.location.hash);
+      const target = fragment ? Number(fragment[1]) - 1 : -1;
+      if (target >= 0 && target <= last) {
+        zoomIn(target, false);
+        if (target !== currentStep) return;
+      } else {
+        const saved = resumeStep(topic.slug, last);
+        if (saved > 0) {
+          goToStep(saved);
+          return;
+        }
       }
     }
     recordStep(topic.slug, currentStep, last);
-  }, [topic.slug, currentStep, goToStep, last]);
+  }, [topic.slug, currentStep, goToStep, last, zoomIn]);
 
   return (
     <MotionConfig reducedMotion="user">
@@ -123,7 +135,7 @@ export default function LessonShell({
           } as CSSProperties
         }
         onKeyDown={(e) => {
-          if (e.key === "Escape") setFocused(false);
+          if (e.key === "Escape" && !player.inside) setFocused(false);
         }}
       >
         <header className="ls-top">
@@ -212,7 +224,9 @@ export default function LessonShell({
           </aside>
           <Splitter side="left" width={left} onResize={setLeft} />
           <section className="ls-center" aria-label="Lesson player">
-            <main className="ls-canvas @container">{visual(step, currentStep)}</main>
+            <ZoomCanvas player={player} sequence={sequences[currentStep]}>
+              {visual(step, currentStep)}
+            </ZoomCanvas>
             <NarrationBar text={step.narration} stepKey={currentStep} />
           </section>
           <Splitter side="right" width={right} onResize={setRight} />
@@ -222,7 +236,7 @@ export default function LessonShell({
               activeLine={step.activeLine}
               accentHex={group.accentHex}
             />
-            <StatePanel state={step.state} accentHex={group.accentHex} />
+            <StatePanel state={step.state} />
           </aside>
         </div>
 

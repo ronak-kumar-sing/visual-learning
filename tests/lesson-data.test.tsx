@@ -1,6 +1,7 @@
 import { isValidElement } from "react";
 import { describe, expect, it } from "vitest";
 import TopicPage from "@/app/system-design/[group]/[topic]/page";
+import { internals } from "@/lib/system-design/internals";
 import { TOPICS } from "@/lib/system-design/topics";
 import type { Lesson } from "@/lib/system-design/types";
 
@@ -14,6 +15,19 @@ async function lessonFor(group: string, topic: string): Promise<Lesson> {
 }
 
 describe("lesson data", () => {
+  it.each(TOPICS)("$slug has three operations per step and one guided zoom", async ({ group, slug }) => {
+    const lesson = await lessonFor(group, slug);
+    const sequences = internals[slug];
+    expect(sequences).toHaveLength(lesson.steps.length);
+    expect(sequences.filter((s) => s.auto)).toHaveLength(1);
+    for (const { component, stages } of sequences) {
+      expect(component.trim()).not.toBe("");
+      expect(stages).toHaveLength(3);
+      expect(new Set(stages.map((stage) => stage[3])).size).toBe(3);
+      expect(stages.flat().every((str) => str.trim().length > 0)).toBe(true);
+    }
+  });
+
   it.each(TOPICS)("$slug has narrated steps that point at real code lines", async ({ group, slug }) => {
     const lesson = await lessonFor(group, slug);
     expect(lesson.steps.length).toBeGreaterThan(1);

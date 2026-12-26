@@ -4,6 +4,7 @@ import { useSyncExternalStore } from "react";
 import { TOPICS_ORDERED, type Topic } from "@/lib/system-design/topics";
 
 type LibraryState = {
+  autoZoom: boolean;
   saved: string[];
   completed: string[];
   steps: Record<string, number>;
@@ -11,7 +12,7 @@ type LibraryState = {
 };
 
 const KEY = "visual-learning:library:v1";
-const EMPTY: LibraryState = { saved: [], completed: [], steps: {}, recent: [] };
+const EMPTY: LibraryState = { autoZoom: true, saved: [], completed: [], steps: {}, recent: [] };
 const valid = new Set(TOPICS_ORDERED.map((topic) => topic.slug));
 let snapshot = EMPTY;
 let cached: string | null = null;
@@ -38,6 +39,7 @@ function read() {
     }
     snapshot = {
       steps,
+      autoZoom: state.autoZoom !== false,
       saved: slugs(state.saved),
       recent: slugs(state.recent),
       completed: slugs(state.completed),
@@ -77,6 +79,10 @@ function update(state: LibraryState) {
 
 export function useLibrary() {
   return useSyncExternalStore(subscribe, read, () => EMPTY);
+}
+
+export function setAutoZoom(autoZoom: boolean) {
+  update({ ...read(), autoZoom });
 }
 
 export function toggleSaved(slug: string) {

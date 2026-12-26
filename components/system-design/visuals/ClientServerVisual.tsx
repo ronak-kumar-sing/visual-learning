@@ -41,6 +41,10 @@ export default function ClientServerVisual({ visualState }: ClientServerVisualPr
       <button
         className={`cs-node cs-${id}`}
         aria-pressed={pin === id}
+        data-inspect-step={isClient ? (phase === "complete" ? 5 : 0) : 3}
+        data-zoom-origin={
+          isClient ? phase === "idle" || phase === "complete" : phase === "processing" || returning
+        }
         onMouseEnter={() => setHover(id)}
         onMouseLeave={() => setHover(null)}
         onClick={() => {
@@ -69,9 +73,7 @@ export default function ClientServerVisual({ visualState }: ClientServerVisualPr
             <motion.div
               className="cs-packet"
               key={phase}
-              initial={
-                reduced ? false : { transform: returning ? "translateX(48%)" : "translateX(-48%)" }
-              }
+              initial={reduced ? false : { transform: returning ? "translateX(48%)" : "translateX(-48%)" }}
               animate={{
                 transform: reduced ? "none" : returning ? "translateX(-48%)" : "translateX(48%)",
               }}
@@ -93,6 +95,7 @@ export default function ClientServerVisual({ visualState }: ClientServerVisualPr
         {node ? (
           <p>
             <strong>{node === "client" ? "Client" : "Server"}</strong> · {machines[node]}
+            {pin === node && " Use Zoom inside to inspect it."}
           </p>
         ) : (
           <p>Select the client or server to explore its role.</p>
