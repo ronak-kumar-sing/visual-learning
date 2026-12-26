@@ -48,7 +48,7 @@ export default function IdempotencyLesson({
         <div className="space-y-3 text-xs text-zinc-300">
           <div>
             <p className="font-bold text-yellow-400 mb-1 font-mono text-[11px]">
-              ⭐ Mathematical Guarantee:
+              Mathematical Guarantee:
             </p>
             <p className="text-[10px] text-zinc-400 font-mono mb-2">
               f(f(x)) = f(x) ➔ 10 Retries = Exactly 1 Side Effect
@@ -60,9 +60,9 @@ export default function IdempotencyLesson({
             </ul>
           </div>
 
-          <div className="bg-[#18181b] border border-yellow-400/30 p-2.5 rounded-xl space-y-1">
+          <div className="bg-(--sd-surface-2) border border-yellow-400/30 p-2.5 rounded-xl space-y-1">
             <p className="font-bold text-yellow-400 text-[11px]">
-              💳 Financial Safety:
+              Financial Safety:
             </p>
             <p className="text-[10px] text-zinc-400 leading-relaxed font-mono">
               Accidental Double-Click: <strong>Zero Double Charge!</strong><br/>
@@ -71,7 +71,7 @@ export default function IdempotencyLesson({
           </div>
 
           <div className="bg-yellow-400/10 border border-yellow-400/30 p-2 rounded-xl text-[10px] text-yellow-300 font-mono">
-            💡 <strong>Pro-Tip:</strong> Store idempotency keys with a 24-hour TTL in Redis so late webhook retries are always safe!
+            <strong>Tip:</strong> Store idempotency keys with a 24-hour TTL in Redis so late webhook retries are always safe!
           </div>
         </div>
       }

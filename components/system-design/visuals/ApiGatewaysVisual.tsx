@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import {
   GATEWAY_MIDDLEWARE_PIPELINE,
   type ApiGatewaysVisualState,
@@ -14,9 +14,7 @@ interface ApiGatewaysVisualProps {
 
 export default function ApiGatewaysVisual({
   visualState,
-  accentHex,
 }: ApiGatewaysVisualProps) {
-  const reduced = useReducedMotion() ?? false;
   const [tabMode, setTabMode] = useStepState(visualState, (): "routing" | "bff" | "matrix" => "routing");
   const [selectedRoute, setSelectedRoute] = useStepState(visualState, (s) => s.activePath);
   const [activeStep, setActiveStep] = useStepState(visualState, (s) => s.middlewarePassed);
@@ -55,10 +53,10 @@ export default function ApiGatewaysVisual({
       />
 
       {/* ── HEADER BANNER ─────────────────────────────────────────────────── */}
-      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-yellow-400/30 rounded-2xl px-5 py-2.5 flex flex-col @3xl:flex-row @3xl:flex-wrap items-center justify-between gap-3 shadow-xl">
+      <div className="z-10 w-full max-w-5xl bg-(--sd-surface) border border-yellow-400/30 rounded-2xl px-5 py-2.5 flex flex-col @3xl:flex-row @3xl:flex-wrap items-center justify-between gap-3 shadow-xl">
         <div>
-          <h2 className="text-base font-bold text-yellow-400 font-mono tracking-wide flex items-center gap-2">
-            <span>🚪</span> API Gateways &amp; Reverse Proxy Dispatch
+          <h2 className="ls-visual-title">
+            API Gateways &amp; Reverse Proxy Dispatch
           </h2>
           <p className="text-xs text-zinc-400">
             TLS Termination · Centralized JWT Auth · Rate Limiting · BFF Pattern
@@ -66,7 +64,7 @@ export default function ApiGatewaysVisual({
         </div>
 
         {/* Mode Switcher */}
-        <div className="join flex-wrap justify-center max-w-full bg-[#18181b] border border-white/10 p-0.5 rounded-lg">
+        <div className="join flex-wrap justify-center max-w-full bg-(--sd-surface-2) border border-white/10 p-0.5 rounded-lg">
           <button
             className={`join-item btn btn-xs font-mono ${
               tabMode === "routing"
@@ -102,10 +100,10 @@ export default function ApiGatewaysVisual({
 
       {/* ── MODE 1: GATEWAY ROUTING PIPELINE ──────────────────────────────── */}
       {tabMode === "routing" && (
-        <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-2xl p-4 flex flex-col gap-4 shadow-xl font-mono text-xs">
+        <div className="z-10 w-full max-w-5xl bg-(--sd-surface) border border-white/10 rounded-2xl p-4 flex flex-col gap-4 shadow-xl font-mono text-xs">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-2">
             <span className="text-zinc-300 font-bold">Select Request Path:</span>
-            <div className="join flex-wrap justify-center max-w-full bg-[#18181b] border border-white/10 p-0.5 rounded-lg">
+            <div className="join flex-wrap justify-center max-w-full bg-(--sd-surface-2) border border-white/10 p-0.5 rounded-lg">
               {["/api/v1/orders", "/api/v1/users", "/api/v1/payments"].map((p) => (
                 <button
                   key={p}
@@ -123,9 +121,9 @@ export default function ApiGatewaysVisual({
           </div>
 
           {/* 3 Main Stages: Client ➔ Gateway (Middleware) ➔ Internal Service */}
-          <div className="relative flex flex-col @3xl:flex-row items-center justify-between gap-6 p-4 bg-[#18181b] border border-white/10 rounded-xl">
+          <div className="relative flex flex-col @3xl:flex-row items-center justify-between gap-6 p-4 bg-(--sd-surface-2) border border-white/10 rounded-xl">
             {/* Client Device Node */}
-            <div className="p-3.5 rounded-xl border border-white/10 bg-[#161616] flex flex-col items-center gap-1.5 min-w-[130px] text-center shadow">
+            <div className="p-3.5 rounded-xl border border-white/10 bg-(--sd-surface-2) flex flex-col items-center gap-1.5 min-w-[130px] text-center shadow">
               <svg width="36" height="30" viewBox="0 0 44 30" fill="none">
                 <rect x="2" y="2" width="40" height="26" rx="3" fill="#18181b" stroke="#facc15" strokeWidth="1.5" />
                 <circle cx="6" cy="6" r="1.5" fill="#ef4444" />
@@ -143,7 +141,7 @@ export default function ApiGatewaysVisual({
                 scale: 1.02,
                 borderColor: "#facc15",
               }}
-              className="p-4 rounded-2xl border bg-[#161616] flex flex-col items-center text-center gap-2 shadow-xl shadow-yellow-400/10 min-w-[200px]"
+              className="p-4 rounded-2xl border bg-(--sd-surface-2) flex flex-col items-center text-center gap-2 shadow-xl shadow-yellow-400/10 min-w-[200px]"
             >
               <svg width="36" height="36" viewBox="0 0 40 40" fill="none" stroke="#facc15" strokeWidth="2">
                 <polygon points="20 4 36 12 36 28 20 36 4 28 4 12" />
@@ -159,7 +157,7 @@ export default function ApiGatewaysVisual({
             </motion.div>
 
             {/* Target Microservice Pod */}
-            <div className="p-4 rounded-2xl border border-green-400/40 bg-[#161616] flex flex-col items-center text-center gap-2 shadow-xl min-w-[170px]">
+            <div className="p-4 rounded-2xl border border-green-400/40 bg-(--sd-surface-2) flex flex-col items-center text-center gap-2 shadow-xl min-w-[170px]">
               <svg width="36" height="36" viewBox="0 0 40 40" fill="none" stroke="#4ade80" strokeWidth="2">
                 <rect x="6" y="6" width="28" height="28" rx="4" />
                 <circle cx="20" cy="20" r="6" />
@@ -180,7 +178,7 @@ export default function ApiGatewaysVisual({
                 className={`p-2.5 rounded-xl border text-[11px] space-y-1 ${
                   activeStep >= i + 1
                     ? "bg-yellow-500/15 border-yellow-400 text-yellow-300 ring-1 ring-yellow-400/30"
-                    : "bg-[#18181b] border-white/10 text-zinc-400"
+                    : "bg-(--sd-surface-2) border-white/10 text-zinc-400"
                 }`}
               >
                 <div className="flex items-center justify-between">
@@ -196,13 +194,13 @@ export default function ApiGatewaysVisual({
 
       {/* ── MODE 2: BFF AGGREGATOR ────────────────────────────────────────── */}
       {tabMode === "bff" && (
-        <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-2xl p-4 flex flex-col gap-4 font-mono text-xs shadow-xl">
+        <div className="z-10 w-full max-w-5xl bg-(--sd-surface) border border-white/10 rounded-2xl p-4 flex flex-col gap-4 font-mono text-xs shadow-xl">
           <div className="flex items-center justify-between border-b border-white/10 pb-2">
             <span className="font-bold text-yellow-400">Backend For Frontend (BFF) Aggregation:</span>
             <span className="badge badge-xs badge-info font-bold">3 Calls ➔ 1 Consolidated Response</span>
           </div>
 
-          <div className="p-4 rounded-xl bg-[#18181b] border border-blue-400/30 space-y-3">
+          <div className="p-4 rounded-xl bg-(--sd-surface-2) border border-blue-400/30 space-y-3">
             <p className="text-zinc-300 text-xs">
               Mobile clients on slow 4G cellular networks shouldn&apos;t make 3 separate HTTP requests. The API Gateway queries internal microservices in parallel and returns 1 clean payload:
             </p>
@@ -220,7 +218,7 @@ export default function ApiGatewaysVisual({
 
       {/* ── MODE 3: GATEWAY COMPARISON MATRIX ─────────────────────────────── */}
       {tabMode === "matrix" && (
-        <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-2xl p-4 overflow-x-auto shadow-xl font-mono text-xs">
+        <div className="z-10 w-full max-w-5xl bg-(--sd-surface) border border-white/10 rounded-2xl p-4 overflow-x-auto shadow-xl font-mono text-xs">
           <table className="table table-sm w-full">
             <thead>
               <tr className="border-b border-white/10 text-zinc-400 text-[11px]">
@@ -251,7 +249,7 @@ export default function ApiGatewaysVisual({
       )}
 
       {/* ── BOTTOM QUICK DIFFERENCE BAR ────────────────────────────────────── */}
-      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-yellow-400/30 p-2.5 rounded-lg flex items-center gap-2.5 text-xs font-mono">
+      <div className="z-10 w-full max-w-5xl bg-(--sd-surface) border border-yellow-400/30 p-2.5 rounded-lg flex items-center gap-2.5 text-xs font-mono">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#facc15" strokeWidth="2">
           <polygon points="12 2 2 7 12 12 22 7 12 2" />
           <polyline points="2 17 12 22 22 17" />

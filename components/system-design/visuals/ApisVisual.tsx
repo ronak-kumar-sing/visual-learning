@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import {
   COMMON_API_ENDPOINTS,
   type ApiVisualState,
@@ -22,7 +22,7 @@ function ClientAppCard({ active }: { active?: boolean }) {
         borderColor: active ? "#34d399" : "rgba(255,255,255,0.1)",
       }}
       transition={{ duration: 0.3 }}
-      className={`p-3.5 rounded-xl border bg-[#161616] flex flex-col items-center gap-1.5 transition-all text-center min-w-[120px] ${
+      className={`p-3.5 rounded-xl border bg-(--sd-surface-2) flex flex-col items-center gap-1.5 transition-colors text-center min-w-[120px] ${
         active
           ? "shadow-lg shadow-emerald-400/20 ring-2 ring-emerald-400/30"
           : "hover:border-white/20"
@@ -52,7 +52,7 @@ function ApiGatewayCard({ active }: { active?: boolean }) {
         borderColor: active ? "#34d399" : "rgba(255,255,255,0.1)",
       }}
       transition={{ duration: 0.3 }}
-      className={`p-4 rounded-2xl border bg-[#18181b] flex flex-col items-center text-center gap-2 shadow-xl min-w-[130px] transition-all ${
+      className={`p-4 rounded-2xl border bg-(--sd-surface-2) flex flex-col items-center text-center gap-2 shadow-xl min-w-[130px] transition-colors ${
         active
           ? "ring-2 ring-emerald-400/20 shadow-emerald-400/15"
           : "hover:border-white/20"
@@ -79,7 +79,7 @@ function BackendServerCard({ active }: { active?: boolean }) {
         borderColor: active ? "#60a5fa" : "rgba(255,255,255,0.1)",
       }}
       transition={{ duration: 0.3 }}
-      className={`p-3.5 rounded-xl border bg-[#161616] flex flex-col items-center gap-1.5 transition-all text-center min-w-[120px] ${
+      className={`p-3.5 rounded-xl border bg-(--sd-surface-2) flex flex-col items-center gap-1.5 transition-colors text-center min-w-[120px] ${
         active
           ? "shadow-lg shadow-blue-400/20 ring-2 ring-blue-400/30"
           : "hover:border-white/20"
@@ -104,7 +104,7 @@ function BackendServerCard({ active }: { active?: boolean }) {
   );
 }
 
-export default function ApisVisual({ visualState, accentHex }: ApisVisualProps) {
+export default function ApisVisual({ visualState }: ApisVisualProps) {
   const reduced = useReducedMotion() ?? false;
   const [activeTabMode, setActiveTabMode] = useState<"flow" | "endpoints" | "types">("flow");
   const [selectedEndpoint, setSelectedEndpoint] = useState<ApiEndpointItem>(COMMON_API_ENDPOINTS[0]);
@@ -127,10 +127,10 @@ export default function ApisVisual({ visualState, accentHex }: ApisVisualProps) 
       />
 
       {/* ── HEADER BANNER ─────────────────────────────────────────────────── */}
-      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-emerald-400/30 rounded-2xl px-5 py-2.5 flex flex-col @3xl:flex-row @3xl:flex-wrap items-center justify-between gap-3 shadow-xl">
+      <div className="z-10 w-full max-w-5xl bg-(--sd-surface) border border-emerald-400/30 rounded-2xl px-5 py-2.5 flex flex-col @3xl:flex-row @3xl:flex-wrap items-center justify-between gap-3 shadow-xl">
         <div>
-          <h2 className="text-base font-bold text-emerald-400 font-mono tracking-wide flex items-center gap-2">
-            <span>🔌</span> API (Application Programming Interface)
+          <h2 className="ls-visual-title">
+            API (Application Programming Interface)
           </h2>
           <p className="text-xs text-zinc-400">
             Rules and protocols for seamless inter-application communication
@@ -138,7 +138,7 @@ export default function ApisVisual({ visualState, accentHex }: ApisVisualProps) 
         </div>
 
         {/* Mode Selector Join */}
-        <div className="join flex-wrap justify-center max-w-full bg-[#18181b] border border-white/10 p-0.5 rounded-lg">
+        <div className="join flex-wrap justify-center max-w-full bg-(--sd-surface-2) border border-white/10 p-0.5 rounded-lg">
           <button
             className={`join-item btn btn-xs font-mono ${
               activeTabMode === "flow"
@@ -174,7 +174,7 @@ export default function ApisVisual({ visualState, accentHex }: ApisVisualProps) 
 
       {/* ── MODE 1: REQUEST / RESPONSE LIFECYCLE ──────────────────────────── */}
       {activeTabMode === "flow" && (
-        <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-2xl p-4 flex flex-col gap-4 shadow-xl">
+        <div className="z-10 w-full max-w-5xl bg-(--sd-surface) border border-white/10 rounded-2xl p-4 flex flex-col gap-4 shadow-xl">
           {/* Step Sequence Indicator Bar */}
           <div className="grid grid-cols-2 @xl:grid-cols-4 gap-2 font-mono text-center text-xs">
             {[
@@ -187,10 +187,10 @@ export default function ApisVisual({ visualState, accentHex }: ApisVisualProps) 
               return (
                 <div
                   key={s.num}
-                  className={`p-2 rounded-xl border transition-all ${
+                  className={`p-2 rounded-xl border transition-colors ${
                     isActive
                       ? "bg-emerald-500/15 border-emerald-400 text-emerald-300 ring-1 ring-emerald-400/30 shadow-lg shadow-emerald-400/10"
-                      : "bg-[#18181b] border-white/10 text-zinc-400"
+                      : "bg-(--sd-surface-2) border-white/10 text-zinc-400"
                   }`}
                 >
                   <p className="font-bold text-[11px]">{s.title}</p>
@@ -201,7 +201,7 @@ export default function ApisVisual({ visualState, accentHex }: ApisVisualProps) 
           </div>
 
           {/* Center Stage Diagram Flow with SVG Connectors & Animated Pulses */}
-          <div className="relative flex flex-col @2xl:flex-row items-center justify-between gap-4 p-5 bg-[#18181b] border border-white/10 rounded-xl overflow-hidden">
+          <div className="relative flex flex-col @2xl:flex-row items-center justify-between gap-4 p-5 bg-(--sd-surface-2) border border-white/10 rounded-xl overflow-hidden">
             {/* Left: Client Application */}
             <ClientAppCard active={stepIndex === 0 || stepIndex === 3} />
 
@@ -254,7 +254,7 @@ export default function ApisVisual({ visualState, accentHex }: ApisVisualProps) 
 
       {/* ── MODE 2: API ENDPOINTS & HTTP METHODS ──────────────────────────── */}
       {activeTabMode === "endpoints" && (
-        <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-2xl p-4 flex flex-col @3xl:flex-row items-center justify-between gap-4 shadow-xl">
+        <div className="z-10 w-full max-w-5xl bg-(--sd-surface) border border-white/10 rounded-2xl p-4 flex flex-col @3xl:flex-row items-center justify-between gap-4 shadow-xl">
           {/* Endpoints Table */}
           <div className="flex-1 w-full space-y-2">
             <h3 className="text-xs font-mono font-bold text-emerald-400 uppercase tracking-wider">
@@ -275,10 +275,10 @@ export default function ApisVisual({ visualState, accentHex }: ApisVisualProps) 
                   <button
                     key={`${ep.method}-${ep.endpoint}`}
                     onClick={() => setSelectedEndpoint(ep)}
-                    className={`w-full p-2.5 rounded-xl border text-left font-mono text-xs flex items-center justify-between transition-all ${
+                    className={`w-full p-2.5 rounded-xl border text-left font-mono text-xs flex items-center justify-between transition-colors ${
                       isSelected
-                        ? "bg-[#18181b] border-emerald-400 shadow-md shadow-emerald-400/10"
-                        : "bg-[#161616] border-white/10 hover:border-white/20"
+                        ? "bg-(--sd-surface-2) border-emerald-400 shadow-md shadow-emerald-400/10"
+                        : "bg-(--sd-surface-2) border-white/10 hover:border-white/20"
                     }`}
                   >
                     <div className="flex items-center gap-3">
@@ -297,13 +297,13 @@ export default function ApisVisual({ visualState, accentHex }: ApisVisualProps) 
           </div>
 
           {/* Active Endpoint Tester Box */}
-          <div className="w-full @3xl:w-80 bg-[#18181b] border border-emerald-400/30 rounded-xl p-4 flex flex-col gap-2 font-mono text-xs">
+          <div className="w-full @3xl:w-80 bg-(--sd-surface-2) border border-emerald-400/30 rounded-xl p-4 flex flex-col gap-2 font-mono text-xs">
             <div className="flex items-center justify-between border-b border-white/10 pb-2">
               <span className="font-bold text-emerald-400">Response Payload</span>
               <span className="badge badge-xs badge-success">200 OK</span>
             </div>
             <p className="text-[10px] text-zinc-400">{selectedEndpoint.description}</p>
-            <pre className="p-3 rounded-lg bg-[#09090b] border border-white/10 text-emerald-300 text-[10px] whitespace-pre-wrap break-words">
+            <pre className="p-3 rounded-lg bg-(--sd-code-bg) border border-white/10 text-emerald-300 text-[10px] whitespace-pre-wrap break-words">
               {selectedEndpoint.samplePayload}
             </pre>
           </div>
@@ -313,7 +313,7 @@ export default function ApisVisual({ visualState, accentHex }: ApisVisualProps) 
       {/* ── MODE 3: TYPES OF APIS ─────────────────────────────────────────── */}
       {activeTabMode === "types" && (
         <div className="z-10 w-full max-w-5xl grid grid-cols-1 @3xl:grid-cols-4 gap-3">
-          <div className="bg-[#121214] border border-emerald-400/30 rounded-xl p-3.5 space-y-1.5">
+          <div className="bg-(--sd-surface) border border-emerald-400/30 rounded-xl p-3.5 space-y-1.5">
             <span className="badge badge-xs badge-success font-mono">Public APIs</span>
             <p className="text-xs font-bold text-zinc-200 font-mono">Open for Public Use</p>
             <p className="text-[11px] text-zinc-400 leading-relaxed">
@@ -321,7 +321,7 @@ export default function ApisVisual({ visualState, accentHex }: ApisVisualProps) 
             </p>
           </div>
 
-          <div className="bg-[#121214] border border-blue-400/30 rounded-xl p-3.5 space-y-1.5">
+          <div className="bg-(--sd-surface) border border-blue-400/30 rounded-xl p-3.5 space-y-1.5">
             <span className="badge badge-xs badge-info font-mono">Private APIs</span>
             <p className="text-xs font-bold text-zinc-200 font-mono">Internal Network Only</p>
             <p className="text-[11px] text-zinc-400 leading-relaxed">
@@ -329,7 +329,7 @@ export default function ApisVisual({ visualState, accentHex }: ApisVisualProps) 
             </p>
           </div>
 
-          <div className="bg-[#121214] border border-amber-400/30 rounded-xl p-3.5 space-y-1.5">
+          <div className="bg-(--sd-surface) border border-amber-400/30 rounded-xl p-3.5 space-y-1.5">
             <span className="badge badge-xs badge-warning font-mono">Partner APIs</span>
             <p className="text-xs font-bold text-zinc-200 font-mono">Trusted B2B Partners</p>
             <p className="text-[11px] text-zinc-400 leading-relaxed">
@@ -337,7 +337,7 @@ export default function ApisVisual({ visualState, accentHex }: ApisVisualProps) 
             </p>
           </div>
 
-          <div className="bg-[#121214] border border-purple-400/30 rounded-xl p-3.5 space-y-1.5">
+          <div className="bg-(--sd-surface) border border-purple-400/30 rounded-xl p-3.5 space-y-1.5">
             <span className="badge badge-xs badge-secondary font-mono">Composite APIs</span>
             <p className="text-xs font-bold text-zinc-200 font-mono">Multi-API Aggregator</p>
             <p className="text-[11px] text-zinc-400 leading-relaxed">
@@ -348,8 +348,8 @@ export default function ApisVisual({ visualState, accentHex }: ApisVisualProps) 
       )}
 
       {/* ── BOTTOM QUICK DIFFERENCE BAR ────────────────────────────────────── */}
-      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-xl p-3 grid grid-cols-1 @3xl:grid-cols-2 gap-3 text-xs font-mono">
-        <div className="bg-[#18181b] border border-emerald-400/30 p-2.5 rounded-lg flex items-center gap-2.5">
+      <div className="z-10 w-full max-w-5xl bg-(--sd-surface) border border-white/10 rounded-xl p-3 grid grid-cols-1 @3xl:grid-cols-2 gap-3 text-xs font-mono">
+        <div className="bg-(--sd-surface-2) border border-emerald-400/30 p-2.5 rounded-lg flex items-center gap-2.5">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#34d399" strokeWidth="2">
             <path d="M8 9l3 3-3 3M13 15h3M3 5h18a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z" />
           </svg>
@@ -359,7 +359,7 @@ export default function ApisVisual({ visualState, accentHex }: ApisVisualProps) 
           </div>
         </div>
 
-        <div className="bg-[#18181b] border border-blue-400/30 p-2.5 rounded-lg flex items-center gap-2.5">
+        <div className="bg-(--sd-surface-2) border border-blue-400/30 p-2.5 rounded-lg flex items-center gap-2.5">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" strokeWidth="2">
             <circle cx="12" cy="12" r="9" />
             <path d="M12 8v8M8 12h8" />

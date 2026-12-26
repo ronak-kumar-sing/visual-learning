@@ -44,7 +44,7 @@ export default function IndexingLesson({ topic, group, lesson }: IndexingLessonP
         <div className="space-y-3 text-xs text-zinc-300">
           <div>
             <p className="font-bold text-orange-400 mb-1 font-mono text-[11px]">
-              ⭐ Indexing Golden Rules:
+              Indexing Golden Rules:
             </p>
             <ul className="list-disc pl-4 space-y-1 text-zinc-400 text-[10px]">
               <li><strong>Index Cardinality:</strong> High-cardinality columns (emails, IDs) benefit most.</li>
@@ -53,9 +53,9 @@ export default function IndexingLesson({ topic, group, lesson }: IndexingLessonP
             </ul>
           </div>
 
-          <div className="bg-[#18181b] border border-orange-400/30 p-2.5 rounded-xl space-y-1">
+          <div className="bg-(--sd-surface-2) border border-orange-400/30 p-2.5 rounded-xl space-y-1">
             <p className="font-bold text-orange-400 text-[11px]">
-              ⚖️ The Trade-off:
+              The Trade-off:
             </p>
             <p className="text-[10px] text-zinc-400 leading-relaxed font-mono">
               Fast <span className="text-emerald-400 font-bold">O(log n) Reads</span> ⇄ Slower <span className="text-red-400 font-bold">Writes</span> (Page Splits)
@@ -63,7 +63,7 @@ export default function IndexingLesson({ topic, group, lesson }: IndexingLessonP
           </div>
 
           <div className="bg-orange-400/10 border border-orange-400/30 p-2 rounded-xl text-[10px] text-orange-300 font-mono">
-            💡 <strong>Pro-Tip:</strong> Never index low-cardinality boolean columns (e.g. `is_active`) alone — the query optimizer will ignore it and full-scan anyway!
+            <strong>Tip:</strong> Never index low-cardinality boolean columns (e.g. `is_active`) alone — the query optimizer will ignore it and full-scan anyway!
           </div>
         </div>
       }

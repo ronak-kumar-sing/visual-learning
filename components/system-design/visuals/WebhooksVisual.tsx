@@ -1,9 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import {
-  SAMPLE_WEBHOOK_EVENT,
   type WebhooksVisualState,
 } from "@/lib/system-design/lessons/realtime/webhooks";
 import { useStepState } from "@/hooks/useStepState";
@@ -23,7 +22,6 @@ const PIPELINE_CARD: Record<WebhooksVisualState["activeStage"], number> = {
 
 export default function WebhooksVisual({
   visualState,
-  accentHex,
 }: WebhooksVisualProps) {
   const reduced = useReducedMotion() ?? false;
   const [tabMode, setTabMode] = useStepState(visualState, (): "simulator" | "hmac" | "retries" => "simulator");
@@ -78,10 +76,10 @@ export default function WebhooksVisual({
       />
 
       {/* ── HEADER BANNER ─────────────────────────────────────────────────── */}
-      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-green-400/30 rounded-2xl px-5 py-2.5 flex flex-col @3xl:flex-row @3xl:flex-wrap items-center justify-between gap-3 shadow-xl">
+      <div className="z-10 w-full max-w-5xl bg-(--sd-surface) border border-green-400/30 rounded-2xl px-5 py-2.5 flex flex-col @3xl:flex-row @3xl:flex-wrap items-center justify-between gap-3 shadow-xl">
         <div>
-          <h2 className="text-base font-bold text-green-400 font-mono tracking-wide flex items-center gap-2">
-            <span>🪝</span> Webhooks (Event-Driven Reverse APIs)
+          <h2 className="ls-visual-title">
+            Webhooks (Event-Driven Reverse APIs)
           </h2>
           <p className="text-xs text-zinc-400">
             HMAC Signatures · Idempotency Locks · Async Queue Offload · Exponential Backoff
@@ -89,7 +87,7 @@ export default function WebhooksVisual({
         </div>
 
         {/* Mode Switcher */}
-        <div className="join flex-wrap justify-center max-w-full bg-[#18181b] border border-white/10 p-0.5 rounded-lg">
+        <div className="join flex-wrap justify-center max-w-full bg-(--sd-surface-2) border border-white/10 p-0.5 rounded-lg">
           <button
             className={`join-item btn btn-xs font-mono ${
               tabMode === "simulator"
@@ -125,7 +123,7 @@ export default function WebhooksVisual({
 
       {/* ── MODE 1: WEBHOOK PIPELINE SIMULATOR ────────────────────────────── */}
       {tabMode === "simulator" && (
-        <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-2xl p-4 flex flex-col gap-4 shadow-xl font-mono text-xs">
+        <div className="z-10 w-full max-w-5xl bg-(--sd-surface) border border-white/10 rounded-2xl p-4 flex flex-col gap-4 shadow-xl font-mono text-xs">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-2">
             <span className="text-zinc-300 font-bold">Simulate Webhook Delivery:</span>
             <div className="flex flex-wrap items-center gap-2">
@@ -147,9 +145,9 @@ export default function WebhooksVisual({
           </div>
 
           {/* Diagram Nodes: Stripe ➔ Webhook Gateway ➔ Redis / Queue */}
-          <div className="relative flex flex-col @3xl:flex-row items-center justify-between gap-6 p-4 bg-[#18181b] border border-white/10 rounded-xl">
+          <div className="relative flex flex-col @3xl:flex-row items-center justify-between gap-6 p-4 bg-(--sd-surface-2) border border-white/10 rounded-xl">
             {/* Emitter Node (Stripe) */}
-            <div className="p-3.5 rounded-xl border border-white/10 bg-[#161616] flex flex-col items-center gap-1.5 min-w-[130px] text-center shadow">
+            <div className="p-3.5 rounded-xl border border-white/10 bg-(--sd-surface-2) flex flex-col items-center gap-1.5 min-w-[130px] text-center shadow">
               <svg width="36" height="30" viewBox="0 0 44 30" fill="none">
                 <rect x="2" y="2" width="40" height="26" rx="3" fill="#18181b" stroke="#60a5fa" strokeWidth="1.5" />
                 <path d="M12 15h20M12 20h12" stroke="#60a5fa" strokeWidth="1.5" />
@@ -183,7 +181,7 @@ export default function WebhooksVisual({
                 scale: currentStep >= 2 ? 1.05 : 1,
                 borderColor: currentStep >= 2 ? "#4ade80" : "rgba(255,255,255,0.1)",
               }}
-              className="p-4 rounded-2xl border bg-[#161616] flex flex-col items-center text-center gap-2 shadow-xl shadow-green-400/10 min-w-[170px]"
+              className="p-4 rounded-2xl border bg-(--sd-surface-2) flex flex-col items-center text-center gap-2 shadow-xl shadow-green-400/10 min-w-[170px]"
             >
               <svg width="36" height="36" viewBox="0 0 40 40" fill="none" stroke="#4ade80" strokeWidth="2">
                 <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
@@ -215,7 +213,7 @@ export default function WebhooksVisual({
             </div>
 
             {/* Background Worker Queue Node */}
-            <div className="p-4 rounded-2xl border border-white/10 bg-[#161616] flex flex-col items-center text-center gap-2 shadow-xl min-w-[150px]">
+            <div className="p-4 rounded-2xl border border-white/10 bg-(--sd-surface-2) flex flex-col items-center text-center gap-2 shadow-xl min-w-[150px]">
               <svg width="36" height="36" viewBox="0 0 40 40" fill="none" stroke="#fbbf24" strokeWidth="2">
                 <rect x="6" y="8" width="28" height="24" rx="4" />
                 <path d="M6 16h28M6 24h28" />
@@ -245,7 +243,7 @@ export default function WebhooksVisual({
                 className={`p-2.5 rounded-xl border text-[11px] space-y-1 ${
                   currentStep === st.num
                     ? "bg-green-500/15 border-green-400 text-green-300 ring-1 ring-green-400/30"
-                    : "bg-[#18181b] border-white/10 text-zinc-400"
+                    : "bg-(--sd-surface-2) border-white/10 text-zinc-400"
                 }`}
               >
                 <p className="font-bold text-zinc-100">{st.title}</p>
@@ -258,14 +256,14 @@ export default function WebhooksVisual({
 
       {/* ── MODE 2: HMAC SECURITY ─────────────────────────────────────────── */}
       {tabMode === "hmac" && (
-        <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-2xl p-4 flex flex-col gap-4 font-mono text-xs shadow-xl">
+        <div className="z-10 w-full max-w-5xl bg-(--sd-surface) border border-white/10 rounded-2xl p-4 flex flex-col gap-4 font-mono text-xs shadow-xl">
           <div className="flex items-center justify-between border-b border-white/10 pb-2">
             <span className="font-bold text-green-400">HMAC-SHA256 Payload Verification:</span>
             <span className="badge badge-xs badge-success text-black font-bold">Anti-Spoofing</span>
           </div>
 
           <div className="grid grid-cols-1 @3xl:grid-cols-2 gap-4">
-            <div className="p-3.5 rounded-xl bg-[#18181b] border border-white/10 space-y-2">
+            <div className="p-3.5 rounded-xl bg-(--sd-surface-2) border border-white/10 space-y-2">
               <span className="badge badge-xs badge-info font-bold">1. Header Components</span>
               <p className="text-zinc-200 text-xs">Stripe sends signature with timestamp:</p>
               <pre className="p-2.5 rounded bg-black/60 text-[10px] text-blue-300 overflow-x-auto">
@@ -275,7 +273,7 @@ export default function WebhooksVisual({
               </pre>
             </div>
 
-            <div className="p-3.5 rounded-xl bg-[#18181b] border border-green-400/30 space-y-2">
+            <div className="p-3.5 rounded-xl bg-(--sd-surface-2) border border-green-400/30 space-y-2">
               <span className="badge badge-xs badge-success text-black font-bold">2. Server Verification Check</span>
               <p className="text-zinc-200 text-xs">Receiver hashes body + secret:</p>
               <pre className="p-2.5 rounded bg-black/60 text-[10px] text-green-300 overflow-x-auto">
@@ -293,7 +291,7 @@ if (expectedSig === v1):
 
       {/* ── MODE 3: RETRY EXPONENTIAL BACKOFF ─────────────────────────────── */}
       {tabMode === "retries" && (
-        <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-2xl p-4 flex flex-col gap-4 font-mono text-xs shadow-xl">
+        <div className="z-10 w-full max-w-5xl bg-(--sd-surface) border border-white/10 rounded-2xl p-4 flex flex-col gap-4 font-mono text-xs shadow-xl">
           <div className="flex items-center justify-between border-b border-white/10 pb-2">
             <span className="font-bold text-green-400">Retry Schedule with Exponential Backoff &amp; Jitter:</span>
             <span className="badge badge-xs badge-warning text-black font-bold">Transient Fault Recovery</span>
@@ -306,7 +304,7 @@ if (expectedSig === v1):
               { attempt: "Attempt 3", delay: "Wait 25s + Jitter", status: "HTTP 200 OK ✓", color: "border-green-400" },
               { attempt: "Dead Letter", delay: "After 72 hrs", status: "DLQ / Manual Audit", color: "border-purple-400/40" },
             ].map((r, i) => (
-              <div key={i} className={`p-3 rounded-xl border bg-[#161616] ${r.color} space-y-1`}>
+              <div key={i} className={`p-3 rounded-xl border bg-(--sd-surface-2) ${r.color} space-y-1`}>
                 <span className="badge badge-xs font-bold">{r.attempt}</span>
                 <p className="text-zinc-100 font-bold text-xs">{r.delay}</p>
                 <p className="text-[10px] text-zinc-400">{r.status}</p>
@@ -317,8 +315,8 @@ if (expectedSig === v1):
       )}
 
       {/* ── BOTTOM QUICK DIFFERENCE BAR ────────────────────────────────────── */}
-      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-xl p-3 grid grid-cols-1 @3xl:grid-cols-2 gap-3 text-xs font-mono">
-        <div className="bg-[#18181b] border border-green-400/30 p-2.5 rounded-lg flex items-center gap-2.5">
+      <div className="z-10 w-full max-w-5xl bg-(--sd-surface) border border-white/10 rounded-xl p-3 grid grid-cols-1 @3xl:grid-cols-2 gap-3 text-xs font-mono">
+        <div className="bg-(--sd-surface-2) border border-green-400/30 p-2.5 rounded-lg flex items-center gap-2.5">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4ade80" strokeWidth="2">
             <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
           </svg>
@@ -328,7 +326,7 @@ if (expectedSig === v1):
           </div>
         </div>
 
-        <div className="bg-[#18181b] border border-blue-400/30 p-2.5 rounded-lg flex items-center gap-2.5">
+        <div className="bg-(--sd-surface-2) border border-blue-400/30 p-2.5 rounded-lg flex items-center gap-2.5">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" strokeWidth="2">
             <circle cx="12" cy="12" r="10" />
             <polyline points="12 6 12 12 16 14" />

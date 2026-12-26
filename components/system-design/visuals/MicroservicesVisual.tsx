@@ -1,6 +1,5 @@
 "use client";
 
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import {
   MICROSERVICE_NODES,
   type MicroservicesVisualState,
@@ -14,9 +13,7 @@ interface MicroservicesVisualProps {
 
 export default function MicroservicesVisual({
   visualState,
-  accentHex,
 }: MicroservicesVisualProps) {
-  const reduced = useReducedMotion() ?? false;
   const [tabMode, setTabMode] = useStepState(visualState, (s): "cluster" | "matrix" | "saga" => s.sagaStatus === "compensating-refund" ? "saga" : "cluster");
   const [activeNode, setActiveNode] = useStepState(visualState, (s) => s.activeServiceId);
   const [sagaOutcome, setSagaOutcome] = useStepState(visualState, (s): "success" | "compensating" => s.sagaStatus === "compensating-refund" ? "compensating" : "success");
@@ -37,10 +34,10 @@ export default function MicroservicesVisual({
       />
 
       {/* ── HEADER BANNER ─────────────────────────────────────────────────── */}
-      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-green-400/30 rounded-2xl px-5 py-2.5 flex flex-col @3xl:flex-row @3xl:flex-wrap items-center justify-between gap-3 shadow-xl">
+      <div className="z-10 w-full max-w-5xl bg-(--sd-surface) border border-green-400/30 rounded-2xl px-5 py-2.5 flex flex-col @3xl:flex-row @3xl:flex-wrap items-center justify-between gap-3 shadow-xl">
         <div>
-          <h2 className="text-base font-bold text-green-400 font-mono tracking-wide flex items-center gap-2">
-            <span>🧩</span> Microservices Architecture &amp; Saga Patterns
+          <h2 className="ls-visual-title">
+            Microservices Architecture &amp; Saga Patterns
           </h2>
           <p className="text-xs text-zinc-400">
             API Gateway · Database-per-Service · Independent Deployment · Distributed Sagas
@@ -48,7 +45,7 @@ export default function MicroservicesVisual({
         </div>
 
         {/* Mode Switcher */}
-        <div className="join flex-wrap justify-center max-w-full bg-[#18181b] border border-white/10 p-0.5 rounded-lg">
+        <div className="join flex-wrap justify-center max-w-full bg-(--sd-surface-2) border border-white/10 p-0.5 rounded-lg">
           <button
             className={`join-item btn btn-xs font-mono ${
               tabMode === "cluster"
@@ -84,16 +81,16 @@ export default function MicroservicesVisual({
 
       {/* ── MODE 1: SERVICE CLUSTER SIMULATOR ─────────────────────────────── */}
       {tabMode === "cluster" && (
-        <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-2xl p-4 flex flex-col gap-4 shadow-xl font-mono text-xs">
+        <div className="z-10 w-full max-w-5xl bg-(--sd-surface) border border-white/10 rounded-2xl p-4 flex flex-col gap-4 shadow-xl font-mono text-xs">
           <div className="flex items-center justify-between border-b border-white/10 pb-2">
             <span className="text-zinc-300 font-bold">API Gateway Entry Point &amp; Microservices Mesh:</span>
             <span className="badge badge-xs badge-success text-black font-bold">Loose Coupling</span>
           </div>
 
           {/* Central API Gateway + 4 Satellite Microservices */}
-          <div className="p-4 bg-[#18181b] border border-white/10 rounded-xl flex flex-col gap-4">
+          <div className="p-4 bg-(--sd-surface-2) border border-white/10 rounded-xl flex flex-col gap-4">
             {/* Top Bar: API Gateway */}
-            <div className="p-3 rounded-xl border border-blue-400/40 bg-[#161616] flex items-center justify-between">
+            <div className="p-3 rounded-xl border border-blue-400/40 bg-(--sd-surface-2) flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" strokeWidth="2">
                   <polygon points="12 2 2 7 12 12 22 7 12 2" />
@@ -114,10 +111,10 @@ export default function MicroservicesVisual({
                 <div
                   key={node.id}
                   onClick={() => setActiveNode(node.id)}
-                  className={`p-3 rounded-xl border cursor-pointer transition-all ${
+                  className={`p-3 rounded-xl border cursor-pointer transition-colors ${
                     activeNode === node.id
                       ? "bg-green-500/15 border-green-400 ring-1 ring-green-400/30 shadow-lg"
-                      : "bg-[#161616] border-white/10 hover:border-white/20"
+                      : "bg-(--sd-surface-2) border-white/10 hover:border-white/20"
                   }`}
                 >
                   <div className="flex items-center justify-between mb-1.5">
@@ -142,7 +139,7 @@ export default function MicroservicesVisual({
 
       {/* ── MODE 2: MONOLITH VS MICROSERVICES MATRIX ──────────────────────── */}
       {tabMode === "matrix" && (
-        <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-2xl p-4 overflow-x-auto shadow-xl font-mono text-xs">
+        <div className="z-10 w-full max-w-5xl bg-(--sd-surface) border border-white/10 rounded-2xl p-4 overflow-x-auto shadow-xl font-mono text-xs">
           <table className="table table-sm w-full">
             <thead>
               <tr className="border-b border-white/10 text-zinc-400 text-[11px]">
@@ -179,7 +176,7 @@ export default function MicroservicesVisual({
 
       {/* ── MODE 3: SAGA PATTERN ──────────────────────────────────────────── */}
       {tabMode === "saga" && (
-        <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-2xl p-4 flex flex-col gap-4 font-mono text-xs shadow-xl">
+        <div className="z-10 w-full max-w-5xl bg-(--sd-surface) border border-white/10 rounded-2xl p-4 flex flex-col gap-4 font-mono text-xs shadow-xl">
           <div className="flex flex-wrap items-center justify-between border-b border-white/10 pb-2 gap-2">
             <span className="font-bold text-green-400">Distributed Saga Orchestration &amp; Compensating Actions:</span>
             <div className="join">
@@ -215,7 +212,7 @@ export default function MicroservicesVisual({
                 color: sagaOutcome === "success" ? "border-green-400" : "border-amber-400",
               },
             ].map((s, i) => (
-              <div key={i} className={`p-3 rounded-xl border bg-[#161616] ${s.color} space-y-1 shadow`}>
+              <div key={i} className={`p-3 rounded-xl border bg-(--sd-surface-2) ${s.color} space-y-1 shadow`}>
                 <span className="badge badge-xs font-bold">{s.step}</span>
                 <p className="font-bold text-zinc-100 text-xs">{s.title}</p>
                 <p className="text-[10px] text-zinc-400">{s.status}</p>
@@ -226,8 +223,8 @@ export default function MicroservicesVisual({
       )}
 
       {/* ── BOTTOM QUICK DIFFERENCE BAR ────────────────────────────────────── */}
-      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-xl p-3 grid grid-cols-1 @3xl:grid-cols-2 gap-3 text-xs font-mono">
-        <div className="bg-[#18181b] border border-green-400/30 p-2.5 rounded-lg flex items-center gap-2.5">
+      <div className="z-10 w-full max-w-5xl bg-(--sd-surface) border border-white/10 rounded-xl p-3 grid grid-cols-1 @3xl:grid-cols-2 gap-3 text-xs font-mono">
+        <div className="bg-(--sd-surface-2) border border-green-400/30 p-2.5 rounded-lg flex items-center gap-2.5">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4ade80" strokeWidth="2">
             <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
           </svg>
@@ -237,7 +234,7 @@ export default function MicroservicesVisual({
           </div>
         </div>
 
-        <div className="bg-[#18181b] border border-blue-400/30 p-2.5 rounded-lg flex items-center gap-2.5">
+        <div className="bg-(--sd-surface-2) border border-blue-400/30 p-2.5 rounded-lg flex items-center gap-2.5">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" strokeWidth="2">
             <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
           </svg>

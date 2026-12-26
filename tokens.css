@@ -1,0 +1,35 @@
+/* Visual Learning · dark learning workspace */
+.sd-dark {
+  --sd-bg: #090a10;
+  --sd-surface: #101119;
+  --sd-surface-2: #191b26;
+  --sd-surface-3: #2c2e3e;
+  --sd-code-bg: #0c0d14;
+  --sd-border: #232530;
+  --sd-border-strong: #353748;
+  --sd-text: #f6f6fb;
+  --sd-text-muted: #a9abbe;
+  --sd-text-faint: #9395ab;
+  --violet: #ac98ff;
+  --iris: #8564fa;
+  --lilac: #c9bcff;
+  --card: #11121b;
+  --success: #5ee4bf;
+  --shadow-deep: #02030acc;
+  --space-xs: .5rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2rem;
+  --space-xl: 3rem;
+  --space-2xl: 4rem;
+  --radius-btn: 10px;
+  --radius-panel: 16px;
+  --ease-out: cubic-bezier(.23, 1, .32, 1);
+  --dur-short: 160ms;
+  --edge: clamp(20px, 6.9vw, 120px);
+  --wrap: 1220px;
+  color-scheme: dark;
+  background: var(--sd-bg);
+  color: var(--sd-text);
+  font-family: var(--font-sans);
+}

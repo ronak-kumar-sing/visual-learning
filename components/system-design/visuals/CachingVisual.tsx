@@ -1,9 +1,8 @@
 "use client";
 
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import {
   CACHING_STRATEGIES_DETAIL,
-  type CachingPattern,
   type CachingVisualState,
 } from "@/lib/system-design/lessons/perf-consistency/caching";
 import { useStepState } from "@/hooks/useStepState";
@@ -15,7 +14,6 @@ interface CachingVisualProps {
 
 export default function CachingVisual({
   visualState,
-  accentHex,
 }: CachingVisualProps) {
   const reduced = useReducedMotion() ?? false;
   const [tabMode, setTabMode] = useStepState(visualState, (s): "simulator" | "write-patterns" | "lru-eviction" => s.activePattern === "lru-eviction" ? "lru-eviction" : "simulator");
@@ -37,10 +35,10 @@ export default function CachingVisual({
       />
 
       {/* ── HEADER BANNER ─────────────────────────────────────────────────── */}
-      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-pink-400/30 rounded-2xl px-5 py-2.5 flex flex-col @3xl:flex-row @3xl:flex-wrap items-center justify-between gap-3 shadow-xl">
+      <div className="z-10 w-full max-w-5xl bg-(--sd-surface) border border-pink-400/30 rounded-2xl px-5 py-2.5 flex flex-col @3xl:flex-row @3xl:flex-wrap items-center justify-between gap-3 shadow-xl">
         <div>
-          <h2 className="text-base font-bold text-pink-400 font-mono tracking-wide flex items-center gap-2">
-            <span>⚡</span> Caching Architecture &amp; Eviction Patterns
+          <h2 className="ls-visual-title">
+            Caching Architecture &amp; Eviction Patterns
           </h2>
           <p className="text-xs text-zinc-400">
             In-Memory Acceleration (Redis / Memcached) · Cache-Aside · Write-Through · LRU Eviction
@@ -48,7 +46,7 @@ export default function CachingVisual({
         </div>
 
         {/* Mode Switcher */}
-        <div className="join flex-wrap justify-center max-w-full bg-[#18181b] border border-white/10 p-0.5 rounded-lg">
+        <div className="join flex-wrap justify-center max-w-full bg-(--sd-surface-2) border border-white/10 p-0.5 rounded-lg">
           <button
             className={`join-item btn btn-xs font-mono ${
               tabMode === "simulator"
@@ -84,11 +82,11 @@ export default function CachingVisual({
 
       {/* ── MODE 1: CACHE SIMULATOR ───────────────────────────────────────── */}
       {tabMode === "simulator" && (
-        <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-2xl p-4 flex flex-col gap-4 shadow-xl font-mono text-xs">
+        <div className="z-10 w-full max-w-5xl bg-(--sd-surface) border border-white/10 rounded-2xl p-4 flex flex-col gap-4 shadow-xl font-mono text-xs">
           {/* Action Selector */}
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-2">
             <span className="text-zinc-300 font-bold">Simulate Query Lifecycle:</span>
-            <div className="join flex-wrap justify-center max-w-full bg-[#18181b] border border-white/10 p-0.5 rounded-lg">
+            <div className="join flex-wrap justify-center max-w-full bg-(--sd-surface-2) border border-white/10 p-0.5 rounded-lg">
               <button
                 onClick={() => setSimAction("hit")}
                 className={`join-item btn btn-xs font-mono ${
@@ -117,9 +115,9 @@ export default function CachingVisual({
           </div>
 
           {/* Flow Diagram */}
-          <div className="relative flex flex-col @3xl:flex-row items-center justify-between gap-6 p-4 bg-[#18181b] border border-white/10 rounded-xl">
+          <div className="relative flex flex-col @3xl:flex-row items-center justify-between gap-6 p-4 bg-(--sd-surface-2) border border-white/10 rounded-xl">
             {/* App Server */}
-            <div className="p-3.5 rounded-xl border border-white/10 bg-[#161616] flex flex-col items-center gap-1.5 min-w-[130px] text-center shadow">
+            <div className="p-3.5 rounded-xl border border-white/10 bg-(--sd-surface-2) flex flex-col items-center gap-1.5 min-w-[130px] text-center shadow">
               <svg width="36" height="30" viewBox="0 0 44 30" fill="none">
                 <rect x="2" y="2" width="40" height="26" rx="3" fill="#18181b" stroke="#f472b6" strokeWidth="1.5" />
                 <circle cx="6" cy="6" r="1.5" fill="#ef4444" />
@@ -156,7 +154,7 @@ export default function CachingVisual({
                 scale: simAction === "hit" ? 1.05 : 1,
                 borderColor: simAction === "hit" ? "#34d399" : "#f472b6",
               }}
-              className="p-4 rounded-2xl border bg-[#161616] flex flex-col items-center text-center gap-2 shadow-xl shadow-pink-400/10 min-w-[150px]"
+              className="p-4 rounded-2xl border bg-(--sd-surface-2) flex flex-col items-center text-center gap-2 shadow-xl shadow-pink-400/10 min-w-[150px]"
             >
               <svg width="36" height="36" viewBox="0 0 40 40" fill="none" stroke="#f472b6" strokeWidth="2">
                 <rect x="6" y="8" width="28" height="24" rx="4" />
@@ -199,7 +197,7 @@ export default function CachingVisual({
                 scale: simAction === "miss" || simAction === "write" ? 1.05 : 1,
                 borderColor: simAction === "miss" || simAction === "write" ? "#60a5fa" : "rgba(255,255,255,0.1)",
               }}
-              className="p-4 rounded-2xl border bg-[#161616] flex flex-col items-center text-center gap-2 shadow-xl min-w-[150px]"
+              className="p-4 rounded-2xl border bg-(--sd-surface-2) flex flex-col items-center text-center gap-2 shadow-xl min-w-[150px]"
             >
               <svg width="36" height="36" viewBox="0 0 40 40" fill="none" stroke="#60a5fa" strokeWidth="2">
                 <path d="M20 4c-7.732 0-14 2.239-14 5v22c0 2.761 6.268 5 14 5s14-2.239 14-5V9c0-2.761-6.268-5-14-5z" />
@@ -223,7 +221,7 @@ export default function CachingVisual({
       {tabMode === "write-patterns" && (
         <div className="z-10 w-full max-w-5xl grid grid-cols-1 @3xl:grid-cols-3 gap-3 font-mono text-xs">
           {CACHING_STRATEGIES_DETAIL.slice(0, 3).map((item) => (
-            <div key={item.id} className="p-4 rounded-2xl border border-white/10 bg-[#121214] space-y-2 shadow-lg">
+            <div key={item.id} className="p-4 rounded-2xl border border-white/10 bg-(--sd-surface) space-y-2 shadow-lg">
               <div className="flex items-center justify-between">
                 <span className="font-bold text-pink-400 text-xs">{item.name}</span>
                 <span className="badge badge-xs badge-secondary">{item.badge}</span>
@@ -237,7 +235,7 @@ export default function CachingVisual({
 
       {/* ── MODE 3: LRU EVICTION ──────────────────────────────────────────── */}
       {tabMode === "lru-eviction" && (
-        <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-2xl p-4 flex flex-col gap-4 font-mono text-xs shadow-xl">
+        <div className="z-10 w-full max-w-5xl bg-(--sd-surface) border border-white/10 rounded-2xl p-4 flex flex-col gap-4 font-mono text-xs shadow-xl">
           <div className="flex items-center justify-between border-b border-white/10 pb-2">
             <span className="font-bold text-pink-400">LRU Memory Eviction (O(1) Hash Map + Linked List):</span>
             <span className="badge badge-xs badge-error text-white">Full: 4 / 4 Slots</span>
@@ -250,7 +248,7 @@ export default function CachingVisual({
               { key: "user:30 (Bob)", tag: "Idle (45s)", color: "border-white/10" },
               { key: "user:10 (David)", tag: "TAIL (EVICTED)", color: "border-red-400" },
             ].map((slot, i) => (
-              <div key={i} className={`p-3 rounded-xl border bg-[#161616] ${slot.color} space-y-1`}>
+              <div key={i} className={`p-3 rounded-xl border bg-(--sd-surface-2) ${slot.color} space-y-1`}>
                 <span className="badge badge-xs font-bold">{slot.tag}</span>
                 <p className="font-bold text-zinc-100">{slot.key}</p>
               </div>
@@ -260,8 +258,8 @@ export default function CachingVisual({
       )}
 
       {/* ── BOTTOM QUICK DIFFERENCE BAR ────────────────────────────────────── */}
-      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-xl p-3 grid grid-cols-1 @3xl:grid-cols-2 gap-3 text-xs font-mono">
-        <div className="bg-[#18181b] border border-pink-400/30 p-2.5 rounded-lg flex items-center gap-2.5">
+      <div className="z-10 w-full max-w-5xl bg-(--sd-surface) border border-white/10 rounded-xl p-3 grid grid-cols-1 @3xl:grid-cols-2 gap-3 text-xs font-mono">
+        <div className="bg-(--sd-surface-2) border border-pink-400/30 p-2.5 rounded-lg flex items-center gap-2.5">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f472b6" strokeWidth="2">
             <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
           </svg>
@@ -271,7 +269,7 @@ export default function CachingVisual({
           </div>
         </div>
 
-        <div className="bg-[#18181b] border border-blue-400/30 p-2.5 rounded-lg flex items-center gap-2.5">
+        <div className="bg-(--sd-surface-2) border border-blue-400/30 p-2.5 rounded-lg flex items-center gap-2.5">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" strokeWidth="2">
             <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
           </svg>

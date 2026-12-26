@@ -48,7 +48,7 @@ export default function MessageQueuesLesson({
         <div className="space-y-3 text-xs text-zinc-300">
           <div>
             <p className="font-bold text-yellow-400 mb-1 font-mono text-[11px]">
-              ⭐ Queue Architecture Superpowers:
+              Queue Architecture Superpowers:
             </p>
             <ul className="list-disc pl-4 space-y-1 text-zinc-400 text-[10px]">
               <li><strong>Temporal Decoupling:</strong> Producers &amp; consumers run independently.</li>
@@ -58,7 +58,7 @@ export default function MessageQueuesLesson({
             </ul>
           </div>
 
-          <div className="bg-[#18181b] border border-yellow-400/30 p-2.5 rounded-xl space-y-1">
+          <div className="bg-(--sd-surface-2) border border-yellow-400/30 p-2.5 rounded-xl space-y-1">
             <p className="font-bold text-yellow-400 text-[11px]">
               ⏱️ Latency Decoupling:
             </p>
@@ -69,7 +69,7 @@ export default function MessageQueuesLesson({
           </div>
 
           <div className="bg-yellow-400/10 border border-yellow-400/30 p-2 rounded-xl text-[10px] text-yellow-300 font-mono">
-            💡 <strong>Pro-Tip:</strong> Always monitor `Consumer Lag` in Kafka/SQS to trigger auto-scaling on worker pods before queues back up!
+            <strong>Tip:</strong> Always monitor `Consumer Lag` in Kafka/SQS to trigger auto-scaling on worker pods before queues back up!
           </div>
         </div>
       }

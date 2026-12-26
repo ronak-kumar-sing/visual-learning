@@ -48,7 +48,7 @@ export default function HorizontalScalingLesson({
         <div className="space-y-3 text-xs text-zinc-300">
           <div>
             <p className="font-bold text-blue-400 mb-1 font-mono text-[11px]">
-              ⭐ Scale-Out Advantages:
+              Scale-Out Advantages:
             </p>
             <ul className="list-disc pl-4 space-y-1 text-zinc-400 text-[10px]">
               <li><strong>High Availability:</strong> Zero single point of failure (SPOF).</li>
@@ -58,9 +58,9 @@ export default function HorizontalScalingLesson({
             </ul>
           </div>
 
-          <div className="bg-[#18181b] border border-blue-400/30 p-2.5 rounded-xl space-y-1">
+          <div className="bg-(--sd-surface-2) border border-blue-400/30 p-2.5 rounded-xl space-y-1">
             <p className="font-bold text-blue-400 text-[11px]">
-              ⚖️ Scaling Rule of Thumb:
+              Scaling Rule of Thumb:
             </p>
             <p className="text-[10px] text-zinc-400 leading-relaxed font-mono">
               Start Vertical for simplicity ➔ Go Horizontal when traffic grows or High Availability is required!
@@ -68,7 +68,7 @@ export default function HorizontalScalingLesson({
           </div>
 
           <div className="bg-blue-400/10 border border-blue-400/30 p-2 rounded-xl text-[10px] text-blue-300 font-mono">
-            💡 <strong>Pro-Tip:</strong> Always store session tokens in a central Redis cache so users don&apos;t get logged out when load balancers switch server nodes!
+            <strong>Tip:</strong> Always store session tokens in a central Redis cache so users don&apos;t get logged out when load balancers switch server nodes!
           </div>
         </div>
       }

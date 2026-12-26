@@ -21,7 +21,7 @@ function ClientDeviceCard({ active }: { active?: boolean }) {
         borderColor: active ? "#2dd4bf" : "rgba(255,255,255,0.1)",
       }}
       transition={{ duration: 0.3 }}
-      className={`p-3.5 rounded-xl border bg-[#161616] flex flex-col items-center gap-1.5 text-center min-w-[120px] transition-all ${
+      className={`p-3.5 rounded-xl border bg-(--sd-surface-2) flex flex-col items-center gap-1.5 text-center min-w-[120px] transition-colors ${
         active ? "shadow-lg shadow-teal-400/20 ring-2 ring-teal-400/30" : "hover:border-white/20"
       }`}
     >
@@ -49,7 +49,7 @@ function RestServerCard({ active }: { active?: boolean }) {
         borderColor: active ? "#2dd4bf" : "rgba(255,255,255,0.1)",
       }}
       transition={{ duration: 0.3 }}
-      className={`p-3.5 rounded-xl border bg-[#161616] flex flex-col items-center gap-1.5 text-center min-w-[120px] transition-all ${
+      className={`p-3.5 rounded-xl border bg-(--sd-surface-2) flex flex-col items-center gap-1.5 text-center min-w-[120px] transition-colors ${
         active ? "shadow-lg shadow-teal-400/20 ring-2 ring-teal-400/30" : "hover:border-white/20"
       }`}
     >
@@ -72,7 +72,7 @@ function RestServerCard({ active }: { active?: boolean }) {
   );
 }
 
-export default function RestApiVisual({ visualState, accentHex }: RestApiVisualProps) {
+export default function RestApiVisual({ visualState }: RestApiVisualProps) {
   const reduced = useReducedMotion() ?? false;
   const [tabMode, setTabMode] = useState<"crud" | "constraints" | "status-codes">("crud");
   const [selectedConstraint, setSelectedConstraint] = useState(REST_CONSTRAINTS[0]);
@@ -97,10 +97,10 @@ export default function RestApiVisual({ visualState, accentHex }: RestApiVisualP
       />
 
       {/* ── HEADER BANNER ─────────────────────────────────────────────────── */}
-      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-teal-400/30 rounded-2xl px-5 py-2.5 flex flex-col @3xl:flex-row @3xl:flex-wrap items-center justify-between gap-3 shadow-xl">
+      <div className="z-10 w-full max-w-5xl bg-(--sd-surface) border border-teal-400/30 rounded-2xl px-5 py-2.5 flex flex-col @3xl:flex-row @3xl:flex-wrap items-center justify-between gap-3 shadow-xl">
         <div>
-          <h2 className="text-base font-bold text-teal-400 font-mono tracking-wide flex items-center gap-2">
-            <span>🌐</span> REST API Architecture &amp; Resource Operations
+          <h2 className="ls-visual-title">
+            REST API Architecture &amp; Resource Operations
           </h2>
           <p className="text-xs text-zinc-400">
             Representational State Transfer · 6 Constraints · Standard HTTP CRUD
@@ -108,7 +108,7 @@ export default function RestApiVisual({ visualState, accentHex }: RestApiVisualP
         </div>
 
         {/* View Mode Switcher */}
-        <div className="join flex-wrap justify-center max-w-full bg-[#18181b] border border-white/10 p-0.5 rounded-lg">
+        <div className="join flex-wrap justify-center max-w-full bg-(--sd-surface-2) border border-white/10 p-0.5 rounded-lg">
           <button
             className={`join-item btn btn-xs font-mono ${
               tabMode === "crud"
@@ -144,7 +144,7 @@ export default function RestApiVisual({ visualState, accentHex }: RestApiVisualP
 
       {/* ── MODE 1: CRUD SIMULATOR ────────────────────────────────────────── */}
       {tabMode === "crud" && (
-        <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-2xl p-4 flex flex-col gap-4 shadow-xl">
+        <div className="z-10 w-full max-w-5xl bg-(--sd-surface) border border-white/10 rounded-2xl p-4 flex flex-col gap-4 shadow-xl">
           {/* Active HTTP Method Bar */}
           <div className="grid grid-cols-2 @xl:grid-cols-4 gap-2 font-mono text-center text-xs">
             {[
@@ -157,10 +157,10 @@ export default function RestApiVisual({ visualState, accentHex }: RestApiVisualP
               return (
                 <div
                   key={m.method}
-                  className={`p-2 rounded-xl border transition-all ${
+                  className={`p-2 rounded-xl border transition-colors ${
                     isActive
                       ? "bg-teal-500/15 border-teal-400 text-teal-300 ring-1 ring-teal-400/30 shadow-lg shadow-teal-400/10"
-                      : "bg-[#18181b] border-white/10 text-zinc-400"
+                      : "bg-(--sd-surface-2) border-white/10 text-zinc-400"
                   }`}
                 >
                   <p className="font-bold text-[11px]">{m.title}</p>
@@ -171,13 +171,13 @@ export default function RestApiVisual({ visualState, accentHex }: RestApiVisualP
           </div>
 
           {/* Center Stage Diagram with Animated Flows */}
-          <div className="relative flex flex-col @2xl:flex-row items-center justify-between gap-4 p-5 bg-[#18181b] border border-white/10 rounded-xl overflow-hidden">
+          <div className="relative flex flex-col @2xl:flex-row items-center justify-between gap-4 p-5 bg-(--sd-surface-2) border border-white/10 rounded-xl overflow-hidden">
             {/* Left: Client */}
             <ClientDeviceCard active={true} />
 
             {/* Middle Animated Packet Flow Stage */}
             <div className="flex-1 flex flex-col items-center justify-center px-4 gap-3">
-              <AnimatePresence mode="wait">
+              <AnimatePresence initial={false} mode="wait">
                 <motion.div
                   key={activeMethod + activePath}
                   initial={{ opacity: 0, y: 8 }}
@@ -194,7 +194,7 @@ export default function RestApiVisual({ visualState, accentHex }: RestApiVisualP
                     <span className="badge badge-sm badge-success font-mono font-bold whitespace-nowrap">
                       {statusCode === 200 ? "200 OK" : statusCode === 201 ? "201 Created" : "204 No Content"}
                     </span>
-                    <span className="text-[10px] font-mono text-zinc-400">
+                    <span className="text-[11px] font-mono text-zinc-300">
                       Content-Type: application/json
                     </span>
                   </div>
@@ -224,7 +224,7 @@ export default function RestApiVisual({ visualState, accentHex }: RestApiVisualP
           </div>
 
           {/* Response Payload Inspector Box */}
-          <div className="p-3 rounded-xl bg-[#161616] border border-white/10 font-mono text-xs flex flex-wrap items-center justify-between gap-2">
+          <div className="p-3 rounded-xl bg-(--sd-surface-2) border border-white/10 font-mono text-xs flex flex-wrap items-center justify-between gap-2">
             <span className="text-zinc-400 text-[11px]">Server Response Payload:</span>
             <code className="break-all text-teal-300 text-[11px] bg-black/60 px-3 py-1 rounded border border-white/5">
               {visualState.responseBody}
@@ -235,7 +235,7 @@ export default function RestApiVisual({ visualState, accentHex }: RestApiVisualP
 
       {/* ── MODE 2: 6 REST CONSTRAINTS ───────────────────────────────────── */}
       {tabMode === "constraints" && (
-        <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-2xl p-4 flex flex-col @3xl:flex-row items-center justify-between gap-4 shadow-xl">
+        <div className="z-10 w-full max-w-5xl bg-(--sd-surface) border border-white/10 rounded-2xl p-4 flex flex-col @3xl:flex-row items-center justify-between gap-4 shadow-xl">
           {/* Constraints Selector List */}
           <div className="flex-1 w-full space-y-1.5">
             <h3 className="text-xs font-mono font-bold text-teal-400 uppercase tracking-wider mb-2">
@@ -247,10 +247,10 @@ export default function RestApiVisual({ visualState, accentHex }: RestApiVisualP
                 <button
                   key={c.id}
                   onClick={() => setSelectedConstraint(c)}
-                  className={`w-full p-2.5 rounded-xl border text-left font-mono text-xs flex items-center justify-between transition-all ${
+                  className={`w-full p-2.5 rounded-xl border text-left font-mono text-xs flex items-center justify-between transition-colors ${
                     isSelected
-                      ? "bg-[#18181b] border-teal-400 shadow-md shadow-teal-400/10"
-                      : "bg-[#161616] border-white/10 hover:border-white/20"
+                      ? "bg-(--sd-surface-2) border-teal-400 shadow-md shadow-teal-400/10"
+                      : "bg-(--sd-surface-2) border-white/10 hover:border-white/20"
                   }`}
                 >
                   <div className="flex items-center gap-2.5">
@@ -268,14 +268,14 @@ export default function RestApiVisual({ visualState, accentHex }: RestApiVisualP
           </div>
 
           {/* Constraint Detail Card */}
-          <div className="w-full @3xl:w-80 bg-[#18181b] border border-teal-400/30 rounded-xl p-4 flex flex-col gap-2.5 font-mono text-xs shadow-lg">
+          <div className="w-full @3xl:w-80 bg-(--sd-surface-2) border border-teal-400/30 rounded-xl p-4 flex flex-col gap-2.5 font-mono text-xs shadow-lg">
             <div className="flex items-center justify-between border-b border-white/10 pb-2">
               <span className="font-bold text-teal-400">{selectedConstraint.name}</span>
               <span className="badge badge-xs badge-info">{selectedConstraint.badge}</span>
             </div>
             <div>
               <p className="text-[10px] text-zinc-400 uppercase tracking-wider font-bold mb-0.5">Core Rule:</p>
-              <p className="text-[11px] text-zinc-200 leading-relaxed bg-[#09090b] p-2.5 rounded-lg border border-white/5">
+              <p className="text-[11px] text-zinc-200 leading-relaxed bg-(--sd-code-bg) p-2.5 rounded-lg border border-white/5">
                 {selectedConstraint.rule}
               </p>
             </div>
@@ -292,31 +292,31 @@ export default function RestApiVisual({ visualState, accentHex }: RestApiVisualP
       {/* ── MODE 3: STATUS CODES LADDER ───────────────────────────────────── */}
       {tabMode === "status-codes" && (
         <div className="z-10 w-full max-w-5xl grid grid-cols-1 @3xl:grid-cols-5 gap-2.5 font-mono text-xs">
-          <div className="bg-[#121214] border border-blue-500/30 rounded-xl p-3 space-y-1">
+          <div className="bg-(--sd-surface) border border-blue-500/30 rounded-xl p-3 space-y-1">
             <span className="badge badge-xs badge-info font-bold">1xx Informational</span>
             <p className="font-bold text-blue-400 text-[11px]">100 Continue</p>
             <p className="text-[10px] text-zinc-400">Request received, continuing process.</p>
           </div>
 
-          <div className="bg-[#121214] border border-emerald-500/30 rounded-xl p-3 space-y-1">
+          <div className="bg-(--sd-surface) border border-emerald-500/30 rounded-xl p-3 space-y-1">
             <span className="badge badge-xs badge-success font-bold">2xx Success</span>
             <p className="font-bold text-emerald-400 text-[11px]">200 OK · 201 Created · 204 No Content</p>
             <p className="text-[10px] text-zinc-400">Action successfully received and accepted.</p>
           </div>
 
-          <div className="bg-[#121214] border border-amber-500/30 rounded-xl p-3 space-y-1">
+          <div className="bg-(--sd-surface) border border-amber-500/30 rounded-xl p-3 space-y-1">
             <span className="badge badge-xs badge-warning font-bold">3xx Redirection</span>
             <p className="font-bold text-amber-400 text-[11px]">301 Moved · 304 Not Modified</p>
             <p className="text-[10px] text-zinc-400">Further action needed to complete request.</p>
           </div>
 
-          <div className="bg-[#121214] border border-orange-500/30 rounded-xl p-3 space-y-1">
+          <div className="bg-(--sd-surface) border border-orange-500/30 rounded-xl p-3 space-y-1">
             <span className="badge badge-xs badge-error font-bold">4xx Client Error</span>
             <p className="font-bold text-orange-400 text-[11px]">400 Bad Req · 401 Auth · 404 Not Found</p>
             <p className="text-[10px] text-zinc-400">Request contains bad syntax or unauthorized.</p>
           </div>
 
-          <div className="bg-[#121214] border border-red-500/30 rounded-xl p-3 space-y-1">
+          <div className="bg-(--sd-surface) border border-red-500/30 rounded-xl p-3 space-y-1">
             <span className="badge badge-xs badge-error font-bold">5xx Server Error</span>
             <p className="font-bold text-red-400 text-[11px]">500 Internal · 502 Bad Gateway · 503</p>
             <p className="text-[10px] text-zinc-400">Server failed to fulfill valid request.</p>
@@ -325,8 +325,8 @@ export default function RestApiVisual({ visualState, accentHex }: RestApiVisualP
       )}
 
       {/* ── BOTTOM QUICK DIFFERENCE BAR ────────────────────────────────────── */}
-      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-xl p-3 grid grid-cols-1 @3xl:grid-cols-2 gap-3 text-xs font-mono">
-        <div className="bg-[#18181b] border border-teal-400/30 p-2.5 rounded-lg flex items-center gap-2.5">
+      <div className="z-10 w-full max-w-5xl bg-(--sd-surface) border border-white/10 rounded-xl p-3 grid grid-cols-1 @3xl:grid-cols-2 gap-3 text-xs font-mono">
+        <div className="bg-(--sd-surface-2) border border-teal-400/30 p-2.5 rounded-lg flex items-center gap-2.5">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" strokeWidth="2">
             <path d="M4 6h16M4 12h16M4 18h16" />
           </svg>
@@ -336,7 +336,7 @@ export default function RestApiVisual({ visualState, accentHex }: RestApiVisualP
           </div>
         </div>
 
-        <div className="bg-[#18181b] border border-blue-400/30 p-2.5 rounded-lg flex items-center gap-2.5">
+        <div className="bg-(--sd-surface-2) border border-blue-400/30 p-2.5 rounded-lg flex items-center gap-2.5">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" strokeWidth="2">
             <circle cx="12" cy="12" r="9" />
             <path d="M12 8v4l3 3" />

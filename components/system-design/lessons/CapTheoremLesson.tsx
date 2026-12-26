@@ -48,7 +48,7 @@ export default function CapTheoremLesson({
         <div className="space-y-3 text-xs text-zinc-300">
           <div>
             <p className="font-bold text-amber-400 mb-1 font-mono text-[11px]">
-              ⭐ The 3 CAP Pillars:
+              The 3 CAP Pillars:
             </p>
             <ul className="list-disc pl-4 space-y-1 text-zinc-400 text-[10px]">
               <li><strong>Consistency (C):</strong> Every read receives the latest write or error.</li>
@@ -57,9 +57,9 @@ export default function CapTheoremLesson({
             </ul>
           </div>
 
-          <div className="bg-[#18181b] border border-amber-400/30 p-2.5 rounded-xl space-y-1">
+          <div className="bg-(--sd-surface-2) border border-amber-400/30 p-2.5 rounded-xl space-y-1">
             <p className="font-bold text-amber-400 text-[11px]">
-              ⚖️ The Real Choice:
+              The Real Choice:
             </p>
             <p className="text-[10px] text-zinc-400 leading-relaxed font-mono">
               When network partitions occur: <br/>
@@ -69,7 +69,7 @@ export default function CapTheoremLesson({
           </div>
 
           <div className="bg-amber-400/10 border border-amber-400/30 p-2 rounded-xl text-[10px] text-amber-300 font-mono">
-            💡 <strong>Pro-Tip:</strong> Financial transactions must always be CP, while social media feeds and notifications are almost always AP!
+            <strong>Tip:</strong> Financial transactions must always be CP, while social media feeds and notifications are almost always AP!
           </div>
         </div>
       }

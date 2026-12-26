@@ -4,7 +4,7 @@ Thirty step-by-step animated lessons on how web systems work, from IP addresses 
 idempotent APIs. Each lesson pairs a diagram with the pseudocode line that is running,
 the current state, a short narration, and interview notes.
 
-**Live demo:** https://visual-learning-eight.vercel.app
+The interactive network links to lessons. Select the laptop to explore a client request, or the globe to follow a DNS lookup.
 
 ![A lesson page with the diagram, pseudocode, state and step controls](docs/screenshots/lesson.png)
 
@@ -13,6 +13,13 @@ the current state, a short narration, and interview notes.
 | ![Lesson catalogue](docs/screenshots/catalogue.png) | <img src="docs/screenshots/phone.png" alt="The DNS lesson on a phone" width="260"> |
 
 ## Features
+
+- Search by topic, path or difficulty with **⌘ K** or **Ctrl K**. Press Enter to open the first result.
+- Bookmark lessons, resume from the last step, and review completed lessons in Progress.
+  The app stores progress in this browser. Reaching the final step marks a lesson complete.
+- Use **Space** for playback and **← / →** to step through the diagram.
+  Focus mode hides the side panels, and Escape restores them.
+- Pause the network on the library page or use your device’s reduced motion setting.
 
 - Play, pause, step forward and back, restart, and four playback speeds.
 - The diagram, highlighted pseudocode line, state panel and narration move together.
@@ -97,10 +104,9 @@ Contributor notes for coding agents are in [AGENTS.md](AGENTS.md) and
 ## Built with
 
 Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, daisyUI, Framer Motion,
-Vitest and Testing Library.
+Vitest and Testing Library. Fontsource bundles Inter and Geist Mono with the app.
 
 ## Known limitations
 
-- `npm run lint` passes with unused-variable warnings.
 - Diagrams for cache eviction, caching strategies and consistency patterns are in the
   code but have no lesson page yet.

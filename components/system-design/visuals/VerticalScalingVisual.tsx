@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import {
   HARDWARE_TIERS,
   type VerticalScalingVisualState,
@@ -14,7 +14,6 @@ interface VerticalScalingVisualProps {
 
 export default function VerticalScalingVisual({
   visualState,
-  accentHex,
 }: VerticalScalingVisualProps) {
   const reduced = useReducedMotion() ?? false;
   const [selectedTierId, setSelectedTierId] = useStepState(visualState, (s) => s.activeTierId);
@@ -38,10 +37,10 @@ export default function VerticalScalingVisual({
       />
 
       {/* ── HEADER BANNER ─────────────────────────────────────────────────── */}
-      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-blue-400/30 rounded-2xl px-5 py-2.5 flex flex-col @3xl:flex-row @3xl:flex-wrap items-center justify-between gap-3 shadow-xl">
+      <div className="z-10 w-full max-w-5xl bg-(--sd-surface) border border-blue-400/30 rounded-2xl px-5 py-2.5 flex flex-col @3xl:flex-row @3xl:flex-wrap items-center justify-between gap-3 shadow-xl">
         <div>
-          <h2 className="text-base font-bold text-blue-400 font-mono tracking-wide flex items-center gap-2">
-            <span>🚀</span> Vertical Scaling (Scale-Up Architecture)
+          <h2 className="ls-visual-title">
+            Vertical Scaling (Scale-Up Architecture)
           </h2>
           <p className="text-xs text-zinc-400">
             Upgrading CPU, RAM, &amp; Storage on a single machine · Simple but physically limited
@@ -49,7 +48,7 @@ export default function VerticalScalingVisual({
         </div>
 
         {/* Tier Selector Join Buttons */}
-        <div className="join flex-wrap justify-center max-w-full bg-[#18181b] border border-white/10 p-0.5 rounded-lg">
+        <div className="join flex-wrap justify-center max-w-full bg-(--sd-surface-2) border border-white/10 p-0.5 rounded-lg">
           {HARDWARE_TIERS.map((tier) => (
             <button
               key={tier.id}
@@ -69,7 +68,7 @@ export default function VerticalScalingVisual({
       </div>
 
       {/* ── MAIN HARDWARE RACK STAGE ───────────────────────────────────────── */}
-      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-2xl p-5 flex flex-col @3xl:flex-row items-center justify-between gap-6 shadow-xl">
+      <div className="z-10 w-full max-w-5xl bg-(--sd-surface) border border-white/10 rounded-2xl p-5 flex flex-col @3xl:flex-row items-center justify-between gap-6 shadow-xl">
         {/* Left: Server Hardware Visualization */}
         <motion.div
           animate={{
@@ -77,7 +76,7 @@ export default function VerticalScalingVisual({
             borderColor: activeTier.isNearCeiling ? "#ef4444" : "#60a5fa",
           }}
           transition={{ duration: 0.3 }}
-          className="w-full @3xl:w-80 bg-[#18181b] border rounded-2xl p-4 flex flex-col gap-3.5 shadow-2xl"
+          className="w-full @3xl:w-80 bg-(--sd-surface-2) border rounded-2xl p-4 flex flex-col gap-3.5 shadow-2xl"
           style={{ borderColor: activeTier.isNearCeiling ? "#ef4444" : "#60a5fa" }}
         >
           <div className="flex items-center justify-between border-b border-white/10 pb-2">
@@ -99,7 +98,7 @@ export default function VerticalScalingVisual({
               <span className="text-zinc-400">Compute Processing:</span>
               <span className="text-blue-400 font-bold">{activeTier.cpu} Cores</span>
             </div>
-            <div className="grid grid-cols-8 gap-1 bg-[#09090b] p-2 rounded-lg border border-white/5">
+            <div className="grid grid-cols-8 gap-1 bg-(--sd-code-bg) p-2 rounded-lg border border-white/5">
               {Array.from({ length: Math.min(activeTier.cpu, 32) }).map((_, i) => (
                 <motion.div
                   key={i}
@@ -117,7 +116,7 @@ export default function VerticalScalingVisual({
               <span className="text-zinc-400">Memory Capacity:</span>
               <span className="text-emerald-400 font-bold">{activeTier.ram} GB RAM</span>
             </div>
-            <div className="w-full h-3 rounded-full bg-[#09090b] border border-white/5 overflow-hidden p-0.5">
+            <div className="w-full h-3 rounded-full bg-(--sd-code-bg) border border-white/5 overflow-hidden p-0.5">
               <motion.div
                 initial={{ width: 0 }}
                 animate={{ width: `${Math.min((activeTier.ram / 512) * 100, 100)}%` }}
@@ -146,7 +145,7 @@ export default function VerticalScalingVisual({
               </p>
             </div>
           ) : (
-            <div className="bg-[#18181b] border border-white/10 p-4 rounded-xl space-y-1.5">
+            <div className="bg-(--sd-surface-2) border border-white/10 p-4 rounded-xl space-y-1.5">
               <div className="flex items-center gap-2 text-emerald-400 font-bold text-xs">
                 <span>✓</span> Simple &amp; Effective for Early Growth
               </div>
@@ -157,7 +156,7 @@ export default function VerticalScalingVisual({
           )}
 
           {/* Single Point of Failure (SPOF) Alert */}
-          <div className="bg-[#18181b] border border-amber-400/30 p-4 rounded-xl space-y-1.5">
+          <div className="bg-(--sd-surface-2) border border-amber-400/30 p-4 rounded-xl space-y-1.5">
             <div className="flex items-center gap-2 text-amber-400 font-bold text-xs">
               <span>🚨</span> Single Point of Failure (SPOF) Hazard
             </div>
@@ -169,8 +168,8 @@ export default function VerticalScalingVisual({
       </div>
 
       {/* ── BOTTOM QUICK DIFFERENCE BAR ────────────────────────────────────── */}
-      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-xl p-3 grid grid-cols-1 @3xl:grid-cols-2 gap-3 text-xs font-mono">
-        <div className="bg-[#18181b] border border-blue-400/30 p-2.5 rounded-lg flex items-center gap-2.5">
+      <div className="z-10 w-full max-w-5xl bg-(--sd-surface) border border-white/10 rounded-xl p-3 grid grid-cols-1 @3xl:grid-cols-2 gap-3 text-xs font-mono">
+        <div className="bg-(--sd-surface-2) border border-blue-400/30 p-2.5 rounded-lg flex items-center gap-2.5">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" strokeWidth="2">
             <path d="M12 19V5M5 12l7-7 7 7" />
           </svg>
@@ -180,7 +179,7 @@ export default function VerticalScalingVisual({
           </div>
         </div>
 
-        <div className="bg-[#18181b] border border-red-400/30 p-2.5 rounded-lg flex items-center gap-2.5">
+        <div className="bg-(--sd-surface-2) border border-red-400/30 p-2.5 rounded-lg flex items-center gap-2.5">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f87171" strokeWidth="2">
             <path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
           </svg>

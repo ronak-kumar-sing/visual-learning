@@ -45,31 +45,31 @@ export default function ApisLesson({ topic, group, lesson }: ApisLessonProps) {
           {/* Key Characteristics (5 Cards) */}
           <div>
             <p className="font-bold text-emerald-400 mb-1 font-mono text-[11px]">
-              ⭐ 5 Key Characteristics of APIs:
+              5 Key Characteristics of APIs:
             </p>
             <div className="grid grid-cols-1 gap-1 text-[10px]">
-              <div className="bg-[#18181b] border border-white/10 p-1.5 rounded font-mono">
-                🧩 <strong>Enables Integration:</strong> Connects disparate software systems.
+              <div className="bg-(--sd-surface-2) border border-white/10 p-1.5 rounded font-mono">
+                <strong>Enables Integration:</strong> Connects disparate software systems.
               </div>
-              <div className="bg-[#18181b] border border-white/10 p-1.5 rounded font-mono">
-                🛡️ <strong>Standardized:</strong> Standard HTTP request/response methods.
+              <div className="bg-(--sd-surface-2) border border-white/10 p-1.5 rounded font-mono">
+                <strong>Standardized:</strong> Standard HTTP request/response methods.
               </div>
-              <div className="bg-[#18181b] border border-white/10 p-1.5 rounded font-mono">
-                📄 <strong>Data Exchange:</strong> Structured JSON &amp; XML data formats.
+              <div className="bg-(--sd-surface-2) border border-white/10 p-1.5 rounded font-mono">
+                <strong>Data Exchange:</strong> Structured JSON &amp; XML data formats.
               </div>
-              <div className="bg-[#18181b] border border-white/10 p-1.5 rounded font-mono">
-                🔒 <strong>Secure:</strong> API keys, OAuth2 authentication &amp; rate limiting.
+              <div className="bg-(--sd-surface-2) border border-white/10 p-1.5 rounded font-mono">
+                <strong>Secure:</strong> API keys, OAuth2 authentication &amp; rate limiting.
               </div>
-              <div className="bg-[#18181b] border border-white/10 p-1.5 rounded font-mono">
-                📈 <strong>Scalable:</strong> Extends system features seamlessly.
+              <div className="bg-(--sd-surface-2) border border-white/10 p-1.5 rounded font-mono">
+                <strong>Scalable:</strong> Extends system features seamlessly.
               </div>
             </div>
           </div>
 
           {/* Real-World Travel Website Weather API Example */}
-          <div className="bg-[#18181b] border border-emerald-400/30 p-2.5 rounded-xl space-y-1">
+          <div className="bg-(--sd-surface-2) border border-emerald-400/30 p-2.5 rounded-xl space-y-1">
             <p className="font-bold text-emerald-400 text-[11px]">
-              🌤️ Real-World Travel Website Example:
+              Real-World Travel Website Example:
             </p>
             <p className="text-[10px] text-zinc-400 leading-relaxed">
               Travel Website ➔ Request ➔ <strong>Weather API</strong> ➔ Response ➔ Real-time weather updates payload.
@@ -92,7 +92,7 @@ export default function ApisLesson({ topic, group, lesson }: ApisLessonProps) {
 
           {/* In Short Banner */}
           <div className="bg-emerald-400/10 border border-emerald-400/30 p-2 rounded-xl text-[10px] text-emerald-300 font-mono">
-            💡 <strong>In Short:</strong> An API acts as a bridge that allows applications to communicate, share data, and deliver more value together!
+            <strong>In Short:</strong> An API acts as a bridge that allows applications to communicate, share data, and deliver more value together!
           </div>
         </div>
       }

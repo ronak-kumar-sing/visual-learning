@@ -1,10 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import {
   PROTOCOL_COMPARISONS,
-  type RealTimeProtocol,
   type WebsocketsVisualState,
 } from "@/lib/system-design/lessons/realtime/websockets";
 import { useStepState } from "@/hooks/useStepState";
@@ -16,7 +15,6 @@ interface WebsocketsVisualProps {
 
 export default function WebsocketsVisual({
   visualState,
-  accentHex,
 }: WebsocketsVisualProps) {
   const reduced = useReducedMotion() ?? false;
   const [tabMode, setTabMode] = useStepState(visualState, (s) => s.view);
@@ -62,10 +60,10 @@ export default function WebsocketsVisual({
       />
 
       {/* ── HEADER BANNER ─────────────────────────────────────────────────── */}
-      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-green-400/30 rounded-2xl px-5 py-2.5 flex flex-col @3xl:flex-row @3xl:flex-wrap items-center justify-between gap-3 shadow-xl">
+      <div className="z-10 w-full max-w-5xl bg-(--sd-surface) border border-green-400/30 rounded-2xl px-5 py-2.5 flex flex-col @3xl:flex-row @3xl:flex-wrap items-center justify-between gap-3 shadow-xl">
         <div>
-          <h2 className="text-base font-bold text-green-400 font-mono tracking-wide flex items-center gap-2">
-            <span>⚡</span> WebSockets &amp; Real-Time Streaming Architecture
+          <h2 className="ls-visual-title">
+            WebSockets &amp; Real-Time Streaming Architecture
           </h2>
           <p className="text-xs text-zinc-400">
             Full-Duplex TCP Sockets · HTTP 101 Handshake · SSE vs Polling vs WebSockets
@@ -73,7 +71,7 @@ export default function WebsocketsVisual({
         </div>
 
         {/* Mode Switcher */}
-        <div className="join flex-wrap justify-center max-w-full bg-[#18181b] border border-white/10 p-0.5 rounded-lg">
+        <div className="join flex-wrap justify-center max-w-full bg-(--sd-surface-2) border border-white/10 p-0.5 rounded-lg">
           <button
             className={`join-item btn btn-xs font-mono ${
               tabMode === "simulator"
@@ -109,11 +107,11 @@ export default function WebsocketsVisual({
 
       {/* ── MODE 1: PROTOCOL SIMULATOR ────────────────────────────────────── */}
       {tabMode === "simulator" && (
-        <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-2xl p-4 flex flex-col gap-4 shadow-xl font-mono text-xs">
+        <div className="z-10 w-full max-w-5xl bg-(--sd-surface) border border-white/10 rounded-2xl p-4 flex flex-col gap-4 shadow-xl font-mono text-xs">
           {/* Protocol Switcher Bar */}
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-2">
             <span className="text-zinc-300 font-bold">Select Real-Time Mechanism:</span>
-            <div className="join flex-wrap justify-center max-w-full bg-[#18181b] border border-white/10 p-0.5 rounded-lg">
+            <div className="join flex-wrap justify-center max-w-full bg-(--sd-surface-2) border border-white/10 p-0.5 rounded-lg">
               {PROTOCOL_COMPARISONS.map((proto) => (
                 <button
                   key={proto.id}
@@ -131,9 +129,9 @@ export default function WebsocketsVisual({
           </div>
 
           {/* Diagram Flow */}
-          <div className="relative flex flex-col @3xl:flex-row items-center justify-between gap-6 p-4 bg-[#18181b] border border-white/10 rounded-xl">
+          <div className="relative flex flex-col @3xl:flex-row items-center justify-between gap-6 p-4 bg-(--sd-surface-2) border border-white/10 rounded-xl">
             {/* Client Node */}
-            <div className="p-3.5 rounded-xl border border-white/10 bg-[#161616] flex flex-col items-center gap-1.5 min-w-[130px] text-center shadow">
+            <div className="p-3.5 rounded-xl border border-white/10 bg-(--sd-surface-2) flex flex-col items-center gap-1.5 min-w-[130px] text-center shadow">
               <svg width="36" height="30" viewBox="0 0 44 30" fill="none">
                 <rect x="2" y="2" width="40" height="26" rx="3" fill="#18181b" stroke="#4ade80" strokeWidth="1.5" />
                 <circle cx="6" cy="6" r="1.5" fill="#ef4444" />
@@ -170,7 +168,7 @@ export default function WebsocketsVisual({
             </div>
 
             {/* Server Node */}
-            <div className="p-4 rounded-2xl border border-green-400 bg-[#161616] flex flex-col items-center text-center gap-2 shadow-xl shadow-green-400/10 min-w-[150px]">
+            <div className="p-4 rounded-2xl border border-green-400 bg-(--sd-surface-2) flex flex-col items-center text-center gap-2 shadow-xl shadow-green-400/10 min-w-[150px]">
               <svg width="36" height="36" viewBox="0 0 40 40" fill="none" stroke="#4ade80" strokeWidth="2">
                 <rect x="6" y="6" width="28" height="28" rx="4" />
                 <line x1="6" y1="16" x2="34" y2="16" />
@@ -187,7 +185,7 @@ export default function WebsocketsVisual({
           </div>
 
           {/* Active Detail Banner */}
-          <div className="p-3.5 rounded-xl bg-[#161616] border border-green-400/20 space-y-1 text-xs">
+          <div className="p-3.5 rounded-xl bg-(--sd-surface-2) border border-green-400/20 space-y-1 text-xs">
             <div className="flex items-center justify-between">
               <span className="font-bold text-green-400">{activeProtoDetail.name}</span>
               <span className="badge badge-xs badge-success text-black font-bold">{activeProtoDetail.badge}</span>
@@ -199,14 +197,14 @@ export default function WebsocketsVisual({
 
       {/* ── MODE 2: HTTP 101 HANDSHAKE ────────────────────────────────────── */}
       {tabMode === "handshake" && (
-        <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-2xl p-4 flex flex-col gap-4 font-mono text-xs shadow-xl">
+        <div className="z-10 w-full max-w-5xl bg-(--sd-surface) border border-white/10 rounded-2xl p-4 flex flex-col gap-4 font-mono text-xs shadow-xl">
           <div className="flex items-center justify-between border-b border-white/10 pb-2">
             <span className="font-bold text-green-400">WebSocket Protocol Switch Handshake:</span>
             <span className="badge badge-xs badge-success text-black font-bold">RFC 6455 Spec</span>
           </div>
 
           <div className="grid grid-cols-1 @3xl:grid-cols-2 gap-4">
-            <div className="p-3.5 rounded-xl bg-[#18181b] border border-white/10 space-y-2">
+            <div className="p-3.5 rounded-xl bg-(--sd-surface-2) border border-white/10 space-y-2">
               <span className="badge badge-xs badge-info font-bold">1. Client Request (HTTP GET Upgrade)</span>
               <pre className="p-2.5 rounded bg-black/60 text-[10px] text-blue-300 overflow-x-auto">
 {`GET /chat HTTP/1.1
@@ -218,7 +216,7 @@ Sec-WebSocket-Version: 13`}
               </pre>
             </div>
 
-            <div className="p-3.5 rounded-xl bg-[#18181b] border border-green-400/30 space-y-2">
+            <div className="p-3.5 rounded-xl bg-(--sd-surface-2) border border-green-400/30 space-y-2">
               <span className="badge badge-xs badge-success text-black font-bold">2. Server 101 Response (Switching)</span>
               <pre className="p-2.5 rounded bg-black/60 text-[10px] text-green-300 overflow-x-auto">
 {`HTTP/1.1 101 Switching Protocols
@@ -235,14 +233,14 @@ Sec-WebSocket-Accept: s3pPLMBiTxaQ9k...
 
       {/* ── MODE 3: BIDIRECTIONAL CHAT SIMULATOR ──────────────────────────── */}
       {tabMode === "chat" && (
-        <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-2xl p-4 flex flex-col gap-3 font-mono text-xs shadow-xl">
+        <div className="z-10 w-full max-w-5xl bg-(--sd-surface) border border-white/10 rounded-2xl p-4 flex flex-col gap-3 font-mono text-xs shadow-xl">
           <div className="flex items-center justify-between border-b border-white/10 pb-2">
             <span className="font-bold text-green-400">Full-Duplex WebSocket Frame Stream:</span>
             <span className="badge badge-xs badge-success text-black font-bold">2-Byte Binary Frame</span>
           </div>
 
           {/* Messages Feed */}
-          <div className="h-40 overflow-y-auto bg-[#18181b] p-3 rounded-xl border border-white/10 space-y-2">
+          <div className="h-40 overflow-y-auto bg-(--sd-surface-2) p-3 rounded-xl border border-white/10 space-y-2">
             {chatMessages.map((msg, i) => (
               <div
                 key={i}
@@ -252,7 +250,7 @@ Sec-WebSocket-Accept: s3pPLMBiTxaQ9k...
                   className={`p-2 rounded-lg max-w-[80%] text-[11px] ${
                     msg.sender === "Client"
                       ? "bg-green-500/20 border border-green-400 text-green-200"
-                      : "bg-[#27272a] text-zinc-200 border border-white/5"
+                      : "bg-(--sd-surface-3) text-zinc-200 border border-white/5"
                   }`}
                 >
                   <span className="font-bold text-[9px] opacity-75 mr-1">{msg.sender}:</span>
@@ -270,7 +268,7 @@ Sec-WebSocket-Accept: s3pPLMBiTxaQ9k...
               onChange={(e) => setInputMessage(e.target.value)}
               onKeyDown={(e) => e.key === "Enter" && handleSendMessage()}
               placeholder="Type instant frame message..."
-              className="input input-sm flex-1 bg-[#18181b] border border-white/10 text-zinc-100 font-mono text-xs"
+              className="input input-sm flex-1 bg-(--sd-surface-2) border border-white/10 text-zinc-100 font-mono text-xs"
             />
             <button
               onClick={handleSendMessage}
@@ -283,8 +281,8 @@ Sec-WebSocket-Accept: s3pPLMBiTxaQ9k...
       )}
 
       {/* ── BOTTOM QUICK DIFFERENCE BAR ────────────────────────────────────── */}
-      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-xl p-3 grid grid-cols-1 @3xl:grid-cols-2 gap-3 text-xs font-mono">
-        <div className="bg-[#18181b] border border-green-400/30 p-2.5 rounded-lg flex items-center gap-2.5">
+      <div className="z-10 w-full max-w-5xl bg-(--sd-surface) border border-white/10 rounded-xl p-3 grid grid-cols-1 @3xl:grid-cols-2 gap-3 text-xs font-mono">
+        <div className="bg-(--sd-surface-2) border border-green-400/30 p-2.5 rounded-lg flex items-center gap-2.5">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4ade80" strokeWidth="2">
             <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
           </svg>
@@ -294,7 +292,7 @@ Sec-WebSocket-Accept: s3pPLMBiTxaQ9k...
           </div>
         </div>
 
-        <div className="bg-[#18181b] border border-blue-400/30 p-2.5 rounded-lg flex items-center gap-2.5">
+        <div className="bg-(--sd-surface-2) border border-blue-400/30 p-2.5 rounded-lg flex items-center gap-2.5">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" strokeWidth="2">
             <rect x="2" y="2" width="20" height="20" rx="5" />
             <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />

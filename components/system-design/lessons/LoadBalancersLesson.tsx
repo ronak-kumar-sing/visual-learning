@@ -48,7 +48,7 @@ export default function LoadBalancersLesson({
         <div className="space-y-3 text-xs text-zinc-300">
           <div>
             <p className="font-bold text-blue-400 mb-1 font-mono text-[11px]">
-              ⭐ Common Routing Algorithms:
+              Common Routing Algorithms:
             </p>
             <ul className="list-disc pl-4 space-y-1 text-zinc-400 text-[10px]">
               <li><strong>Round Robin:</strong> Sequential rotation across all servers.</li>
@@ -58,9 +58,9 @@ export default function LoadBalancersLesson({
             </ul>
           </div>
 
-          <div className="bg-[#18181b] border border-blue-400/30 p-2.5 rounded-xl space-y-1">
+          <div className="bg-(--sd-surface-2) border border-blue-400/30 p-2.5 rounded-xl space-y-1">
             <p className="font-bold text-blue-400 text-[11px]">
-              🚦 Layer 4 vs Layer 7 Rule:
+              Layer 4 vs Layer 7 Rule:
             </p>
             <p className="text-[10px] text-zinc-400 leading-relaxed font-mono">
               Raw Speed &amp; High PPS ➔ <span className="text-blue-300 font-bold">Layer 4 (NLB)</span><br/>
@@ -69,7 +69,7 @@ export default function LoadBalancersLesson({
           </div>
 
           <div className="bg-blue-400/10 border border-blue-400/30 p-2 rounded-xl text-[10px] text-blue-300 font-mono">
-            💡 <strong>Pro-Tip:</strong> Always configure health check thresholds with grace periods to avoid prematurely evicting servers during brief CPU spikes!
+            <strong>Tip:</strong> Always configure health check thresholds with grace periods to avoid prematurely evicting servers during brief CPU spikes!
           </div>
         </div>
       }

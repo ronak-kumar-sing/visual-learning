@@ -12,7 +12,6 @@ interface LatencyVisualProps {
 
 export default function LatencyVisual({
   visualState,
-  accentHex,
 }: LatencyVisualProps) {
   const reduced = useReducedMotion() ?? false;
   const [activeRegion, setActiveRegion] = useStepState(visualState, (s) => s.region);
@@ -83,7 +82,7 @@ export default function LatencyVisual({
       />
 
       {/* Top Distance Selector (DaisyUI Join) */}
-      <div className="z-10 flex flex-wrap items-center justify-between gap-2 w-full max-w-3xl bg-[#111111] border border-white/10 rounded-xl px-4 py-2 text-xs">
+      <div className="z-10 flex flex-wrap items-center justify-between gap-2 w-full max-w-3xl bg-(--sd-surface) border border-white/10 rounded-xl px-4 py-2 text-xs">
         <div className="flex flex-wrap items-center gap-2">
           <span className="font-mono text-zinc-400">Distance Scenario:</span>
           <div className="join flex-wrap">
@@ -132,7 +131,7 @@ export default function LatencyVisual({
           whileHover={{ scale: 1.05 }}
           onMouseEnter={() => setHoveredComponent("client")}
           onMouseLeave={() => setHoveredComponent(null)}
-          className="p-4 rounded-xl border bg-[#161616] border-white/10 flex flex-col items-center gap-2"
+          className="p-4 rounded-xl border bg-(--sd-surface-2) border-white/10 flex flex-col items-center gap-2"
         >
           <div className="w-12 h-12 rounded-xl flex items-center justify-center bg-zinc-800 text-2xl">
             💻
@@ -177,7 +176,7 @@ export default function LatencyVisual({
           whileHover={{ scale: 1.05 }}
           onMouseEnter={() => setHoveredComponent("server")}
           onMouseLeave={() => setHoveredComponent(null)}
-          className="p-4 rounded-xl border bg-[#161616] border-white/10 flex flex-col items-center gap-2"
+          className="p-4 rounded-xl border bg-(--sd-surface-2) border-white/10 flex flex-col items-center gap-2"
         >
           <div className="w-12 h-12 rounded-xl flex items-center justify-center bg-zinc-800 text-2xl">
             🗄️
@@ -196,7 +195,7 @@ export default function LatencyVisual({
       </div>
 
       {/* Latency Breakdown Bar Chart */}
-      <div className="z-10 w-full max-w-3xl bg-[#111111] border border-white/10 rounded-xl p-3.5 text-xs flex flex-col gap-2">
+      <div className="z-10 w-full max-w-3xl bg-(--sd-surface) border border-white/10 rounded-xl p-3.5 text-xs flex flex-col gap-2">
         <div className="flex items-center justify-between font-mono text-[11px] text-zinc-400">
           <span>Latency Components Breakdown:</span>
           <span>Total: {details.rtt}ms</span>
@@ -205,17 +204,17 @@ export default function LatencyVisual({
         {/* Progress Bar Stack */}
         <div className="w-full h-3 rounded-full bg-zinc-800 flex overflow-hidden">
           <div
-            className="bg-amber-400 h-full transition-all duration-300"
+            className="bg-amber-400 h-full transition-colors duration-300"
             style={{ width: `${(details.prop / details.rtt) * 100}%` }}
             title={`Propagation: ${details.prop}ms`}
           />
           <div
-            className="bg-blue-400 h-full transition-all duration-300"
+            className="bg-blue-400 h-full transition-colors duration-300"
             style={{ width: `${(details.queue / details.rtt) * 100}%` }}
             title={`Queuing: ${details.queue}ms`}
           />
           <div
-            className="bg-emerald-400 h-full transition-all duration-300"
+            className="bg-emerald-400 h-full transition-colors duration-300"
             style={{ width: `${(details.proc / details.rtt) * 100}%` }}
             title={`Processing: ${details.proc}ms`}
           />
@@ -243,7 +242,7 @@ export default function LatencyVisual({
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 8 }}
-            className="z-20 w-full max-w-2xl bg-[#161616] border border-amber-400/40 rounded-xl p-3 text-xs flex flex-col gap-1 shadow-2xl backdrop-blur-md mt-2"
+            className="z-20 w-full max-w-2xl bg-(--sd-surface-2) border border-amber-400/40 rounded-xl p-3 text-xs flex flex-col gap-1 shadow-2xl backdrop-blur-md mt-2"
           >
             {hoveredComponent === "medium" && (
               <p className="text-zinc-300">

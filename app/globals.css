@@ -155,3 +155,10 @@
   padding-block: 0.125rem;
   text-align: center;
 }
+
+:root {
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --font-geist-mono: "Geist Mono Variable", ui-monospace, monospace;
+}
+
+html, body { overflow-x: clip; }

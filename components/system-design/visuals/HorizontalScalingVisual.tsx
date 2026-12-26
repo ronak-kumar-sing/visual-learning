@@ -27,7 +27,7 @@ function WorkerNodeCard({
         borderColor: isDead ? "#ef4444" : active ? "#60a5fa" : "rgba(255,255,255,0.1)",
       }}
       transition={{ duration: 0.3 }}
-      className={`p-3 rounded-xl border bg-[#161616] flex items-center gap-3 min-w-[140px] shadow-lg transition-all ${
+      className={`p-3 rounded-xl border bg-(--sd-surface-2) flex items-center gap-3 min-w-[140px] shadow-lg transition-colors ${
         isDead
           ? "border-red-500 bg-red-950/20"
           : active
@@ -57,7 +57,6 @@ function WorkerNodeCard({
 
 export default function HorizontalScalingVisual({
   visualState,
-  accentHex,
 }: HorizontalScalingVisualProps) {
   const reduced = useReducedMotion() ?? false;
   const [nodeCount, setNodeCount] = useStepState(visualState, (s) => s.nodeCount);
@@ -87,10 +86,10 @@ export default function HorizontalScalingVisual({
       />
 
       {/* ── HEADER BANNER ─────────────────────────────────────────────────── */}
-      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-blue-400/30 rounded-2xl px-5 py-2.5 flex flex-col @3xl:flex-row @3xl:flex-wrap items-center justify-between gap-3 shadow-xl">
+      <div className="z-10 w-full max-w-5xl bg-(--sd-surface) border border-blue-400/30 rounded-2xl px-5 py-2.5 flex flex-col @3xl:flex-row @3xl:flex-wrap items-center justify-between gap-3 shadow-xl">
         <div>
-          <h2 className="text-base font-bold text-blue-400 font-mono tracking-wide flex items-center gap-2">
-            <span>🌐</span> Horizontal Scaling (Scale-Out Architecture)
+          <h2 className="ls-visual-title">
+            Horizontal Scaling (Scale-Out Architecture)
           </h2>
           <p className="text-xs text-zinc-400">
             Adding stateless worker nodes behind a Load Balancer · Near-infinite elasticity &amp; fault tolerance
@@ -99,7 +98,7 @@ export default function HorizontalScalingVisual({
 
         {/* Dynamic Controls */}
         <div className="flex items-center gap-2 font-mono text-xs">
-          <div className="join flex-wrap justify-center max-w-full bg-[#18181b] border border-white/10 p-0.5 rounded-lg">
+          <div className="join flex-wrap justify-center max-w-full bg-(--sd-surface-2) border border-white/10 p-0.5 rounded-lg">
             <button
               onClick={removeNode}
               disabled={nodeCount <= 1}
@@ -131,9 +130,9 @@ export default function HorizontalScalingVisual({
       </div>
 
       {/* ── CENTER STAGE: LOAD BALANCER & DISTRIBUTED WORKER POOL ─────────── */}
-      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-2xl p-5 flex flex-col @3xl:flex-row items-center justify-between gap-6 shadow-xl">
+      <div className="z-10 w-full max-w-5xl bg-(--sd-surface) border border-white/10 rounded-2xl p-5 flex flex-col @3xl:flex-row items-center justify-between gap-6 shadow-xl">
         {/* Left: Incoming Traffic */}
-        <div className="p-3.5 rounded-xl border bg-[#161616] border-white/10 flex flex-col items-center gap-1.5 min-w-[120px] text-center">
+        <div className="p-3.5 rounded-xl border bg-(--sd-surface-2) border-white/10 flex flex-col items-center gap-1.5 min-w-[120px] text-center">
           <svg width="36" height="30" viewBox="0 0 44 30" fill="none">
             <rect x="2" y="2" width="40" height="26" rx="3" fill="#18181b" stroke="#34d399" strokeWidth="1.5" />
             <circle cx="6" cy="6" r="1.5" fill="#ef4444" />
@@ -164,7 +163,7 @@ export default function HorizontalScalingVisual({
         </div>
 
         {/* Core Load Balancer Node */}
-        <div className="p-4 rounded-2xl border border-blue-400 bg-[#18181b] flex flex-col items-center text-center gap-2 shadow-xl shadow-blue-400/10 min-w-[140px]">
+        <div className="p-4 rounded-2xl border border-blue-400 bg-(--sd-surface-2) flex flex-col items-center text-center gap-2 shadow-xl shadow-blue-400/10 min-w-[140px]">
           <svg width="36" height="36" viewBox="0 0 40 40" fill="none" stroke="#60a5fa" strokeWidth="2">
             <path d="M20 6v14M10 20h20M10 20l-4 8h8l-4-8zM30 20l-4 8h8l-4-8z" strokeLinecap="round" strokeLinejoin="round" />
             <circle cx="20" cy="6" r="2" fill="#60a5fa" />
@@ -209,8 +208,8 @@ export default function HorizontalScalingVisual({
       </div>
 
       {/* ── BOTTOM QUICK DIFFERENCE BAR ────────────────────────────────────── */}
-      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-xl p-3 grid grid-cols-1 @3xl:grid-cols-2 gap-3 text-xs font-mono">
-        <div className="bg-[#18181b] border border-blue-400/30 p-2.5 rounded-lg flex items-center gap-2.5">
+      <div className="z-10 w-full max-w-5xl bg-(--sd-surface) border border-white/10 rounded-xl p-3 grid grid-cols-1 @3xl:grid-cols-2 gap-3 text-xs font-mono">
+        <div className="bg-(--sd-surface-2) border border-blue-400/30 p-2.5 rounded-lg flex items-center gap-2.5">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" strokeWidth="2">
             <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
             <circle cx="9" cy="7" r="4" />
@@ -223,7 +222,7 @@ export default function HorizontalScalingVisual({
           </div>
         </div>
 
-        <div className="bg-[#18181b] border border-emerald-400/30 p-2.5 rounded-lg flex items-center gap-2.5">
+        <div className="bg-(--sd-surface-2) border border-emerald-400/30 p-2.5 rounded-lg flex items-center gap-2.5">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#34d399" strokeWidth="2">
             <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
             <polyline points="17 6 23 6 23 12" />

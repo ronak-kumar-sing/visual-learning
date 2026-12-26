@@ -44,7 +44,7 @@ export default function DatabasesLesson({ topic, group, lesson }: DatabasesLesso
         <div className="space-y-3 text-xs text-zinc-300">
           <div>
             <p className="font-bold text-emerald-400 mb-1 font-mono text-[11px]">
-              ⭐ ACID Transaction Guarantees:
+              ACID Transaction Guarantees:
             </p>
             <ul className="list-disc pl-4 space-y-1 text-zinc-400 text-[10px]">
               <li><strong>Atomicity:</strong> All-or-nothing execution.</li>
@@ -54,9 +54,9 @@ export default function DatabasesLesson({ topic, group, lesson }: DatabasesLesso
             </ul>
           </div>
 
-          <div className="bg-[#18181b] border border-emerald-400/30 p-2.5 rounded-xl space-y-1">
+          <div className="bg-(--sd-surface-2) border border-emerald-400/30 p-2.5 rounded-xl space-y-1">
             <p className="font-bold text-emerald-400 text-[11px]">
-              📊 SQL vs NoSQL Trade-off:
+              SQL vs NoSQL Trade-off:
             </p>
             <p className="text-[10px] text-zinc-400 leading-relaxed font-mono">
               <strong>SQL:</strong> Schema, Joins, ACID, Vertical scale.<br/>
@@ -65,7 +65,7 @@ export default function DatabasesLesson({ topic, group, lesson }: DatabasesLesso
           </div>
 
           <div className="bg-emerald-400/10 border border-emerald-400/30 p-2 rounded-xl text-[10px] text-emerald-300 font-mono">
-            💡 <strong>Pro-Tip:</strong> Always use database transactions with explicit error rollback for multi-step financial operations!
+            <strong>Tip:</strong> Always use database transactions with explicit error rollback for multi-step financial operations!
           </div>
         </div>
       }

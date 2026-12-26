@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import {
   SAMPLE_SHARDS,
   type ShardingVisualState,
@@ -14,7 +14,6 @@ interface ShardingVisualProps {
 
 export default function ShardingVisual({
   visualState,
-  accentHex,
 }: ShardingVisualProps) {
   const reduced = useReducedMotion() ?? false;
   const [tabMode, setTabMode] = useStepState(visualState, (s): "hash" | "range" | "scatter" => s.shardingMethod === "scatter-gather" ? "scatter" : s.shardingMethod);
@@ -39,10 +38,10 @@ export default function ShardingVisual({
       />
 
       {/* ── HEADER BANNER ─────────────────────────────────────────────────── */}
-      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-orange-400/30 rounded-2xl px-5 py-2.5 flex flex-col @3xl:flex-row @3xl:flex-wrap items-center justify-between gap-3 shadow-xl">
+      <div className="z-10 w-full max-w-5xl bg-(--sd-surface) border border-orange-400/30 rounded-2xl px-5 py-2.5 flex flex-col @3xl:flex-row @3xl:flex-wrap items-center justify-between gap-3 shadow-xl">
         <div>
-          <h2 className="text-base font-bold text-orange-400 font-mono tracking-wide flex items-center gap-2">
-            <span>🧩</span> Database Sharding (Horizontal Partitioning)
+          <h2 className="ls-visual-title">
+            Database Sharding (Horizontal Partitioning)
           </h2>
           <p className="text-xs text-zinc-400">
             Splitting data rows across independent physical nodes · Shard Key Routing &amp; Scatter-Gather
@@ -50,7 +49,7 @@ export default function ShardingVisual({
         </div>
 
         {/* View Mode Switcher */}
-        <div className="join flex-wrap justify-center max-w-full bg-[#18181b] border border-white/10 p-0.5 rounded-lg">
+        <div className="join flex-wrap justify-center max-w-full bg-(--sd-surface-2) border border-white/10 p-0.5 rounded-lg">
           <button
             className={`join-item btn btn-xs font-mono ${
               tabMode === "hash"
@@ -86,13 +85,13 @@ export default function ShardingVisual({
 
       {/* ── MODE 1: HASH-BASED SHARDING SIMULATOR ─────────────────────────── */}
       {tabMode === "hash" && (
-        <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-2xl p-4 flex flex-col gap-4 shadow-xl font-mono text-xs">
+        <div className="z-10 w-full max-w-5xl bg-(--sd-surface) border border-white/10 rounded-2xl p-4 flex flex-col gap-4 shadow-xl font-mono text-xs">
           {/* User ID Preset Selector */}
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-2">
             <span className="text-zinc-300 font-bold">
               Query Shard Key: <code className="text-orange-400">WHERE user_id = {selectedUserId}</code>
             </span>
-            <div className="join flex-wrap justify-center max-w-full bg-[#18181b] border border-white/10 p-0.5 rounded-lg">
+            <div className="join flex-wrap justify-center max-w-full bg-(--sd-surface-2) border border-white/10 p-0.5 rounded-lg">
               {[42, 100, 256, 789].map((id) => (
                 <button
                   key={id}
@@ -110,9 +109,9 @@ export default function ShardingVisual({
           </div>
 
           {/* Sharding Stage Diagram */}
-          <div className="relative flex flex-col @3xl:flex-row items-center justify-between gap-6 p-4 bg-[#18181b] border border-white/10 rounded-xl">
+          <div className="relative flex flex-col @3xl:flex-row items-center justify-between gap-6 p-4 bg-(--sd-surface-2) border border-white/10 rounded-xl">
             {/* Left: Router Gateway */}
-            <div className="p-4 rounded-2xl border border-orange-400 bg-[#161616] flex flex-col items-center text-center gap-2 shadow-xl shadow-orange-400/10 min-w-[150px]">
+            <div className="p-4 rounded-2xl border border-orange-400 bg-(--sd-surface-2) flex flex-col items-center text-center gap-2 shadow-xl shadow-orange-400/10 min-w-[150px]">
               <svg width="36" height="36" viewBox="0 0 40 40" fill="none" stroke="#fb923c" strokeWidth="2">
                 <rect x="4" y="8" width="32" height="24" rx="3" />
                 <circle cx="20" cy="20" r="5" />
@@ -153,10 +152,10 @@ export default function ShardingVisual({
                       borderColor: isTarget ? "#34d399" : "rgba(255,255,255,0.1)",
                     }}
                     transition={{ duration: 0.2 }}
-                    className={`p-3 rounded-xl border bg-[#161616] flex flex-col gap-1 text-xs transition-all ${
+                    className={`p-3 rounded-xl border bg-(--sd-surface-2) flex flex-col gap-1 text-xs transition-colors ${
                       isTarget
                         ? "shadow-lg shadow-emerald-400/20 ring-2 ring-emerald-400/30"
-                        : "opacity-60"
+                        : "opacity-95"
                     }`}
                   >
                     <div className="flex items-center justify-between">
@@ -177,26 +176,26 @@ export default function ShardingVisual({
 
       {/* ── MODE 2: RANGE-BASED SHARDING ─────────────────────────────────── */}
       {tabMode === "range" && (
-        <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-2xl p-4 flex flex-col gap-4 font-mono text-xs shadow-xl">
+        <div className="z-10 w-full max-w-5xl bg-(--sd-surface) border border-white/10 rounded-2xl p-4 flex flex-col gap-4 font-mono text-xs shadow-xl">
           <div className="flex items-center justify-between border-b border-white/10 pb-2">
             <span className="badge badge-info font-bold">Range-Based Partitioning Architecture</span>
             <span className="text-blue-400 text-xs">Efficient Range Scans · Hotspot Risk on Max Range</span>
           </div>
 
           <div className="grid grid-cols-1 @3xl:grid-cols-3 gap-3">
-            <div className="p-3.5 rounded-xl bg-[#18181b] border border-blue-400/30 space-y-1">
+            <div className="p-3.5 rounded-xl bg-(--sd-surface-2) border border-blue-400/30 space-y-1">
               <span className="badge badge-xs badge-info">Shard A (IDs 1 - 1,000,000)</span>
               <p className="font-bold text-zinc-200">Historical Archive</p>
               <p className="text-[10px] text-zinc-400">Cold read traffic. Zero new inserts.</p>
             </div>
 
-            <div className="p-3.5 rounded-xl bg-[#18181b] border border-blue-400/30 space-y-1">
+            <div className="p-3.5 rounded-xl bg-(--sd-surface-2) border border-blue-400/30 space-y-1">
               <span className="badge badge-xs badge-info">Shard B (IDs 1,000,001 - 2,000,000)</span>
               <p className="font-bold text-zinc-200">Intermediate Data</p>
               <p className="text-[10px] text-zinc-400">Moderate read traffic.</p>
             </div>
 
-            <div className="p-3.5 rounded-xl bg-[#18181b] border border-red-400/40 space-y-1">
+            <div className="p-3.5 rounded-xl bg-(--sd-surface-2) border border-red-400/40 space-y-1">
               <span className="badge badge-xs badge-error text-white">Shard C (IDs 2,000,001+)</span>
               <p className="font-bold text-red-400">HOTSPOT WARNING 🔥</p>
               <p className="text-[10px] text-zinc-400">100% of new signups hit this single shard!</p>
@@ -207,13 +206,13 @@ export default function ShardingVisual({
 
       {/* ── MODE 3: SCATTER-GATHER PENALTY ───────────────────────────────── */}
       {tabMode === "scatter" && (
-        <div className="z-10 w-full max-w-5xl bg-[#121214] border border-red-500/30 rounded-2xl p-4 flex flex-col gap-4 font-mono text-xs shadow-xl">
+        <div className="z-10 w-full max-w-5xl bg-(--sd-surface) border border-red-500/30 rounded-2xl p-4 flex flex-col gap-4 font-mono text-xs shadow-xl">
           <div className="flex items-center justify-between border-b border-white/10 pb-2">
             <span className="badge badge-error font-bold text-white">Scatter-Gather Penalty (Querying Without Shard Key)</span>
             <span className="text-red-400">Broadcast to 100% of physical nodes</span>
           </div>
 
-          <div className="p-4 rounded-xl bg-[#18181b] border border-red-500/20 space-y-3">
+          <div className="p-4 rounded-xl bg-(--sd-surface-2) border border-red-500/20 space-y-3">
             <p className="text-zinc-300 leading-relaxed text-xs">
               When querying by a non-shard key (e.g. <code className="text-red-400">WHERE email = &apos;user@domain.com&apos;</code>), the router cannot determine which shard owns the record. It must broadcast the query to <strong>EVERY SINGLE SHARD</strong> in parallel and merge the results in router memory.
             </p>
@@ -226,8 +225,8 @@ export default function ShardingVisual({
       )}
 
       {/* ── BOTTOM QUICK DIFFERENCE BAR ────────────────────────────────────── */}
-      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-xl p-3 grid grid-cols-1 @3xl:grid-cols-2 gap-3 text-xs font-mono">
-        <div className="bg-[#18181b] border border-orange-400/30 p-2.5 rounded-lg flex items-center gap-2.5">
+      <div className="z-10 w-full max-w-5xl bg-(--sd-surface) border border-white/10 rounded-xl p-3 grid grid-cols-1 @3xl:grid-cols-2 gap-3 text-xs font-mono">
+        <div className="bg-(--sd-surface-2) border border-orange-400/30 p-2.5 rounded-lg flex items-center gap-2.5">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fb923c" strokeWidth="2">
             <rect x="3" y="3" width="7" height="7" />
             <rect x="14" y="3" width="7" height="7" />
@@ -240,7 +239,7 @@ export default function ShardingVisual({
           </div>
         </div>
 
-        <div className="bg-[#18181b] border border-red-400/30 p-2.5 rounded-lg flex items-center gap-2.5">
+        <div className="bg-(--sd-surface-2) border border-red-400/30 p-2.5 rounded-lg flex items-center gap-2.5">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f87171" strokeWidth="2">
             <circle cx="12" cy="12" r="9" />
             <line x1="4.93" y1="4.93" x2="19.07" y2="19.07" />
