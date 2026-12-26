@@ -193,3 +193,24 @@
   .ls-original > .relative > div:has(.ls-visual-title) { padding:10px; gap:9px; }
   .ls-original > .relative > .z-10.p-4 { padding:10px; gap:10px; }
 }
+
+/* A short, wide player also occurs in split-screen windows. Size the illustration
+   from the available canvas height so the active explanation stays in view. */
+.ls-canvas .op-view { container-type:size; }
+@container (max-height:490px) {
+  .op-stack { gap:clamp(10px,3.5cqh,17px); padding-block:12px; }
+  .op-stack h2 { font-size:clamp(18px,5.6cqh,23px); }
+  .op-row { width:min(100%,125cqh); margin-inline:auto; }
+  .op-art { margin-bottom:6px; }
+  .op-stage strong { font-size:clamp(12px,2.6cqw,16px); }
+  .op-stage code { font-size:clamp(11px,1.95cqw,13px); margin-top:3px; }
+  .op-note { padding:6px 14px 11px; }
+  .op-head { margin-bottom:3px; }
+  .op-note [role=status] p { min-height:3.08em; font-size:13px; }
+}
+@container (max-height:380px) {
+  .op-stack { padding-block:8px; gap:10px; }
+  .op-stage strong { min-height:0; }
+  .op-head .vl-icon { height:32px; }
+  .op-head button:nth-child(2) { width:32px; }
+}
