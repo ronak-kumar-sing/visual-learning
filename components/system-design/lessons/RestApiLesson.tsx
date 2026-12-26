@@ -44,7 +44,7 @@ export default function RestApiLesson({ topic, group, lesson }: RestApiLessonPro
         <div className="space-y-3 text-xs text-zinc-300">
           <div>
             <p className="font-bold text-teal-400 mb-1 font-mono text-[11px]">
-              ⭐ 6 Core REST Constraints:
+              6 Core REST Constraints:
             </p>
             <ul className="list-disc pl-4 space-y-1 text-zinc-400 text-[10px]">
               <li><strong>Client-Server:</strong> UI decoupled from data storage.</li>
@@ -56,9 +56,9 @@ export default function RestApiLesson({ topic, group, lesson }: RestApiLessonPro
             </ul>
           </div>
 
-          <div className="bg-[#18181b] border border-teal-400/30 p-2.5 rounded-xl space-y-1">
+          <div className="bg-(--sd-surface-2) border border-teal-400/30 p-2.5 rounded-xl space-y-1">
             <p className="font-bold text-teal-400 text-[11px]">
-              🔄 CRUD Method Mappings:
+              CRUD Method Mappings:
             </p>
             <p className="text-[10px] text-zinc-400 leading-relaxed font-mono">
               CREATE ➔ <span className="text-amber-400">POST</span><br/>
@@ -69,7 +69,7 @@ export default function RestApiLesson({ topic, group, lesson }: RestApiLessonPro
           </div>
 
           <div className="bg-teal-400/10 border border-teal-400/30 p-2 rounded-xl text-[10px] text-teal-300 font-mono">
-            💡 <strong>Pro-Tip:</strong> Always return appropriate 2xx, 4xx, and 5xx HTTP status codes with structured JSON error bodies!
+            <strong>Tip:</strong> Always return appropriate 2xx, 4xx, and 5xx HTTP status codes with structured JSON error bodies!
           </div>
         </div>
       }

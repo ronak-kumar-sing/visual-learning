@@ -44,7 +44,7 @@ export default function DnsLesson({ topic, group, lesson }: DnsLessonProps) {
         <div className="space-y-3 text-xs text-zinc-300">
           <div>
             <p className="font-bold text-amber-400 mb-1">
-              📖 Phonebook Analogy:
+              Phonebook Analogy:
             </p>
             <p className="text-zinc-400 leading-relaxed text-[11px]">
               Translates <code className="text-amber-300">www.google.com</code> ➔ IP <code className="text-emerald-300">142.250.190.78</code>.
@@ -53,7 +53,7 @@ export default function DnsLesson({ topic, group, lesson }: DnsLessonProps) {
 
           <div>
             <p className="font-bold text-amber-400 mb-1">
-              📋 Common DNS Record Types:
+              Common DNS Record Types:
             </p>
             <div className="space-y-1 font-mono text-[10px]">
               <div className="flex justify-between bg-black/40 p-1 rounded">
@@ -81,7 +81,7 @@ export default function DnsLesson({ topic, group, lesson }: DnsLessonProps) {
 
           <div>
             <p className="font-bold text-amber-400 mb-1">
-              ⚡ Types of DNS:
+              Types of DNS:
             </p>
             <ul className="list-disc pl-4 space-y-0.5 text-zinc-400 text-[11px]">
               <li><strong>Recursive:</strong> Finds answer for you.</li>
@@ -91,7 +91,7 @@ export default function DnsLesson({ topic, group, lesson }: DnsLessonProps) {
           </div>
 
           <div className="bg-amber-400/10 border border-amber-400/30 p-2 rounded text-[11px] text-amber-300">
-            🌟 <strong>Fun Fact:</strong> Without DNS, you would have to remember <code className="font-mono">142.250.190.78</code> instead of <code className="font-mono">google.com</code>!
+            <strong>Fun Fact:</strong> Without DNS, you would have to remember <code className="font-mono">142.250.190.78</code> instead of <code className="font-mono">google.com</code>!
           </div>
         </div>
       }

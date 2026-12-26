@@ -48,7 +48,7 @@ export default function WebsocketsLesson({
         <div className="space-y-3 text-xs text-zinc-300">
           <div>
             <p className="font-bold text-green-400 mb-1 font-mono text-[11px]">
-              ⭐ Real-Time Protocol Matrix:
+              Real-Time Protocol Matrix:
             </p>
             <ul className="list-disc pl-4 space-y-1 text-zinc-400 text-[10px]">
               <li><strong>Polling:</strong> Client repeatedly pulls; 95% empty waste.</li>
@@ -57,9 +57,9 @@ export default function WebsocketsLesson({
             </ul>
           </div>
 
-          <div className="bg-[#18181b] border border-green-400/30 p-2.5 rounded-xl space-y-1">
+          <div className="bg-(--sd-surface-2) border border-green-400/30 p-2.5 rounded-xl space-y-1">
             <p className="font-bold text-green-400 text-[11px]">
-              ⚡ Overhead Efficiency:
+              Overhead Efficiency:
             </p>
             <p className="text-[10px] text-zinc-400 leading-relaxed font-mono">
               HTTP Header: <strong>~800 Bytes per poll</strong><br/>
@@ -68,7 +68,7 @@ export default function WebsocketsLesson({
           </div>
 
           <div className="bg-green-400/10 border border-green-400/30 p-2 rounded-xl text-[10px] text-green-300 font-mono">
-            💡 <strong>Pro-Tip:</strong> Use Redis Pub/Sub as the central message backplane to broadcast frames across multi-node WebSocket clusters!
+            <strong>Tip:</strong> Use Redis Pub/Sub as the central message backplane to broadcast frames across multi-node WebSocket clusters!
           </div>
         </div>
       }

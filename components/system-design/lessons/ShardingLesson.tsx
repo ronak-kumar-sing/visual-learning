@@ -48,7 +48,7 @@ export default function ShardingLesson({
         <div className="space-y-3 text-xs text-zinc-300">
           <div>
             <p className="font-bold text-orange-400 mb-1 font-mono text-[11px]">
-              ⭐ Sharding Architecture Rules:
+              Sharding Architecture Rules:
             </p>
             <ul className="list-disc pl-4 space-y-1 text-zinc-400 text-[10px]">
               <li><strong>Shard Key:</strong> Choose high-cardinality keys (e.g. <code className="text-orange-300">user_id</code>).</li>
@@ -57,9 +57,9 @@ export default function ShardingLesson({
             </ul>
           </div>
 
-          <div className="bg-[#18181b] border border-orange-400/30 p-2.5 rounded-xl space-y-1">
+          <div className="bg-(--sd-surface-2) border border-orange-400/30 p-2.5 rounded-xl space-y-1">
             <p className="font-bold text-orange-400 text-[11px]">
-              ⚖️ When to Shard:
+              When to Shard:
             </p>
             <p className="text-[10px] text-zinc-400 leading-relaxed font-mono">
               Only shard when single-node write IOPS or storage exceed hardware limits (&gt;2TB+ or &gt;20,000 writes/sec)!
@@ -67,7 +67,7 @@ export default function ShardingLesson({
           </div>
 
           <div className="bg-orange-400/10 border border-orange-400/30 p-2 rounded-xl text-[10px] text-orange-300 font-mono">
-            💡 <strong>Pro-Tip:</strong> Consistent Hashing with virtual nodes prevents hotspots and simplifies dynamic shard cluster resizing!
+            <strong>Tip:</strong> Consistent Hashing with virtual nodes prevents hotspots and simplifies dynamic shard cluster resizing!
           </div>
         </div>
       }

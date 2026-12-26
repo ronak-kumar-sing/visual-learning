@@ -49,7 +49,7 @@ export default function IpAddressLesson({
           {/* House Address Analogy */}
           <div className="bg-amber-400/10 border border-amber-400/30 p-2.5 rounded-xl">
             <p className="font-bold text-amber-400 mb-0.5">
-              🏠 Remember Analogy:
+              Remember Analogy:
             </p>
             <p className="text-zinc-300 text-[11px] leading-relaxed">
               IP Address works like a <strong>House Address</strong> for devices to find each other.
@@ -59,7 +59,7 @@ export default function IpAddressLesson({
           {/* Format of IPv4 (32-bit) */}
           <div>
             <p className="font-bold text-amber-400 mb-1">
-              📐 Format of IPv4 (32-bit):
+              Format of IPv4 (32-bit):
             </p>
             <div className="grid grid-cols-4 gap-1 font-mono text-[10px] text-center">
               <div className="bg-black/50 border border-white/10 p-1 rounded">
@@ -83,7 +83,7 @@ export default function IpAddressLesson({
           {/* Reserved Private IP Ranges */}
           <div>
             <p className="font-bold text-amber-400 mb-1">
-              🔒 Reserved Private IP Ranges (RFC 1918):
+              Reserved Private IP Ranges (RFC 1918):
             </p>
             <div className="space-y-1 font-mono text-[10px]">
               <div className="flex justify-between bg-black/40 p-1 rounded">
@@ -104,7 +104,7 @@ export default function IpAddressLesson({
           {/* IPv4 vs IPv6 Comparison Table */}
           <div>
             <p className="font-bold text-amber-400 mb-1">
-              ⚖️ IPv4 vs IPv6 Comparison:
+              IPv4 vs IPv6 Comparison:
             </p>
             <table className="w-full text-[10px] font-mono border-collapse border border-white/10">
               <thead>
@@ -136,7 +136,7 @@ export default function IpAddressLesson({
 
           {/* Note */}
           <div className="text-[10px] text-zinc-400 italic">
-            📌 <strong>Note:</strong> IP addresses can be <strong>Dynamic</strong> (assigned via DHCP and may change) or <strong>Static</strong> (remains fixed).
+            <strong>Note:</strong> IP addresses can be <strong>Dynamic</strong> (assigned via DHCP and may change) or <strong>Static</strong> (remains fixed).
           </div>
         </div>
       }

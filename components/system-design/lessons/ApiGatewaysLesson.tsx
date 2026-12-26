@@ -48,7 +48,7 @@ export default function ApiGatewaysLesson({
         <div className="space-y-3 text-xs text-zinc-300">
           <div>
             <p className="font-bold text-yellow-400 mb-1 font-mono text-[11px]">
-              ⭐ Core Gateway Responsibilities:
+              Core Gateway Responsibilities:
             </p>
             <ul className="list-disc pl-4 space-y-1 text-zinc-400 text-[10px]">
               <li><strong>TLS Termination:</strong> Offloads SSL crypto CPU load.</li>
@@ -58,9 +58,9 @@ export default function ApiGatewaysLesson({
             </ul>
           </div>
 
-          <div className="bg-[#18181b] border border-yellow-400/30 p-2.5 rounded-xl space-y-1">
+          <div className="bg-(--sd-surface-2) border border-yellow-400/30 p-2.5 rounded-xl space-y-1">
             <p className="font-bold text-yellow-400 text-[11px]">
-              🌐 Traffic Direction:
+              Traffic Direction:
             </p>
             <p className="text-[10px] text-zinc-400 leading-relaxed font-mono">
               <strong>North-South:</strong> API Gateway (External ➔ Internal)<br/>
@@ -69,7 +69,7 @@ export default function ApiGatewaysLesson({
           </div>
 
           <div className="bg-yellow-400/10 border border-yellow-400/30 p-2 rounded-xl text-[10px] text-yellow-300 font-mono">
-            💡 <strong>Pro-Tip:</strong> Keep the API Gateway stateless so it can horizontally auto-scale to hundreds of pods during traffic spikes!
+            <strong>Tip:</strong> Keep the API Gateway stateless so it can horizontally auto-scale to hundreds of pods during traffic spikes!
           </div>
         </div>
       }

@@ -1,35 +1,81 @@
 "use client";
 
 import Link from "next/link";
-import { useState, useCallback, useEffect, type CSSProperties, type ReactNode } from "react";
-import type { Topic, Group } from "@/lib/system-design/topics";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { MotionConfig } from "framer-motion";
+import {
+  ArrowLeft,
+  ArrowRight,
+  ChevronRight,
+  Lightbulb,
+  Maximize2,
+  Minimize2,
+  GripVertical,
+} from "lucide-react";
+import { getAdjacentTopics, type Topic, type Group } from "@/lib/system-design/topics";
 import type { Lesson, LessonStep } from "@/lib/system-design/types";
 import { useStepPlayer } from "@/hooks/useStepPlayer";
+import { lessonUrl, recordStep, resumeStep, useLibrary } from "@/hooks/useLibrary";
+import { Brand } from "@/components/system-design/Navigation";
+import { SaveLesson } from "@/components/system-design/Cards";
 import PseudocodePanel from "./PseudocodePanel";
 import StatePanel from "./StatePanel";
 import NarrationBar from "./NarrationBar";
+import { internals } from "@/lib/system-design/internals";
+import { ZoomCanvas } from "./ZoomCanvas";
 import StepControls from "./StepControls";
-
-interface InterviewPrepItem {
-  question: string;
-  answer: string;
-}
 
 interface LessonShellProps {
   topic: Topic;
   group: Group;
   lesson: Lesson;
   definition?: string;
-  interviewPrep?: InterviewPrepItem[];
+  interviewPrep?: { question: string; answer: string }[];
   callout: ReactNode;
   visual: (step: LessonStep, stepIndex: number) => ReactNode;
 }
 
-const DIFFICULTY_LABELS = {
-  core: "Core",
-  intermediate: "Intermediate",
-  advanced: "Advanced",
-};
+function Splitter({
+  side,
+  width,
+  onResize,
+}: {
+  side: "left" | "right";
+  width: number;
+  onResize: (size: number) => void;
+}) {
+  const min = side === "left" ? 258 : 280;
+  const sign = side === "left" ? 1 : -1;
+  const change = (size: number) => onResize(Math.max(min, Math.min(size, window.innerWidth * 0.41)));
+  return (
+    <div
+      className="ls-grip"
+      tabIndex={0}
+      role="separator"
+      aria-orientation="vertical"
+      aria-label={side === "left" ? "Resize lesson notes" : "Resize step details"}
+      aria-valuenow={width}
+      aria-valuemin={min}
+      aria-valuemax={1000}
+      onPointerDown={(e) => e.currentTarget.setPointerCapture(e.pointerId)}
+      onPointerMove={(e) => {
+        if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+          change(side === "left" ? e.clientX : window.innerWidth - e.clientX);
+        }
+      }}
+      onKeyDown={(e) => {
+        if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+          e.preventDefault();
+          change(width + (e.key === "ArrowLeft" ? -16 : 16) * sign);
+        }
+      }}
+    >
+      <GripVertical size={15} />
+    </div>
+  );
+}
+
+const tabs = ["Overview", "Definition", "Interview prep"] as const;
 
 export default function LessonShell({
   topic,
@@ -40,299 +86,175 @@ export default function LessonShell({
   callout,
   visual,
 }: LessonShellProps) {
-  const player = useStepPlayer(lesson.steps.length);
-  const step = lesson.steps[player.currentStep];
-
-  // Tab selection for Left Sidebar
-  const [activeTab, setActiveTab] = useState<"overview" | "definition" | "interview">("overview");
-
-  // Resizable sidebar states (pixels) - expanded bounds up to 800px / 900px
-  const [leftWidth, setLeftWidth] = useState(280);
-  const [rightWidth, setRightWidth] = useState(320);
-  const [isResizingLeft, setIsResizingLeft] = useState(false);
-  const [isResizingRight, setIsResizingRight] = useState(false);
-
-  const startResizingLeft = useCallback(() => setIsResizingLeft(true), []);
-  const startResizingRight = useCallback(() => setIsResizingRight(true), []);
+  const sequences = internals[topic.slug];
+  const { autoZoom } = useLibrary();
+  const player = useStepPlayer(lesson.steps.length, autoZoom ? sequences.findIndex((item) => item.auto) : -1);
+  const { currentStep, goToStep, zoomIn } = player;
+  const step = lesson.steps[currentStep];
+  const last = lesson.steps.length - 1;
+  const previous = useRef<number | null>(null);
+  const [tab, setTab] = useState<(typeof tabs)[number]>("Overview");
+  const [left, setLeft] = useState(288);
+  const [right, setRight] = useState(326);
+  const [focused, setFocused] = useState(false);
+  const { prev, next } = getAdjacentTopics(group.slug, topic.slug);
+  const focusLabel = focused ? "Show lesson panels" : "Focus on diagram";
 
   useEffect(() => {
-    if (!isResizingLeft && !isResizingRight) return;
-
-    const handleMouseMove = (e: MouseEvent) => {
-      if (isResizingLeft) {
-        setLeftWidth(Math.max(220, Math.min(e.clientX, 800)));
+    if (previous.current === currentStep) return;
+    const opening = previous.current === null;
+    previous.current = currentStep;
+    if (opening) {
+      // An explicit link from a preview takes priority over saved progress.
+      const fragment = /^#inside-(\d+)$/.exec(window.location.hash);
+      const target = fragment ? Number(fragment[1]) - 1 : -1;
+      if (target >= 0 && target <= last) {
+        zoomIn(target, false);
+        if (target !== currentStep) return;
+      } else {
+        const saved = resumeStep(topic.slug, last);
+        if (saved > 0) {
+          goToStep(saved);
+          return;
+        }
       }
-      if (isResizingRight) {
-        const newRight = window.innerWidth - e.clientX;
-        setRightWidth(Math.max(260, Math.min(newRight, 900)));
-      }
-    };
-
-    const handleMouseUp = () => {
-      setIsResizingLeft(false);
-      setIsResizingRight(false);
-    };
-
-    window.addEventListener("mousemove", handleMouseMove);
-    window.addEventListener("mouseup", handleMouseUp);
-    return () => {
-      window.removeEventListener("mousemove", handleMouseMove);
-      window.removeEventListener("mouseup", handleMouseUp);
-    };
-  }, [isResizingLeft, isResizingRight]);
+    }
+    recordStep(topic.slug, currentStep, last);
+  }, [topic.slug, currentStep, goToStep, last, zoomIn]);
 
   return (
-    <div
-      className="flex flex-col min-h-screen lg:h-screen lg:overflow-hidden select-none"
-      style={{ backgroundColor: "var(--sd-bg)", color: "var(--sd-text)" }}
-    >
-      {/* ── Top bar ───────────────────────────────────────────────────────── */}
-      <header
-        className="flex-shrink-0 flex items-center gap-3 px-3 sm:px-5 py-2.5 border-b z-20"
-        style={{
-          backgroundColor: "var(--sd-surface)",
-          borderColor: "var(--sd-border)",
+    <MotionConfig reducedMotion="user">
+      <div
+        className="ls-shell"
+        data-focus={focused}
+        style={
+          {
+            "--path-color": group.accentHex,
+            "--notes": `${left}px`,
+            "--details": `${right}px`,
+          } as CSSProperties
+        }
+        onKeyDown={(e) => {
+          if (e.key === "Escape" && !player.inside) setFocused(false);
         }}
       >
-        <Link
-          href={`/system-design/${group.slug}`}
-          className="text-xs transition-colors hover:text-white flex items-center gap-1.5"
-          style={{ color: "var(--sd-text-muted)" }}
-        >
-          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
-            <path d="M7.5 2L3 6l4.5 4" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round"/>
-          </svg>
-          {group.title}
-        </Link>
-        <span style={{ color: "var(--sd-text-faint)" }}>/</span>
-        <span className="text-xs font-medium" style={{ color: "var(--sd-text)" }}>
-          {topic.title}
-        </span>
-
-        <div className="ml-auto flex items-center gap-2">
-          <span
-            className="hidden sm:inline-block rounded-full px-2.5 py-0.5 text-[11px] font-medium"
-            style={{
-              backgroundColor: group.accentHex + "18",
-              color: group.accentHex,
-            }}
-          >
-            {group.title}
-          </span>
-          <span
-            className="rounded-full px-2.5 py-0.5 text-[11px] font-medium"
-            style={{
-              backgroundColor: "var(--sd-surface-2)",
-              color:
-                topic.difficulty === "core"
-                  ? "var(--sd-core)"
-                  : topic.difficulty === "intermediate"
-                    ? "var(--sd-intermediate)"
-                    : "var(--sd-advanced)",
-            }}
-          >
-            {DIFFICULTY_LABELS[topic.difficulty]}
-          </span>
-        </div>
-      </header>
-
-      {/* ── Three columns on large screens, one scrolling column below that ── */}
-      <div className="flex flex-col lg:flex-row flex-1 min-h-0 lg:overflow-hidden relative">
-
-        {/* Left Sidebar */}
-        <aside
-          aria-label="Lesson notes"
-          className="order-3 lg:order-none flex flex-col flex-shrink-0 w-full lg:w-(--panel-width) border-t lg:border-t-0 lg:border-r lg:overflow-y-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden transition-all duration-75 relative"
-          style={{
-            "--panel-width": `${leftWidth}px`,
-            borderColor: "var(--sd-border)",
-            backgroundColor: "var(--sd-surface)",
-          } as CSSProperties}
-        >
-          {/* Sidebar Navigation Tabs */}
-          <div className="p-3 border-b" style={{ borderColor: "var(--sd-border)" }}>
-            <div className="join grid grid-cols-3 w-full bg-[#18181b] p-0.5 rounded-lg border border-white/5">
-              <button
-                className={`join-item text-[11px] py-1 font-medium transition-all ${
-                  activeTab === "overview"
-                    ? "bg-amber-400 text-black font-semibold rounded-md shadow"
-                    : "text-zinc-400 hover:text-zinc-200"
-                }`}
-                onClick={() => setActiveTab("overview")}
+        <header className="ls-top">
+          <Brand />
+          <span className="ls-separator" />
+          <Link className="ls-breadcrumb" href={`/system-design/${group.slug}`}>
+            <ArrowLeft size={16} />
+            <span className="ls-long">{group.title}</span>
+            <span className="ls-short">Back to path</span>
+          </Link>
+          <ChevronRight size={14} className="ls-crumb-arrow" />
+          <h1>{topic.title}</h1>
+          <div className="ls-tools">
+            <SaveLesson topic={topic} />
+            <button
+              className="vl-icon"
+              onClick={() => setFocused(!focused)}
+              aria-label={focusLabel}
+              title={focusLabel}
+            >
+              {focused ? <Minimize2 /> : <Maximize2 />}
+            </button>
+            <span className="ls-separator" />
+            {prev && (
+              <Link
+                className="vl-icon"
+                aria-label="Previous lesson"
+                title={prev.title}
+                href={lessonUrl(prev)}
               >
-                Overview
-              </button>
-              <button
-                className={`join-item text-[11px] py-1 font-medium transition-all ${
-                  activeTab === "definition"
-                    ? "bg-amber-400 text-black font-semibold rounded-md shadow"
-                    : "text-zinc-400 hover:text-zinc-200"
-                }`}
-                onClick={() => setActiveTab("definition")}
-              >
-                Definition
-              </button>
-              <button
-                className={`join-item text-[11px] py-1 font-medium transition-all ${
-                  activeTab === "interview"
-                    ? "bg-amber-400 text-black font-semibold rounded-md shadow"
-                    : "text-zinc-400 hover:text-zinc-200"
-                }`}
-                onClick={() => setActiveTab("interview")}
-              >
-                Interview Prep
-              </button>
+                <ArrowLeft />
+              </Link>
+            )}
+            <Link
+              className="ls-next"
+              href={next ? lessonUrl(next) : "/system-design"}
+              aria-label={next ? "Next lesson" : "All learning paths"}
+              title={next?.title ?? "All learning paths"}
+            >
+              <span>{next ? "Next lesson" : "All paths"}</span>
+              <ArrowRight size={17} />
+            </Link>
+          </div>
+        </header>
+
+        <div className="ls-body">
+          <aside className="ls-notes" aria-label="Lesson notes">
+            <div className="ls-brief">
+              <div className="ls-eyeline">
+                Lesson {group.topics.findIndex((t) => t.slug === topic.slug) + 1} of{" "}
+                {group.topics.length}
+                <span>{topic.difficulty}</span>
+              </div>
+              <h2>{topic.title}</h2>
             </div>
-          </div>
-
-          <div className="p-4 flex flex-col gap-4 flex-1">
-            {/* Overview Tab */}
-            {activeTab === "overview" && (
-              <>
-                <div>
-                  <h1
-                    className="text-base font-semibold leading-tight mb-1.5"
-                    style={{ color: "var(--sd-text)" }}
-                  >
-                    {topic.title}
-                  </h1>
-                  <p className="text-xs leading-relaxed" style={{ color: "var(--sd-text-muted)" }}>
-                    {topic.oneLiner}
-                  </p>
-                </div>
-
-                {/* Callout slot */}
-                <div
-                  className="rounded-xl border p-3.5 text-xs leading-relaxed"
-                  style={{
-                    backgroundColor: group.accentHex + "0d",
-                    borderColor: group.accentHex + "30",
-                    color: "var(--sd-text-muted)",
-                  }}
-                >
-                  <p
-                    className="text-[11px] font-mono font-semibold uppercase tracking-wider mb-2"
-                    style={{ color: group.accentHex }}
-                  >
-                    Why it matters
-                  </p>
-                  {callout}
-                </div>
-              </>
-            )}
-
-            {/* Formal Definition Tab */}
-            {activeTab === "definition" && (
-              <div className="space-y-3">
-                <div className="flex items-center gap-2 text-xs font-mono text-amber-400 uppercase tracking-wider">
-                  <span>📖</span> Architectural Definition
-                </div>
-                <div className="rounded-xl bg-[#161616] border border-white/10 p-4 text-xs leading-relaxed text-zinc-300 font-mono">
-                  {definition || topic.oneLiner}
-                </div>
-              </div>
-            )}
-
-            {/* System Design Interview Prep Tab */}
-            {activeTab === "interview" && (
-              <div className="space-y-3">
-                <div className="flex items-center gap-2 text-xs font-mono text-amber-400 uppercase tracking-wider">
-                  <span>💡</span> Interview Questions &amp; Trade-offs
-                </div>
-                {interviewPrep && interviewPrep.length > 0 ? (
-                  <div className="space-y-2.5">
-                    {interviewPrep.map((item, idx) => (
-                      <div
-                        key={idx}
-                        className="collapse collapse-plus bg-[#161616] border border-white/10 rounded-xl"
-                      >
-                        <input type="radio" name="interview-accordion" defaultChecked={idx === 0} />
-                        <div className="collapse-title text-xs font-semibold text-zinc-200 pr-8">
-                          Q{idx + 1}: {item.question}
-                        </div>
-                        <div className="collapse-content text-xs leading-relaxed text-zinc-400 border-t border-white/5 pt-2">
-                          {item.answer}
-                        </div>
-                      </div>
-                    ))}
+            <div className="ls-tabs" role="group" aria-label="Lesson sections">
+              {tabs.map((t) => (
+                <button key={t} aria-pressed={tab === t} onClick={() => setTab(t)}>
+                  {t}
+                </button>
+              ))}
+            </div>
+            <div className="ls-copy">
+              {tab === "Overview" ? (
+                <>
+                  <p>{topic.oneLiner}</p>
+                  <div className="ls-callout">
+                    <h3>
+                      <Lightbulb size={16} />
+                      Why it matters
+                    </h3>
+                    {callout}
                   </div>
-                ) : (
-                  <p className="text-xs text-zinc-500 italic">
-                    Interview prep topics coming soon for this module.
-                  </p>
-                )}
-              </div>
-            )}
-          </div>
-        </aside>
-
-        {/* Left resizer handle with grip dots */}
-        <div
-          onMouseDown={startResizingLeft}
-          className="hidden lg:flex w-2.5 hover:w-3 bg-transparent hover:bg-amber-400/40 active:bg-amber-400 cursor-col-resize z-30 transition-all items-center justify-center group"
-          title="Drag to resize Left Sidebar (expandable up to 800px)"
-        >
-          <div className="w-0.5 h-8 rounded bg-zinc-600 group-hover:bg-amber-400" />
+                </>
+              ) : tab === "Definition" ? (
+                <p>{definition || topic.oneLiner}</p>
+              ) : (
+                interviewPrep?.map(({ question, answer }, index) => (
+                  <details key={question} open={index === 0}>
+                    <summary>{question}</summary>
+                    <p>{answer}</p>
+                  </details>
+                ))
+              )}
+            </div>
+          </aside>
+          <Splitter side="left" width={left} onResize={setLeft} />
+          <section className="ls-center" aria-label="Lesson player">
+            <ZoomCanvas player={player} sequence={sequences[currentStep]}>
+              {visual(step, currentStep)}
+            </ZoomCanvas>
+            <NarrationBar text={step.narration} stepKey={currentStep} />
+          </section>
+          <Splitter side="right" width={right} onResize={setRight} />
+          <aside className="ls-detail" tabIndex={0} aria-label="Step details">
+            <PseudocodePanel
+              lines={lesson.pseudocode}
+              activeLine={step.activeLine}
+              accentHex={group.accentHex}
+            />
+            <StatePanel state={step.state} />
+          </aside>
         </div>
 
-        {/* Center: Animation stage */}
-        <main
-          className="order-1 lg:order-none flex-none lg:flex-1 h-[65vh] min-h-[360px] lg:h-auto lg:min-h-0 min-w-0 flex flex-col overflow-hidden"
-          style={{ backgroundColor: "var(--sd-bg)" }}
-        >
-          {/* A size container, so the diagrams lay out for the room they really have. */}
-          <div className="@container flex-1 min-h-0 relative">
-            {visual(step, player.currentStep)}
-          </div>
-        </main>
-
-        {/* Right resizer handle with grip dots */}
-        <div
-          onMouseDown={startResizingRight}
-          className="hidden lg:flex w-2.5 hover:w-3 bg-transparent hover:bg-amber-400/40 active:bg-amber-400 cursor-col-resize z-30 transition-all items-center justify-center group"
-          title="Drag to resize Right Panel (expandable up to 900px)"
-        >
-          <div className="w-0.5 h-8 rounded bg-zinc-600 group-hover:bg-amber-400" />
-        </div>
-
-        {/* Right: panels (Pseudocode, State, Narration) */}
-        <aside
-          aria-label="Step details"
-          className="order-2 lg:order-none flex flex-col flex-shrink-0 w-full lg:w-(--panel-width) border-t lg:border-t-0 lg:border-l lg:overflow-y-auto gap-3 p-3 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden transition-all duration-75"
-          style={{
-            "--panel-width": `${rightWidth}px`,
-            borderColor: "var(--sd-border)",
-            backgroundColor: "var(--sd-surface)",
-          } as CSSProperties}
-        >
-          <PseudocodePanel
-            lines={lesson.pseudocode}
-            activeLine={step.activeLine}
-            accentHex={group.accentHex}
-          />
-          <StatePanel state={step.state} accentHex={group.accentHex} />
-          {/* On small screens the explanation comes first. */}
-          <div className="order-first lg:order-none">
-            <NarrationBar text={step.narration} stepKey={player.currentStep} />
-          </div>
-        </aside>
+        <StepControls
+          currentStep={currentStep}
+          totalSteps={lesson.steps.length}
+          isPlaying={player.isPlaying}
+          speed={player.speed}
+          accentHex={group.accentHex}
+          onPlay={player.play}
+          onPause={player.pause}
+          onNext={player.next}
+          onPrev={player.prev}
+          onReset={player.reset}
+          onSetSpeed={player.setSpeed}
+          onGoToStep={goToStep}
+        />
       </div>
-
-      {/* ── Bottom: step controls ─────────────────────────────────────────── */}
-      <StepControls
-        currentStep={player.currentStep}
-        totalSteps={lesson.steps.length}
-        isPlaying={player.isPlaying}
-        speed={player.speed}
-        accentHex={group.accentHex}
-        onPlay={player.play}
-        onPause={player.pause}
-        onNext={player.next}
-        onPrev={player.prev}
-        onReset={player.reset}
-        onSetSpeed={player.setSpeed}
-        onGoToStep={player.goToStep}
-      />
-    </div>
+    </MotionConfig>
   );
 }

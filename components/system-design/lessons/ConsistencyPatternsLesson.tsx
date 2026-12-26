@@ -48,7 +48,7 @@ export default function ConsistencyPatternsLesson({
         <div className="space-y-3 text-xs text-zinc-300">
           <div>
             <p className="font-bold text-amber-400 mb-1 font-mono text-[11px]">
-              ⭐ The Consistency Spectrum:
+              The Consistency Spectrum:
             </p>
             <ul className="list-disc pl-4 space-y-1 text-zinc-400 text-[10px]">
               <li><strong>Strong:</strong> All nodes immediately agree (Synchronous locks).</li>
@@ -58,9 +58,9 @@ export default function ConsistencyPatternsLesson({
             </ul>
           </div>
 
-          <div className="bg-[#18181b] border border-amber-400/30 p-2.5 rounded-xl space-y-1">
+          <div className="bg-(--sd-surface-2) border border-amber-400/30 p-2.5 rounded-xl space-y-1">
             <p className="font-bold text-amber-400 text-[11px]">
-              📐 Quorum Formula:
+              Quorum Formula:
             </p>
             <p className="text-[10px] text-zinc-400 leading-relaxed font-mono">
               <span className="text-emerald-400 font-bold">R + W &gt; N</span> ➔ Strong Consistency<br/>
@@ -69,7 +69,7 @@ export default function ConsistencyPatternsLesson({
           </div>
 
           <div className="bg-amber-400/10 border border-amber-400/30 p-2 rounded-xl text-[10px] text-amber-300 font-mono">
-            💡 <strong>Pro-Tip:</strong> In DynamoDB and Cassandra, setting `QUORUM` on both reads and writes guarantees strong linearizability without expensive distributed locks!
+            <strong>Tip:</strong> In DynamoDB and Cassandra, setting `QUORUM` on both reads and writes guarantees strong linearizability without expensive distributed locks!
           </div>
         </div>
       }

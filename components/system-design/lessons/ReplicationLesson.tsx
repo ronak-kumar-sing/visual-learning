@@ -48,7 +48,7 @@ export default function ReplicationLesson({
         <div className="space-y-3 text-xs text-zinc-300">
           <div>
             <p className="font-bold text-orange-400 mb-1 font-mono text-[11px]">
-              ⭐ Replication Architecture Rules:
+              Replication Architecture Rules:
             </p>
             <ul className="list-disc pl-4 space-y-1 text-zinc-400 text-[10px]">
               <li><strong>Leader Role:</strong> 100% of INSERT/UPDATE/DELETE queries.</li>
@@ -58,9 +58,9 @@ export default function ReplicationLesson({
             </ul>
           </div>
 
-          <div className="bg-[#18181b] border border-orange-400/30 p-2.5 rounded-xl space-y-1">
+          <div className="bg-(--sd-surface-2) border border-orange-400/30 p-2.5 rounded-xl space-y-1">
             <p className="font-bold text-orange-400 text-[11px]">
-              🔒 Sync vs Async Trade-off:
+              Sync vs Async Trade-off:
             </p>
             <p className="text-[10px] text-zinc-400 leading-relaxed font-mono">
               <strong>Async:</strong> High write throughput, minor lag risk.<br/>
@@ -69,7 +69,7 @@ export default function ReplicationLesson({
           </div>
 
           <div className="bg-orange-400/10 border border-orange-400/30 p-2 rounded-xl text-[10px] text-orange-300 font-mono">
-            💡 <strong>Pro-Tip:</strong> Use Read Replicas across different cloud Availability Zones (AZs) for instant disaster recovery!
+            <strong>Tip:</strong> Use Read Replicas across different cloud Availability Zones (AZs) for instant disaster recovery!
           </div>
         </div>
       }

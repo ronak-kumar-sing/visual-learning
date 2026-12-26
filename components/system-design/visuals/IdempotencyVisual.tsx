@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import {
   HTTP_IDEMPOTENCY_MATRIX,
   type IdempotencyVisualState,
@@ -20,9 +20,7 @@ const STEP_MESSAGES = [
 
 export default function IdempotencyVisual({
   visualState,
-  accentHex,
 }: IdempotencyVisualProps) {
-  const reduced = useReducedMotion() ?? false;
   const [tabMode, setTabMode] = useStepState(visualState, (): "simulator" | "methods" | "state-machine" => "simulator");
   const [attempts, setAttempts] = useStepState(visualState, (s) => s.requestCount);
   const [totalCharged, setTotalCharged] = useStepState(visualState, (s) => s.totalChargedAmount);
@@ -58,10 +56,10 @@ export default function IdempotencyVisual({
       />
 
       {/* ── HEADER BANNER ─────────────────────────────────────────────────── */}
-      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-yellow-400/30 rounded-2xl px-5 py-2.5 flex flex-col @3xl:flex-row @3xl:flex-wrap items-center justify-between gap-3 shadow-xl">
+      <div className="z-10 w-full max-w-5xl bg-(--sd-surface) border border-yellow-400/30 rounded-2xl px-5 py-2.5 flex flex-col @3xl:flex-row @3xl:flex-wrap items-center justify-between gap-3 shadow-xl">
         <div>
-          <h2 className="text-base font-bold text-yellow-400 font-mono tracking-wide flex items-center gap-2">
-            <span>🔒</span> Idempotency &amp; Safe API Retries
+          <h2 className="ls-visual-title">
+            Idempotency &amp; Safe API Retries
           </h2>
           <p className="text-xs text-zinc-400">
             f(f(x)) = f(x) · Idempotency-Key Header · Double-Charge Prevention · Redis Locks
@@ -69,7 +67,7 @@ export default function IdempotencyVisual({
         </div>
 
         {/* Mode Switcher */}
-        <div className="join flex-wrap justify-center max-w-full bg-[#18181b] border border-white/10 p-0.5 rounded-lg">
+        <div className="join flex-wrap justify-center max-w-full bg-(--sd-surface-2) border border-white/10 p-0.5 rounded-lg">
           <button
             className={`join-item btn btn-xs font-mono ${
               tabMode === "simulator"
@@ -105,7 +103,7 @@ export default function IdempotencyVisual({
 
       {/* ── MODE 1: DOUBLE CHARGE SIMULATOR ───────────────────────────────── */}
       {tabMode === "simulator" && (
-        <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-2xl p-4 flex flex-col gap-4 shadow-xl font-mono text-xs">
+        <div className="z-10 w-full max-w-5xl bg-(--sd-surface) border border-white/10 rounded-2xl p-4 flex flex-col gap-4 shadow-xl font-mono text-xs">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-2">
             <div className="flex flex-wrap items-center gap-2">
               <button
@@ -132,9 +130,9 @@ export default function IdempotencyVisual({
           </div>
 
           {/* 3 Main Nodes: Client ➔ Idempotency Guard (Redis) ➔ Bank Gateway */}
-          <div className="relative flex flex-col @3xl:flex-row items-center justify-between gap-6 p-4 bg-[#18181b] border border-white/10 rounded-xl">
+          <div className="relative flex flex-col @3xl:flex-row items-center justify-between gap-6 p-4 bg-(--sd-surface-2) border border-white/10 rounded-xl">
             {/* Client Device Node */}
-            <div className="p-3.5 rounded-xl border border-white/10 bg-[#161616] flex flex-col items-center gap-1.5 min-w-[130px] text-center shadow">
+            <div className="p-3.5 rounded-xl border border-white/10 bg-(--sd-surface-2) flex flex-col items-center gap-1.5 min-w-[130px] text-center shadow">
               <svg width="36" height="30" viewBox="0 0 44 30" fill="none">
                 <rect x="2" y="2" width="40" height="26" rx="3" fill="#18181b" stroke="#facc15" strokeWidth="1.5" />
                 <circle cx="6" cy="6" r="1.5" fill="#ef4444" />
@@ -152,7 +150,7 @@ export default function IdempotencyVisual({
                 scale: attempts > 1 ? 1.05 : 1,
                 borderColor: "#facc15",
               }}
-              className="p-4 rounded-2xl border bg-[#161616] flex flex-col items-center text-center gap-2 shadow-xl shadow-yellow-400/10 min-w-[190px]"
+              className="p-4 rounded-2xl border bg-(--sd-surface-2) flex flex-col items-center text-center gap-2 shadow-xl shadow-yellow-400/10 min-w-[190px]"
             >
               <svg width="36" height="36" viewBox="0 0 40 40" fill="none" stroke="#facc15" strokeWidth="2">
                 <rect x="6" y="8" width="28" height="24" rx="4" />
@@ -169,7 +167,7 @@ export default function IdempotencyVisual({
             </motion.div>
 
             {/* Bank Gateway Node */}
-            <div className="p-4 rounded-2xl border border-white/10 bg-[#161616] flex flex-col items-center text-center gap-2 shadow-xl min-w-[150px]">
+            <div className="p-4 rounded-2xl border border-white/10 bg-(--sd-surface-2) flex flex-col items-center text-center gap-2 shadow-xl min-w-[150px]">
               <svg width="36" height="36" viewBox="0 0 40 40" fill="none" stroke="#60a5fa" strokeWidth="2">
                 <rect x="4" y="8" width="32" height="24" rx="4" />
                 <line x1="4" y1="16" x2="36" y2="16" />
@@ -192,7 +190,7 @@ export default function IdempotencyVisual({
 
       {/* ── MODE 2: HTTP VERBS MATRIX ─────────────────────────────────────── */}
       {tabMode === "methods" && (
-        <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-2xl p-4 overflow-x-auto shadow-xl font-mono text-xs">
+        <div className="z-10 w-full max-w-5xl bg-(--sd-surface) border border-white/10 rounded-2xl p-4 overflow-x-auto shadow-xl font-mono text-xs">
           <table className="table table-sm w-full">
             <thead>
               <tr className="border-b border-white/10 text-zinc-400 text-[11px]">
@@ -226,26 +224,26 @@ export default function IdempotencyVisual({
 
       {/* ── MODE 3: REDIS STATE MACHINE ───────────────────────────────────── */}
       {tabMode === "state-machine" && (
-        <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-2xl p-4 flex flex-col gap-4 font-mono text-xs shadow-xl">
+        <div className="z-10 w-full max-w-5xl bg-(--sd-surface) border border-white/10 rounded-2xl p-4 flex flex-col gap-4 font-mono text-xs shadow-xl">
           <div className="flex items-center justify-between border-b border-white/10 pb-2">
             <span className="font-bold text-yellow-400">Idempotency Key Lifecycle &amp; State Transitions:</span>
             <span className="badge badge-xs badge-warning text-black font-bold">Distributed Mutex Lock</span>
           </div>
 
           <div className="grid grid-cols-1 @3xl:grid-cols-3 gap-3">
-            <div className="p-3.5 rounded-xl bg-[#18181b] border border-blue-400/30 space-y-1.5">
+            <div className="p-3.5 rounded-xl bg-(--sd-surface-2) border border-blue-400/30 space-y-1.5">
               <span className="badge badge-xs badge-info font-bold">1. PROCESSING (Lock)</span>
               <p className="text-zinc-200 text-xs">SETNX idempotency_key &quot;PROCESSING&quot; EX 120</p>
               <p className="text-[10px] text-zinc-400">Concurrent duplicates receive HTTP 409 Conflict.</p>
             </div>
 
-            <div className="p-3.5 rounded-xl bg-[#18181b] border border-emerald-400/30 space-y-1.5">
+            <div className="p-3.5 rounded-xl bg-(--sd-surface-2) border border-emerald-400/30 space-y-1.5">
               <span className="badge badge-xs badge-success text-black font-bold">2. COMPLETED (Cache)</span>
               <p className="text-zinc-200 text-xs">SET idempotency_result JSON EX 86400</p>
               <p className="text-[10px] text-zinc-400">Subsequent retries replay the cached response directly.</p>
             </div>
 
-            <div className="p-3.5 rounded-xl bg-[#18181b] border border-red-400/30 space-y-1.5">
+            <div className="p-3.5 rounded-xl bg-(--sd-surface-2) border border-red-400/30 space-y-1.5">
               <span className="badge badge-xs badge-error text-white font-bold">3. FAILED (Release)</span>
               <p className="text-zinc-200 text-xs">DEL idempotency_key</p>
               <p className="text-[10px] text-zinc-400">On unrecoverable error, key is freed so client can retry cleanly.</p>
@@ -255,7 +253,7 @@ export default function IdempotencyVisual({
       )}
 
       {/* ── BOTTOM QUICK DIFFERENCE BAR ────────────────────────────────────── */}
-      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-yellow-400/30 p-2.5 rounded-lg flex items-center gap-2.5 text-xs font-mono">
+      <div className="z-10 w-full max-w-5xl bg-(--sd-surface) border border-yellow-400/30 p-2.5 rounded-lg flex items-center gap-2.5 text-xs font-mono">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#facc15" strokeWidth="2">
           <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
         </svg>

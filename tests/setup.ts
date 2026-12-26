@@ -15,4 +15,15 @@ vi.stubGlobal("matchMedia", (query: string) => ({
   removeListener: () => {},
 }));
 
-afterEach(cleanup);
+// Node and jsdom expose different storage globals. Give each suite a clean store.
+const storage = new Map<string, string>();
+vi.stubGlobal("localStorage", {
+  getItem: (key: string) => storage.get(key) ?? null,
+  setItem: (key: string, value: string) => storage.set(key, value),
+  clear: () => storage.clear(),
+});
+
+afterEach(() => {
+  cleanup();
+  window.localStorage.clear();
+});

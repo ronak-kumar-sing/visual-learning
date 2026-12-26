@@ -1,6 +1,7 @@
 "use client";
 
-import { useCallback, useRef } from "react";
+import { useEffect } from "react";
+import { Pause, Play, RotateCcw, StepBack, StepForward } from "lucide-react";
 import type { Speed } from "@/hooks/useStepPlayer";
 
 interface StepControlsProps {
@@ -34,184 +35,106 @@ export default function StepControls({
   onSetSpeed,
   onGoToStep,
 }: StepControlsProps) {
-  const progress = totalSteps > 1 ? currentStep / (totalSteps - 1) : 0;
-  const barRef = useRef<HTMLDivElement>(null);
+  const last = totalSteps - 1;
+  const fill = `${(currentStep / last) * 100}%`;
+  const toggle = isPlaying ? onPause : onPlay;
+  const title = isPlaying ? "Pause" : currentStep === last ? "Replay" : "Play";
 
-  const handleBarClick = useCallback(
-    (e: React.MouseEvent<HTMLDivElement>) => {
-      if (!barRef.current) return;
-      const rect = barRef.current.getBoundingClientRect();
-      const fraction = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-      onGoToStep(Math.round(fraction * (totalSteps - 1)));
-    },
-    [totalSteps, onGoToStep],
-  );
-
-  const handleBarPointerMove = useCallback(
-    (e: React.PointerEvent<HTMLDivElement>) => {
-      if (e.buttons !== 1 || !barRef.current) return;
-      const rect = barRef.current.getBoundingClientRect();
-      const fraction = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-      onGoToStep(Math.round(fraction * (totalSteps - 1)));
-    },
-    [totalSteps, onGoToStep],
-  );
+  useEffect(() => {
+    const key = (event: KeyboardEvent) => {
+      if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey)
+        return;
+      const target = event.target;
+      if (
+        target instanceof Element &&
+        target.closest("input,textarea,select,summary,[contenteditable],[role=slider],[role=separator]")
+      )
+        return;
+      if (event.key === "ArrowRight") onNext();
+      else if (event.key === "ArrowLeft") onPrev();
+      else if (
+        event.code === "Space" &&
+        !(target instanceof Element && target.closest("button,a,[role=button]"))
+      ) {
+        if (!event.repeat) toggle();
+      } else return;
+      event.preventDefault();
+    };
+    window.addEventListener("keydown", key);
+    return () => window.removeEventListener("keydown", key);
+  }, [onPrev, onNext, toggle]);
 
   return (
-    <div
-      className="sticky bottom-0 z-20 lg:static border-t px-3 sm:px-6 py-3 sm:py-4 flex flex-col gap-3"
-      style={{ borderColor: "var(--sd-border)", backgroundColor: "var(--sd-surface)" }}
-    >
-      {/* Progress bar */}
-      <div
-        ref={barRef}
-        role="slider"
-        aria-valuemin={0}
-        aria-valuemax={totalSteps - 1}
-        aria-valuenow={currentStep}
-        aria-label="Lesson progress"
-        tabIndex={0}
-        className="relative h-1.5 rounded-full cursor-pointer group select-none"
-        style={{ backgroundColor: "var(--sd-surface-3)" }}
-        onClick={handleBarClick}
-        onPointerMove={handleBarPointerMove}
-        onKeyDown={(e) => {
-          if (e.key === "ArrowRight") onNext();
-          if (e.key === "ArrowLeft") onPrev();
-        }}
-      >
-        {/* Fill */}
-        <div
-          className="absolute inset-y-0 left-0 rounded-full transition-all duration-300"
-          style={{ width: `${progress * 100}%`, backgroundColor: accentHex }}
-        />
-        {/* Thumb */}
-        <div
-          className="absolute top-1/2 -translate-y-1/2 w-3.5 h-3.5 rounded-full border-2 shadow transition-all duration-300 opacity-0 group-hover:opacity-100"
-          style={{
-            left: `calc(${progress * 100}% - 7px)`,
-            backgroundColor: accentHex,
-            borderColor: "var(--sd-bg)",
-          }}
-        />
-        {/* Step ticks */}
-        <div className="absolute inset-y-0 left-0 right-0 flex items-center pointer-events-none">
-          {Array.from({ length: totalSteps }).map((_, i) => (
-            <div
-              key={i}
-              className="absolute top-1/2 -translate-y-1/2 w-1 h-1 rounded-full transition-colors duration-200"
-              style={{
-                left: `${(i / (totalSteps - 1)) * 100}%`,
-                backgroundColor:
-                  i <= currentStep ? accentHex : "var(--sd-text-faint)",
-                opacity: 0.6,
-              }}
-            />
-          ))}
-        </div>
-      </div>
-
-      {/* Controls row */}
-      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-        {/* Transport */}
-        <div className="flex items-center gap-2">
-          {/* Reset */}
-          <button
-            id="step-control-reset"
-            aria-label="Reset to first step"
-            onClick={onReset}
-            className="w-8 h-8 rounded-lg flex items-center justify-center transition-colors hover:bg-white/8"
-            style={{ color: "var(--sd-text-muted)" }}
-          >
-            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-              <path d="M2 7a5 5 0 1 0 .9-2.9" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round"/>
-              <path d="M2 3v4h4" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"/>
-            </svg>
-          </button>
-
-          {/* Prev */}
-          <button
-            id="step-control-prev"
-            aria-label="Previous step"
-            onClick={onPrev}
-            disabled={currentStep === 0}
-            className="w-8 h-8 rounded-lg flex items-center justify-center transition-colors hover:bg-white/8 disabled:opacity-30"
-            style={{ color: "var(--sd-text-muted)" }}
-          >
-            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-              <path d="M9 3L4 7l5 4" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"/>
-            </svg>
-          </button>
-
-          {/* Play / Pause */}
-          <button
-            id="step-control-playpause"
-            aria-label={isPlaying ? "Pause" : "Play"}
-            onClick={isPlaying ? onPause : onPlay}
-            className="w-9 h-9 rounded-xl flex items-center justify-center transition-all hover:scale-105 active:scale-95"
-            style={{ backgroundColor: accentHex, color: "#000" }}
-          >
-            {isPlaying ? (
-              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-                <rect x="3" y="2.5" width="3" height="9" rx="1" fill="currentColor"/>
-                <rect x="8" y="2.5" width="3" height="9" rx="1" fill="currentColor"/>
-              </svg>
-            ) : (
-              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-                <path d="M3.5 2.5l8 4.5-8 4.5V2.5z" fill="currentColor"/>
-              </svg>
-            )}
-          </button>
-
-          {/* Next */}
-          <button
-            id="step-control-next"
-            aria-label="Next step"
-            onClick={onNext}
-            disabled={currentStep === totalSteps - 1}
-            className="w-8 h-8 rounded-lg flex items-center justify-center transition-colors hover:bg-white/8 disabled:opacity-30"
-            style={{ color: "var(--sd-text-muted)" }}
-          >
-            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-              <path d="M5 3l5 4-5 4" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"/>
-            </svg>
-          </button>
-
-          {/* Step counter */}
-          <span
-            className="text-xs font-mono ml-1 tabular-nums"
-            style={{ color: "var(--sd-text-faint)" }}
-          >
-            step {currentStep + 1} / {totalSteps}
-          </span>
-        </div>
-
-        {/* Speed selector */}
-        <div
-          className="flex items-center gap-0.5 rounded-lg p-0.5"
-          style={{ backgroundColor: "var(--sd-surface-2)" }}
-          role="group"
-          aria-label="Playback speed"
+    <footer className="ls-controls" aria-label="Lesson controls">
+      <div className="ls-transport">
+        <button
+          id="step-control-reset"
+          className="vl-icon"
+          aria-label="Reset to first step"
+          title="Restart"
+          onClick={onReset}
         >
-          {SPEEDS.map((s) => (
-            <button
-              key={s}
-              id={`speed-${s}x`}
-              aria-label={`${s}x speed`}
-              aria-pressed={speed === s}
-              onClick={() => onSetSpeed(s)}
-              className="px-2.5 py-1 rounded-md text-xs font-mono transition-all duration-150"
-              style={{
-                backgroundColor: speed === s ? accentHex : "transparent",
-                color: speed === s ? "#000" : "var(--sd-text-muted)",
-                fontWeight: speed === s ? 600 : 400,
-              }}
-            >
-              {s}x
-            </button>
-          ))}
-        </div>
+          <RotateCcw />
+        </button>
+        <button
+          id="step-control-prev"
+          className="vl-icon"
+          aria-label="Previous step"
+          title="Previous step (←)"
+          disabled={currentStep === 0}
+          onClick={onPrev}
+        >
+          <StepBack fill="currentColor" />
+        </button>
+        <button
+          id="step-control-playpause"
+          className="vl-icon ls-play"
+          aria-label={isPlaying ? "Pause" : "Play"}
+          title={`${title} (Space)`}
+          onClick={toggle}
+        >
+          {isPlaying ? <Pause fill="currentColor" /> : <Play fill="currentColor" />}
+        </button>
+        <button
+          id="step-control-next"
+          className="vl-icon"
+          aria-label="Next step"
+          title="Next step (→)"
+          disabled={currentStep === last}
+          onClick={onNext}
+        >
+          <StepForward fill="currentColor" />
+        </button>
       </div>
-    </div>
+      <span className="ls-count">
+        Step <strong>{currentStep + 1}</strong> / {totalSteps}
+      </span>
+      <input
+        className="ls-progress"
+        type="range"
+        min={1}
+        max={totalSteps}
+        aria-label="Lesson progress"
+        aria-valuetext={`Step ${currentStep + 1} of ${totalSteps}`}
+        value={currentStep + 1}
+        onChange={(event) => onGoToStep(event.target.valueAsNumber - 1)}
+        style={{
+          backgroundImage: `linear-gradient(to right, ${accentHex} ${fill}, var(--sd-surface-3) ${fill})`,
+        }}
+      />
+      <div className="ls-speeds" role="group" aria-label="Playback speed">
+        {SPEEDS.map((s) => (
+          <button
+            key={s}
+            id={`speed-${s}x`}
+            aria-label={`${s}x speed`}
+            aria-pressed={speed === s}
+            onClick={() => onSetSpeed(s)}
+          >
+            {s}×
+          </button>
+        ))}
+      </div>
+    </footer>
   );
 }

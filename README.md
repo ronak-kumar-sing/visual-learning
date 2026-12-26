@@ -4,7 +4,7 @@ Thirty step-by-step animated lessons on how web systems work, from IP addresses 
 idempotent APIs. Each lesson pairs a diagram with the pseudocode line that is running,
 the current state, a short narration, and interview notes.
 
-**Live demo:** https://visual-learning-eight.vercel.app
+The interactive network links to lessons. Select the laptop to explore a client request, or the globe to follow a DNS lookup.
 
 ![A lesson page with the diagram, pseudocode, state and step controls](docs/screenshots/lesson.png)
 
@@ -12,7 +12,33 @@ the current state, a short narration, and interview notes.
 | --- | --- |
 | ![Lesson catalogue](docs/screenshots/catalogue.png) | <img src="docs/screenshots/phone.png" alt="The DNS lesson on a phone" width="260"> |
 
+## Zoom inside
+
+Select **Zoom inside** on the homepage or any learning path to preview a lesson and
+switch between its steps. **Open lesson** takes you to the selected step. The preview
+alone leaves progress unchanged.
+
+Each of the 108 steps has three illustrated operations. In a lesson, choose a device
+in the client-server or DNS diagram, or open the current step directly. Select an
+operation to pause and read its explanation. The small arrows change operations and
+the main controls change lesson steps. Press **Escape** or **Back to diagram** to return.
+
+**Auto zoom** opens one key sequence during playback, then returns to the diagram.
+The switch remembers your preference on this device. With reduced motion enabled,
+manual previews start paused and the diagrams change without a zoom transition.
+The internal examples follow the guided lesson data. Edits you make in a simulator
+stay in that simulator while you inspect the same step.
+
+![Inside a web server, from parsing a request to building a page](docs/screenshots/inside.png)
+
 ## Features
+
+- Search by topic, path or difficulty with **⌘ K** or **Ctrl K**. Press Enter to open the first result.
+- Bookmark lessons, resume from the last step, and review completed lessons in Progress.
+  The app stores progress in this browser. Reaching the final step marks a lesson complete.
+- Use **Space** for playback and **← / →** to step through the diagram.
+  Focus mode hides the side panels, and Escape restores them.
+- Pause the network on the library page or use your device’s reduced motion setting.
 
 - Play, pause, step forward and back, restart, and four playback speeds.
 - The diagram, highlighted pseudocode line, state panel and narration move together.
@@ -80,6 +106,7 @@ highlight, the values for the state panel and the data the diagram draws.
 | --- | --- |
 | `lib/system-design/topics.ts` | The catalogue of groups and lessons |
 | `lib/system-design/lessons/` | Step data for each lesson |
+| `lib/system-design/internals/` | One three-operation sequence per step, with one `auto` entry per lesson |
 | `components/system-design/lessons/` | Lesson wrappers and their notes |
 | `components/system-design/visuals/` | The diagrams |
 | `components/lesson/` | Shared layout, controls and panels |
@@ -97,10 +124,9 @@ Contributor notes for coding agents are in [AGENTS.md](AGENTS.md) and
 ## Built with
 
 Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, daisyUI, Framer Motion,
-Vitest and Testing Library.
+Vitest and Testing Library. Fontsource bundles Inter and Geist Mono with the app.
 
 ## Known limitations
 
-- `npm run lint` passes with unused-variable warnings.
 - Diagrams for cache eviction, caching strategies and consistency patterns are in the
   code but have no lesson page yet.

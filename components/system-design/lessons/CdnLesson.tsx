@@ -44,7 +44,7 @@ export default function CdnLesson({ topic, group, lesson }: CdnLessonProps) {
         <div className="space-y-3 text-xs text-zinc-300">
           <div>
             <p className="font-bold text-amber-400 mb-1 font-mono text-[11px]">
-              ⭐ CDN Architectural Superpowers:
+              CDN Architectural Superpowers:
             </p>
             <ul className="list-disc pl-4 space-y-1 text-zinc-400 text-[10px]">
               <li><strong>Anycast BGP Routing:</strong> Directs traffic to closest Edge PoP.</li>
@@ -54,7 +54,7 @@ export default function CdnLesson({ topic, group, lesson }: CdnLessonProps) {
             </ul>
           </div>
 
-          <div className="bg-[#18181b] border border-amber-400/30 p-2.5 rounded-xl space-y-1">
+          <div className="bg-(--sd-surface-2) border border-amber-400/30 p-2.5 rounded-xl space-y-1">
             <p className="font-bold text-amber-400 text-[11px]">
               ⏱️ Latency Comparison:
             </p>
@@ -65,7 +65,7 @@ export default function CdnLesson({ topic, group, lesson }: CdnLessonProps) {
           </div>
 
           <div className="bg-amber-400/10 border border-amber-400/30 p-2 rounded-xl text-[10px] text-amber-300 font-mono">
-            💡 <strong>Pro-Tip:</strong> Use content-hashed filenames (`bundle.hash.js`) with `Cache-Control: public, max-age=31536000, immutable` for zero cache purge delays!
+            <strong>Tip:</strong> Use content-hashed filenames (`bundle.hash.js`) with `Cache-Control: public, max-age=31536000, immutable` for zero cache purge delays!
           </div>
         </div>
       }

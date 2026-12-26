@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import type {
   ProxyInfographicVisualState,
   ArchitectureMode,
@@ -16,7 +16,7 @@ interface ProxyVisualProps {
 function BrowserClientCard({ label, active }: { label: string; active?: boolean }) {
   return (
     <div
-      className={`p-3 rounded-xl border bg-[#161616] flex flex-col items-center gap-1.5 transition-all text-center ${
+      className={`p-3 rounded-xl border bg-(--sd-surface-2) flex flex-col items-center gap-1.5 transition-colors text-center ${
         active
           ? "border-amber-400 shadow-lg shadow-amber-400/20 ring-1 ring-amber-400/40"
           : "border-white/10 hover:border-white/20"
@@ -37,7 +37,7 @@ function BrowserClientCard({ label, active }: { label: string; active?: boolean 
 
 function ServerNodeCard({ label, color = "#60a5fa" }: { label: string; color?: string }) {
   return (
-    <div className="px-3 py-1.5 rounded-lg border bg-[#161616] border-white/10 flex items-center gap-2 font-mono text-[10px] text-zinc-200 hover:border-white/30 transition-colors">
+    <div className="px-3 py-1.5 rounded-lg border bg-(--sd-surface-2) border-white/10 flex items-center gap-2 font-mono text-[10px] text-zinc-200 hover:border-white/30 transition-colors">
       <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
         <rect x="2" y="3" width="16" height="5" rx="1" fill="#18181b" stroke={color} strokeWidth="1.2" />
         <circle cx="5" cy="5.5" r="1" fill={color} />
@@ -53,7 +53,7 @@ function ServerNodeCard({ label, color = "#60a5fa" }: { label: string; color?: s
 
 function MicroserviceCard({ label, color = "#2dd4bf" }: { label: string; color?: string }) {
   return (
-    <div className="px-2.5 py-1 rounded-md border bg-[#161616] border-white/10 flex items-center gap-2 font-mono text-[9px] text-zinc-300 hover:border-white/30 transition-colors">
+    <div className="px-2.5 py-1 rounded-md border bg-(--sd-surface-2) border-white/10 flex items-center gap-2 font-mono text-[9px] text-zinc-300 hover:border-white/30 transition-colors">
       <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
         <rect x="2" y="2" width="12" height="12" rx="2" fill="#18181b" stroke={color} strokeWidth="1.2" />
         <path d="M5 8h6M8 5v6" stroke={color} strokeWidth="1.2" strokeLinecap="round" />
@@ -76,7 +76,7 @@ function ProxyCoreNode({
 }) {
   return (
     <div
-      className="p-4 rounded-2xl border bg-[#18181b] flex flex-col items-center text-center gap-2 shadow-xl min-w-[130px]"
+      className="p-4 rounded-2xl border bg-(--sd-surface-2) flex flex-col items-center text-center gap-2 shadow-xl min-w-[130px]"
       style={{ borderColor: color, boxShadow: `0 0 20px ${color}25` }}
     >
       <svg width="36" height="36" viewBox="0 0 40 40" fill="none">
@@ -109,9 +109,7 @@ function ProxyCoreNode({
 
 export default function ProxyReverseProxyVisual({
   visualState,
-  accentHex,
 }: ProxyVisualProps) {
-  const reduced = useReducedMotion() ?? false;
   const [activeFilter, setActiveFilter] = useState<ArchitectureMode | "all">(
     "all"
   );
@@ -144,10 +142,10 @@ export default function ProxyReverseProxyVisual({
       />
 
       {/* ── HEADER BANNER ─────────────────────────────────────────────────── */}
-      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-amber-400/30 rounded-2xl px-5 py-2.5 flex flex-col @3xl:flex-row @3xl:flex-wrap items-center justify-between gap-3 shadow-xl">
+      <div className="z-10 w-full max-w-5xl bg-(--sd-surface) border border-amber-400/30 rounded-2xl px-5 py-2.5 flex flex-col @3xl:flex-row @3xl:flex-wrap items-center justify-between gap-3 shadow-xl">
         <div>
-          <h2 className="text-base font-bold text-amber-400 font-mono tracking-wide flex items-center gap-2">
-            <span>🛡️</span> Reverse Proxy <span className="text-zinc-500">vs</span> ⚙️ Gateway Proxy <span className="text-zinc-500">vs</span> ⚖️ Load Balancer
+          <h2 className="ls-visual-title">
+            Reverse Proxy <span className="text-zinc-400">vs</span> Gateway Proxy <span className="text-zinc-400">vs</span> Load Balancer
           </h2>
           <p className="text-xs text-zinc-400">
             Architectural flows, core purpose, and common use cases
@@ -155,7 +153,7 @@ export default function ProxyReverseProxyVisual({
         </div>
 
         {/* View Filter Buttons */}
-        <div className="join flex-wrap justify-center max-w-full bg-[#18181b] border border-white/10 p-0.5 rounded-lg">
+        <div className="join flex-wrap justify-center max-w-full bg-(--sd-surface-2) border border-white/10 p-0.5 rounded-lg">
           <button
             className={`join-item btn btn-xs font-mono ${
               activeFilter === "all"
@@ -204,14 +202,14 @@ export default function ProxyReverseProxyVisual({
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          className={`z-10 w-full max-w-5xl bg-[#121214] border rounded-2xl p-4 flex flex-col items-center justify-between gap-4 transition-all shadow-lg ${
+          className={`z-10 w-full max-w-5xl bg-(--sd-surface) border rounded-2xl p-4 flex flex-col items-center justify-between gap-4 transition-colors shadow-lg ${
             effectiveMode === "reverse-proxy"
               ? "border-amber-400 ring-2 ring-amber-400/20 shadow-amber-400/10"
               : "border-white/10 opacity-80"
           }`}
         >
           {/* Left Description Card */}
-          <div className="w-full bg-[#18181b] border border-white/10 rounded-xl p-3.5 flex flex-col justify-between gap-2.5">
+          <div className="w-full bg-(--sd-surface-2) border border-white/10 rounded-xl p-3.5 flex flex-col justify-between gap-2.5">
             <div>
               <div className="flex items-center justify-between mb-1">
                 <span className="px-2 py-0.5 rounded bg-amber-400/20 text-amber-400 font-mono font-bold text-xs">
@@ -259,7 +257,7 @@ export default function ProxyReverseProxyVisual({
                   key={f.label}
                   onMouseEnter={() => setHoveredFeature(f.desc)}
                   onMouseLeave={() => setHoveredFeature(null)}
-                  className="px-2.5 py-0.5 rounded bg-[#18181b] border border-amber-400/40 text-[10px] font-mono text-amber-300 text-center hover:scale-105 transition-transform cursor-pointer shadow-sm"
+                  className="px-2.5 py-0.5 rounded bg-(--sd-surface-2) border border-amber-400/40 text-[10px] font-mono text-amber-300 text-center hover:scale-105 transition-transform cursor-pointer shadow-sm"
                 >
                   {f.label}
                 </div>
@@ -305,14 +303,14 @@ export default function ProxyReverseProxyVisual({
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          className={`z-10 w-full max-w-5xl bg-[#121214] border rounded-2xl p-4 flex flex-col items-center justify-between gap-4 transition-all shadow-lg ${
+          className={`z-10 w-full max-w-5xl bg-(--sd-surface) border rounded-2xl p-4 flex flex-col items-center justify-between gap-4 transition-colors shadow-lg ${
             effectiveMode === "gateway-proxy"
               ? "border-teal-400 ring-2 ring-teal-400/20 shadow-teal-400/10"
               : "border-white/10 opacity-80"
           }`}
         >
           {/* Left Description Card */}
-          <div className="w-full bg-[#18181b] border border-white/10 rounded-xl p-3.5 flex flex-col justify-between gap-2.5">
+          <div className="w-full bg-(--sd-surface-2) border border-white/10 rounded-xl p-3.5 flex flex-col justify-between gap-2.5">
             <div>
               <div className="flex items-center justify-between mb-1">
                 <span className="px-2 py-0.5 rounded bg-teal-400/20 text-teal-400 font-mono font-bold text-xs">
@@ -338,13 +336,13 @@ export default function ProxyReverseProxyVisual({
           <div className="relative flex-1 flex flex-col @2xl:flex-row items-center justify-between gap-1.5 w-full @2xl:pl-2">
             {/* Requester Nodes Stack */}
             <div className="flex flex-col gap-1 min-w-[90px]">
-              <div className="px-2 py-1 rounded bg-[#161616] border border-white/10 text-[9px] font-mono text-zinc-300 text-center">
+              <div className="px-2 py-1 rounded bg-(--sd-surface-2) border border-white/10 text-[9px] font-mono text-zinc-300 text-center">
                 Web App
               </div>
-              <div className="px-2 py-1 rounded bg-[#161616] border border-white/10 text-[9px] font-mono text-zinc-300 text-center">
+              <div className="px-2 py-1 rounded bg-(--sd-surface-2) border border-white/10 text-[9px] font-mono text-zinc-300 text-center">
                 Mobile App
               </div>
-              <div className="px-2 py-1 rounded bg-[#161616] border border-white/10 text-[9px] font-mono text-zinc-300 text-center">
+              <div className="px-2 py-1 rounded bg-(--sd-surface-2) border border-white/10 text-[9px] font-mono text-zinc-300 text-center">
                 Partner App
               </div>
             </div>
@@ -372,7 +370,7 @@ export default function ProxyReverseProxyVisual({
                   key={f.label}
                   onMouseEnter={() => setHoveredFeature(f.desc)}
                   onMouseLeave={() => setHoveredFeature(null)}
-                  className="px-2 py-0.5 rounded bg-[#18181b] border border-teal-400/40 text-[9px] font-mono text-teal-300 text-center hover:scale-105 transition-transform cursor-pointer shadow-sm"
+                  className="px-2 py-0.5 rounded bg-(--sd-surface-2) border border-teal-400/40 text-[9px] font-mono text-teal-300 text-center hover:scale-105 transition-transform cursor-pointer shadow-sm"
                 >
                   {f.label}
                 </div>
@@ -420,14 +418,14 @@ export default function ProxyReverseProxyVisual({
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          className={`z-10 w-full max-w-5xl bg-[#121214] border rounded-2xl p-4 flex flex-col items-center justify-between gap-4 transition-all shadow-lg ${
+          className={`z-10 w-full max-w-5xl bg-(--sd-surface) border rounded-2xl p-4 flex flex-col items-center justify-between gap-4 transition-colors shadow-lg ${
             effectiveMode === "load-balancer"
               ? "border-blue-400 ring-2 ring-blue-400/20 shadow-blue-400/10"
               : "border-white/10 opacity-80"
           }`}
         >
           {/* Left Description Card */}
-          <div className="w-full bg-[#18181b] border border-white/10 rounded-xl p-3.5 flex flex-col justify-between gap-2.5">
+          <div className="w-full bg-(--sd-surface-2) border border-white/10 rounded-xl p-3.5 flex flex-col justify-between gap-2.5">
             <div>
               <div className="flex items-center justify-between mb-1">
                 <span className="px-2 py-0.5 rounded bg-blue-400/20 text-blue-400 font-mono font-bold text-xs">
@@ -475,7 +473,7 @@ export default function ProxyReverseProxyVisual({
                   key={f.label}
                   onMouseEnter={() => setHoveredFeature(f.desc)}
                   onMouseLeave={() => setHoveredFeature(null)}
-                  className="px-2.5 py-0.5 rounded bg-[#18181b] border border-blue-400/40 text-[10px] font-mono text-blue-300 text-center hover:scale-105 transition-transform cursor-pointer shadow-sm"
+                  className="px-2.5 py-0.5 rounded bg-(--sd-surface-2) border border-blue-400/40 text-[10px] font-mono text-blue-300 text-center hover:scale-105 transition-transform cursor-pointer shadow-sm"
                 >
                   {f.label}
                 </div>
@@ -517,12 +515,12 @@ export default function ProxyReverseProxyVisual({
       )}
 
       {/* ── BOTTOM QUICK DIFFERENCE BAR: Clean Vector Cards ──────────────── */}
-      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-xl p-3 flex flex-col gap-2">
+      <div className="z-10 w-full max-w-5xl bg-(--sd-surface) border border-white/10 rounded-xl p-3 flex flex-col gap-2">
         <div className="text-[11px] font-mono font-bold text-zinc-400 uppercase tracking-wider text-center">
           ── Quick Difference Summary ──
         </div>
         <div className="grid grid-cols-1 @3xl:grid-cols-3 gap-3 text-xs">
-          <div className="bg-[#18181b] border border-amber-400/30 p-2.5 rounded-lg flex items-center gap-2.5">
+          <div className="bg-(--sd-surface-2) border border-amber-400/30 p-2.5 rounded-lg flex items-center gap-2.5">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" strokeWidth="2">
               <path d="M12 2L3 7v6c0 5.5 3.8 10 9 11 5.2-1 9-5.5 9-11V7l-9-5z" />
             </svg>
@@ -534,7 +532,7 @@ export default function ProxyReverseProxyVisual({
             </div>
           </div>
 
-          <div className="bg-[#18181b] border border-teal-400/30 p-2.5 rounded-lg flex items-center gap-2.5">
+          <div className="bg-(--sd-surface-2) border border-teal-400/30 p-2.5 rounded-lg flex items-center gap-2.5">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" strokeWidth="2">
               <rect x="3" y="3" width="18" height="18" rx="3" />
               <circle cx="12" cy="12" r="4" />
@@ -547,7 +545,7 @@ export default function ProxyReverseProxyVisual({
             </div>
           </div>
 
-          <div className="bg-[#18181b] border border-blue-400/30 p-2.5 rounded-lg flex items-center gap-2.5">
+          <div className="bg-(--sd-surface-2) border border-blue-400/30 p-2.5 rounded-lg flex items-center gap-2.5">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" strokeWidth="2">
               <path d="M12 3v12M6 15h12M6 15l-3 6h6l-3-6zM18 15l-3 6h6l-3-6z" />
             </svg>
@@ -570,7 +568,7 @@ export default function ProxyReverseProxyVisual({
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 10 }}
-            className="z-20 w-full max-w-xl bg-[#18181b] border border-amber-400/40 rounded-xl p-3 text-xs flex items-center gap-2 shadow-2xl backdrop-blur-md"
+            className="z-20 w-full max-w-xl bg-(--sd-surface-2) border border-amber-400/40 rounded-xl p-3 text-xs flex items-center gap-2 shadow-2xl backdrop-blur-md"
           >
             <span className="text-amber-400 text-base">🔍</span>
             <span className="text-zinc-200 text-[11px] leading-relaxed">

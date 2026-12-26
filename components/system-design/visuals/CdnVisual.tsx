@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import {
   SAMPLE_EDGE_POPS,
   type CdnVisualState,
@@ -12,7 +12,7 @@ interface CdnVisualProps {
   accentHex: string;
 }
 
-export default function CdnVisual({ visualState, accentHex }: CdnVisualProps) {
+export default function CdnVisual({ visualState }: CdnVisualProps) {
   const reduced = useReducedMotion() ?? false;
   const [tabMode, setTabMode] = useStepState(visualState, (): "routing" | "headers" | "shield" => "routing");
   const [selectedLocation, setSelectedLocation] = useStepState(visualState, (s) => s.selectedEdgeId);
@@ -38,10 +38,10 @@ export default function CdnVisual({ visualState, accentHex }: CdnVisualProps) {
       />
 
       {/* ── HEADER BANNER ─────────────────────────────────────────────────── */}
-      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-amber-400/30 rounded-2xl px-5 py-2.5 flex flex-col @3xl:flex-row @3xl:flex-wrap items-center justify-between gap-3 shadow-xl">
+      <div className="z-10 w-full max-w-5xl bg-(--sd-surface) border border-amber-400/30 rounded-2xl px-5 py-2.5 flex flex-col @3xl:flex-row @3xl:flex-wrap items-center justify-between gap-3 shadow-xl">
         <div>
-          <h2 className="text-base font-bold text-amber-400 font-mono tracking-wide flex items-center gap-2">
-            <span>🌐</span> Content Delivery Networks (CDN) &amp; Edge PoPs
+          <h2 className="ls-visual-title">
+            Content Delivery Networks (CDN) &amp; Edge PoPs
           </h2>
           <p className="text-xs text-zinc-400">
             Anycast DNS Routing · Edge Caching · Origin Offload · Cache-Control
@@ -49,7 +49,7 @@ export default function CdnVisual({ visualState, accentHex }: CdnVisualProps) {
         </div>
 
         {/* View Mode Switcher */}
-        <div className="join flex-wrap justify-center max-w-full bg-[#18181b] border border-white/10 p-0.5 rounded-lg">
+        <div className="join flex-wrap justify-center max-w-full bg-(--sd-surface-2) border border-white/10 p-0.5 rounded-lg">
           <button
             className={`join-item btn btn-xs font-mono ${
               tabMode === "routing"
@@ -85,12 +85,12 @@ export default function CdnVisual({ visualState, accentHex }: CdnVisualProps) {
 
       {/* ── MODE 1: GLOBAL EDGE ROUTING SIMULATOR ─────────────────────────── */}
       {tabMode === "routing" && (
-        <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-2xl p-4 flex flex-col gap-4 shadow-xl font-mono text-xs">
+        <div className="z-10 w-full max-w-5xl bg-(--sd-surface) border border-white/10 rounded-2xl p-4 flex flex-col gap-4 shadow-xl font-mono text-xs">
           {/* Location & CDN Toggle Controls */}
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-2">
             <div className="flex items-center gap-2">
               <span className="text-zinc-400 font-bold">Client Location:</span>
-              <div className="join flex-wrap justify-center max-w-full bg-[#18181b] border border-white/10 p-0.5 rounded-lg">
+              <div className="join flex-wrap justify-center max-w-full bg-(--sd-surface-2) border border-white/10 p-0.5 rounded-lg">
                 {SAMPLE_EDGE_POPS.map((pop) => (
                   <button
                     key={pop.id}
@@ -118,9 +118,9 @@ export default function CdnVisual({ visualState, accentHex }: CdnVisualProps) {
           </div>
 
           {/* Diagram Flow */}
-          <div className="relative flex flex-col @3xl:flex-row items-center justify-between gap-6 p-4 bg-[#18181b] border border-white/10 rounded-xl">
+          <div className="relative flex flex-col @3xl:flex-row items-center justify-between gap-6 p-4 bg-(--sd-surface-2) border border-white/10 rounded-xl">
             {/* Client Node */}
-            <div className="p-3.5 rounded-xl border border-white/10 bg-[#161616] flex flex-col items-center gap-1.5 min-w-[130px] text-center shadow">
+            <div className="p-3.5 rounded-xl border border-white/10 bg-(--sd-surface-2) flex flex-col items-center gap-1.5 min-w-[130px] text-center shadow">
               <svg width="36" height="30" viewBox="0 0 44 30" fill="none">
                 <rect x="2" y="2" width="40" height="26" rx="3" fill="#18181b" stroke="#60a5fa" strokeWidth="1.5" />
                 <circle cx="6" cy="6" r="1.5" fill="#ef4444" />
@@ -153,7 +153,7 @@ export default function CdnVisual({ visualState, accentHex }: CdnVisualProps) {
                   <span className="text-[9px] text-emerald-400">{activePoP.latencyToLocalUserMs}ms (Anycast)</span>
                 </div>
 
-                <div className="p-4 rounded-2xl border border-emerald-400 bg-[#161616] flex flex-col items-center text-center gap-2 shadow-xl shadow-emerald-400/10 min-w-[160px]">
+                <div className="p-4 rounded-2xl border border-emerald-400 bg-(--sd-surface-2) flex flex-col items-center text-center gap-2 shadow-xl shadow-emerald-400/10 min-w-[160px]">
                   <svg width="36" height="36" viewBox="0 0 40 40" fill="none" stroke="#34d399" strokeWidth="2">
                     <circle cx="20" cy="20" r="14" />
                     <path d="M20 6v28M6 20h28" />
@@ -191,7 +191,7 @@ export default function CdnVisual({ visualState, accentHex }: CdnVisualProps) {
             </div>
 
             {/* Central Origin Node */}
-            <div className="p-4 rounded-2xl border border-white/10 bg-[#161616] flex flex-col items-center text-center gap-2 shadow-xl min-w-[150px]">
+            <div className="p-4 rounded-2xl border border-white/10 bg-(--sd-surface-2) flex flex-col items-center text-center gap-2 shadow-xl min-w-[150px]">
               <svg width="36" height="36" viewBox="0 0 40 40" fill="none" stroke="#60a5fa" strokeWidth="2">
                 <rect x="6" y="6" width="28" height="28" rx="4" />
                 <line x1="6" y1="14" x2="34" y2="14" />
@@ -210,7 +210,7 @@ export default function CdnVisual({ visualState, accentHex }: CdnVisualProps) {
             </div>
           </div>
 
-          <div className="p-2.5 rounded-xl bg-[#161616] border border-amber-400/20 text-xs flex items-center justify-between">
+          <div className="p-2.5 rounded-xl bg-(--sd-surface-2) border border-amber-400/20 text-xs flex items-center justify-between">
             <span className="text-zinc-400">Roundtrip Latency:</span>
             <span className={`font-bold ${isHit ? "text-emerald-400" : "text-red-400"}`}>
               {isHit
@@ -225,26 +225,26 @@ export default function CdnVisual({ visualState, accentHex }: CdnVisualProps) {
 
       {/* ── MODE 2: CACHE HEADERS INSPECTOR ───────────────────────────────── */}
       {tabMode === "headers" && (
-        <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-2xl p-4 flex flex-col gap-4 font-mono text-xs shadow-xl">
+        <div className="z-10 w-full max-w-5xl bg-(--sd-surface) border border-white/10 rounded-2xl p-4 flex flex-col gap-4 font-mono text-xs shadow-xl">
           <div className="flex items-center justify-between border-b border-white/10 pb-2">
             <span className="font-bold text-amber-400">HTTP Cache-Control Directives Breakdown:</span>
             <span className="badge badge-xs badge-warning">RFC 9111 Spec</span>
           </div>
 
           <div className="grid grid-cols-1 @3xl:grid-cols-3 gap-3">
-            <div className="p-3.5 rounded-xl bg-[#18181b] border border-emerald-400/30 space-y-1.5">
+            <div className="p-3.5 rounded-xl bg-(--sd-surface-2) border border-emerald-400/30 space-y-1.5">
               <span className="badge badge-xs badge-success text-black font-bold">public, max-age=86400</span>
               <p className="text-zinc-200 font-bold text-xs">Browser Cache</p>
               <p className="text-[10px] text-zinc-400">Caches asset in user&apos;s browser memory for 24 hours.</p>
             </div>
 
-            <div className="p-3.5 rounded-xl bg-[#18181b] border border-blue-400/30 space-y-1.5">
+            <div className="p-3.5 rounded-xl bg-(--sd-surface-2) border border-blue-400/30 space-y-1.5">
               <span className="badge badge-xs badge-info font-bold">s-maxage=604800</span>
               <p className="text-zinc-200 font-bold text-xs">CDN Shared Cache</p>
               <p className="text-[10px] text-zinc-400">Overrides max-age specifically for public CDN Edge PoPs (7 days).</p>
             </div>
 
-            <div className="p-3.5 rounded-xl bg-[#18181b] border border-purple-400/30 space-y-1.5">
+            <div className="p-3.5 rounded-xl bg-(--sd-surface-2) border border-purple-400/30 space-y-1.5">
               <span className="badge badge-xs badge-secondary font-bold">stale-while-revalidate</span>
               <p className="text-zinc-200 font-bold text-xs">Instant Response</p>
               <p className="text-[10px] text-zinc-400">Serves stale copy instantly while fetching fresh update in background.</p>
@@ -255,13 +255,13 @@ export default function CdnVisual({ visualState, accentHex }: CdnVisualProps) {
 
       {/* ── MODE 3: ORIGIN SHIELD ─────────────────────────────────────────── */}
       {tabMode === "shield" && (
-        <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-2xl p-4 flex flex-col gap-4 font-mono text-xs shadow-xl">
+        <div className="z-10 w-full max-w-5xl bg-(--sd-surface) border border-white/10 rounded-2xl p-4 flex flex-col gap-4 font-mono text-xs shadow-xl">
           <div className="flex items-center justify-between border-b border-white/10 pb-2">
             <span className="font-bold text-amber-400">Origin Shield Architecture:</span>
             <span className="badge badge-xs badge-info">Collapsing Edge Stampedes</span>
           </div>
 
-          <div className="p-4 rounded-xl bg-[#18181b] border border-blue-400/20 space-y-2">
+          <div className="p-4 rounded-xl bg-(--sd-surface-2) border border-blue-400/20 space-y-2">
             <p className="text-zinc-300 leading-relaxed text-xs">
               When 200 global Edge PoPs experience a simultaneous cache miss (e.g. after a deploy), an <strong>Origin Shield</strong> acts as an intermediate centralized caching tier near the origin.
             </p>
@@ -275,8 +275,8 @@ export default function CdnVisual({ visualState, accentHex }: CdnVisualProps) {
       )}
 
       {/* ── BOTTOM QUICK DIFFERENCE BAR ────────────────────────────────────── */}
-      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-xl p-3 grid grid-cols-1 @3xl:grid-cols-2 gap-3 text-xs font-mono">
-        <div className="bg-[#18181b] border border-emerald-400/30 p-2.5 rounded-lg flex items-center gap-2.5">
+      <div className="z-10 w-full max-w-5xl bg-(--sd-surface) border border-white/10 rounded-xl p-3 grid grid-cols-1 @3xl:grid-cols-2 gap-3 text-xs font-mono">
+        <div className="bg-(--sd-surface-2) border border-emerald-400/30 p-2.5 rounded-lg flex items-center gap-2.5">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#34d399" strokeWidth="2">
             <circle cx="12" cy="12" r="10" />
             <polygon points="12 6 12 12 16 14" />
@@ -287,7 +287,7 @@ export default function CdnVisual({ visualState, accentHex }: CdnVisualProps) {
           </div>
         </div>
 
-        <div className="bg-[#18181b] border border-blue-400/30 p-2.5 rounded-lg flex items-center gap-2.5">
+        <div className="bg-(--sd-surface-2) border border-blue-400/30 p-2.5 rounded-lg flex items-center gap-2.5">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" strokeWidth="2">
             <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
           </svg>

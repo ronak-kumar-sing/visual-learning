@@ -48,7 +48,7 @@ export default function VerticalScalingLesson({
         <div className="space-y-3 text-xs text-zinc-300">
           <div>
             <p className="font-bold text-blue-400 mb-1 font-mono text-[11px]">
-              ⭐ Scale-Up Characteristics:
+              Scale-Up Characteristics:
             </p>
             <ul className="list-disc pl-4 space-y-1 text-zinc-400 text-[10px]">
               <li><strong>Zero Code Changes:</strong> Monolith continues to run seamlessly.</li>
@@ -58,9 +58,9 @@ export default function VerticalScalingLesson({
             </ul>
           </div>
 
-          <div className="bg-[#18181b] border border-blue-400/30 p-2.5 rounded-xl space-y-1">
+          <div className="bg-(--sd-surface-2) border border-blue-400/30 p-2.5 rounded-xl space-y-1">
             <p className="font-bold text-blue-400 text-[11px]">
-              📈 Cost Curve Reality:
+              Cost Curve Reality:
             </p>
             <p className="text-[10px] text-zinc-400 leading-relaxed font-mono">
               2 vCPU ➔ $20/mo<br/>
@@ -70,7 +70,7 @@ export default function VerticalScalingLesson({
           </div>
 
           <div className="bg-blue-400/10 border border-blue-400/30 p-2 rounded-xl text-[10px] text-blue-300 font-mono">
-            💡 <strong>Pro-Tip:</strong> Scale vertically until engineering costs exceed cloud costs, then pivot to horizontal scaling!
+            <strong>Tip:</strong> Scale vertically until engineering costs exceed cloud costs, then pivot to horizontal scaling!
           </div>
         </div>
       }

@@ -1,10 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import {
   QUEUE_COMPARISONS,
-  type QueueEngine,
   type MessageQueuesVisualState,
 } from "@/lib/system-design/lessons/reliability/message-queues";
 import { useStepState } from "@/hooks/useStepState";
@@ -16,11 +15,9 @@ interface MessageQueuesVisualProps {
 
 export default function MessageQueuesVisual({
   visualState,
-  accentHex,
 }: MessageQueuesVisualProps) {
   const reduced = useReducedMotion() ?? false;
   const [tabMode, setTabMode] = useStepState(visualState, (s) => s.view);
-  const [engine, setEngine] = useStepState(visualState, (s) => s.selectedEngine);
   const [queueCount, setQueueCount] = useStepState(visualState, (s) => s.queueDepth);
   const [processedCount, setProcessedCount] = useState<number>(142);
 
@@ -51,10 +48,10 @@ export default function MessageQueuesVisual({
       />
 
       {/* ── HEADER BANNER ─────────────────────────────────────────────────── */}
-      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-yellow-400/30 rounded-2xl px-5 py-2.5 flex flex-col @3xl:flex-row @3xl:flex-wrap items-center justify-between gap-3 shadow-xl">
+      <div className="z-10 w-full max-w-5xl bg-(--sd-surface) border border-yellow-400/30 rounded-2xl px-5 py-2.5 flex flex-col @3xl:flex-row @3xl:flex-wrap items-center justify-between gap-3 shadow-xl">
         <div>
-          <h2 className="text-base font-bold text-yellow-400 font-mono tracking-wide flex items-center gap-2">
-            <span>📨</span> Message Queues &amp; Asynchronous Decoupling
+          <h2 className="ls-visual-title">
+            Message Queues &amp; Asynchronous Decoupling
           </h2>
           <p className="text-xs text-zinc-400">
             Producer/Consumer · Backpressure Leveling · Kafka vs RabbitMQ · Dead Letter Queues
@@ -62,7 +59,7 @@ export default function MessageQueuesVisual({
         </div>
 
         {/* Mode Switcher */}
-        <div className="join flex-wrap justify-center max-w-full bg-[#18181b] border border-white/10 p-0.5 rounded-lg">
+        <div className="join flex-wrap justify-center max-w-full bg-(--sd-surface-2) border border-white/10 p-0.5 rounded-lg">
           <button
             className={`join-item btn btn-xs font-mono ${
               tabMode === "simulator"
@@ -98,7 +95,7 @@ export default function MessageQueuesVisual({
 
       {/* ── MODE 1: QUEUE SIMULATOR ───────────────────────────────────────── */}
       {tabMode === "simulator" && (
-        <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-2xl p-4 flex flex-col gap-4 shadow-xl font-mono text-xs">
+        <div className="z-10 w-full max-w-5xl bg-(--sd-surface) border border-white/10 rounded-2xl p-4 flex flex-col gap-4 shadow-xl font-mono text-xs">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-2">
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-zinc-300 font-bold">Interactive Stream Controls:</span>
@@ -124,9 +121,9 @@ export default function MessageQueuesVisual({
           </div>
 
           {/* 3 Main Nodes: Producer ➔ Queue Buffer ➔ Worker Pool */}
-          <div className="relative flex flex-col @3xl:flex-row items-center justify-between gap-6 p-4 bg-[#18181b] border border-white/10 rounded-xl">
+          <div className="relative flex flex-col @3xl:flex-row items-center justify-between gap-6 p-4 bg-(--sd-surface-2) border border-white/10 rounded-xl">
             {/* Producer Node */}
-            <div className="p-3.5 rounded-xl border border-white/10 bg-[#161616] flex flex-col items-center gap-1.5 min-w-[130px] text-center shadow">
+            <div className="p-3.5 rounded-xl border border-white/10 bg-(--sd-surface-2) flex flex-col items-center gap-1.5 min-w-[130px] text-center shadow">
               <svg width="36" height="30" viewBox="0 0 44 30" fill="none">
                 <rect x="2" y="2" width="40" height="26" rx="3" fill="#18181b" stroke="#facc15" strokeWidth="1.5" />
                 <circle cx="6" cy="6" r="1.5" fill="#ef4444" />
@@ -163,7 +160,7 @@ export default function MessageQueuesVisual({
                 scale: queueCount > 0 ? 1.05 : 1,
                 borderColor: queueCount > 0 ? "#facc15" : "rgba(255,255,255,0.1)",
               }}
-              className="p-4 rounded-2xl border bg-[#161616] flex flex-col items-center text-center gap-2 shadow-xl shadow-yellow-400/10 min-w-[170px]"
+              className="p-4 rounded-2xl border bg-(--sd-surface-2) flex flex-col items-center text-center gap-2 shadow-xl shadow-yellow-400/10 min-w-[170px]"
             >
               <svg width="36" height="36" viewBox="0 0 40 40" fill="none" stroke="#facc15" strokeWidth="2">
                 <rect x="6" y="8" width="28" height="24" rx="4" />
@@ -200,7 +197,7 @@ export default function MessageQueuesVisual({
             </div>
 
             {/* Consumer Worker Node */}
-            <div className="p-4 rounded-2xl border border-white/10 bg-[#161616] flex flex-col items-center text-center gap-2 shadow-xl min-w-[150px]">
+            <div className="p-4 rounded-2xl border border-white/10 bg-(--sd-surface-2) flex flex-col items-center text-center gap-2 shadow-xl min-w-[150px]">
               <svg width="36" height="36" viewBox="0 0 40 40" fill="none" stroke="#60a5fa" strokeWidth="2">
                 <rect x="6" y="6" width="28" height="28" rx="4" />
                 <circle cx="20" cy="20" r="6" />
@@ -217,7 +214,7 @@ export default function MessageQueuesVisual({
 
       {/* ── MODE 2: KAFKA VS RABBITMQ MATRIX ──────────────────────────────── */}
       {tabMode === "matrix" && (
-        <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-2xl p-4 overflow-x-auto shadow-xl font-mono text-xs">
+        <div className="z-10 w-full max-w-5xl bg-(--sd-surface) border border-white/10 rounded-2xl p-4 overflow-x-auto shadow-xl font-mono text-xs">
           <table className="table table-sm w-full">
             <thead>
               <tr className="border-b border-white/10 text-zinc-400 text-[11px]">
@@ -241,13 +238,13 @@ export default function MessageQueuesVisual({
 
       {/* ── MODE 3: DEAD LETTER QUEUE (DLQ) ───────────────────────────────── */}
       {tabMode === "dlq" && (
-        <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-2xl p-4 flex flex-col gap-4 font-mono text-xs shadow-xl">
+        <div className="z-10 w-full max-w-5xl bg-(--sd-surface) border border-white/10 rounded-2xl p-4 flex flex-col gap-4 font-mono text-xs shadow-xl">
           <div className="flex items-center justify-between border-b border-white/10 pb-2">
             <span className="font-bold text-yellow-400">Dead Letter Queue (DLQ) Poison Pill Isolation:</span>
             <span className="badge badge-xs badge-error text-white font-bold">Prevents Queue Freezes</span>
           </div>
 
-          <div className="p-4 rounded-xl bg-[#18181b] border border-red-500/30 space-y-2">
+          <div className="p-4 rounded-xl bg-(--sd-surface-2) border border-red-500/30 space-y-2">
             <p className="text-zinc-300 leading-relaxed text-xs">
               When a corrupted message repeatedly crashes consumer workers (a <strong>Poison Pill</strong>), an automatic retry policy diverts it after 3 failures into a dedicated <strong>Dead Letter Queue</strong>.
             </p>
@@ -262,8 +259,8 @@ export default function MessageQueuesVisual({
       )}
 
       {/* ── BOTTOM QUICK DIFFERENCE BAR ────────────────────────────────────── */}
-      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-xl p-3 grid grid-cols-1 @3xl:grid-cols-2 gap-3 text-xs font-mono">
-        <div className="bg-[#18181b] border border-yellow-400/30 p-2.5 rounded-lg flex items-center gap-2.5">
+      <div className="z-10 w-full max-w-5xl bg-(--sd-surface) border border-white/10 rounded-xl p-3 grid grid-cols-1 @3xl:grid-cols-2 gap-3 text-xs font-mono">
+        <div className="bg-(--sd-surface-2) border border-yellow-400/30 p-2.5 rounded-lg flex items-center gap-2.5">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#facc15" strokeWidth="2">
             <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
           </svg>
@@ -273,7 +270,7 @@ export default function MessageQueuesVisual({
           </div>
         </div>
 
-        <div className="bg-[#18181b] border border-blue-400/30 p-2.5 rounded-lg flex items-center gap-2.5">
+        <div className="bg-(--sd-surface-2) border border-blue-400/30 p-2.5 rounded-lg flex items-center gap-2.5">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" strokeWidth="2">
             <circle cx="12" cy="12" r="10" />
             <polyline points="12 6 12 12 16 14" />

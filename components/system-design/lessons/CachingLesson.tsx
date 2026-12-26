@@ -44,7 +44,7 @@ export default function CachingLesson({ topic, group, lesson }: CachingLessonPro
         <div className="space-y-3 text-xs text-zinc-300">
           <div>
             <p className="font-bold text-pink-400 mb-1 font-mono text-[11px]">
-              ⭐ Caching Essentials:
+              Caching Essentials:
             </p>
             <ul className="list-disc pl-4 space-y-1 text-zinc-400 text-[10px]">
               <li><strong>Sub-Millisecond Read:</strong> 0.5ms in-memory RAM lookup.</li>
@@ -53,9 +53,9 @@ export default function CachingLesson({ topic, group, lesson }: CachingLessonPro
             </ul>
           </div>
 
-          <div className="bg-[#18181b] border border-pink-400/30 p-2.5 rounded-xl space-y-1">
+          <div className="bg-(--sd-surface-2) border border-pink-400/30 p-2.5 rounded-xl space-y-1">
             <p className="font-bold text-pink-400 text-[11px]">
-              ⚡ Speed Multiplier:
+              Speed Multiplier:
             </p>
             <p className="text-[10px] text-zinc-400 leading-relaxed font-mono">
               Disk DB: <strong>15ms - 50ms</strong><br/>
@@ -64,7 +64,7 @@ export default function CachingLesson({ topic, group, lesson }: CachingLessonPro
           </div>
 
           <div className="bg-pink-400/10 border border-pink-400/30 p-2 rounded-xl text-[10px] text-pink-300 font-mono">
-            💡 <strong>Pro-Tip:</strong> Always set a TTL on every cache key to prevent permanent stale data in case invalidation drops!
+            <strong>Tip:</strong> Always set a TTL on every cache key to prevent permanent stale data in case invalidation drops!
           </div>
         </div>
       }

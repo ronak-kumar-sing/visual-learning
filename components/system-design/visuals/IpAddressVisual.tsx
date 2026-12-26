@@ -70,7 +70,6 @@ const DEVICES: DeviceNode[] = [
 
 export default function IpAddressVisual({
   visualState,
-  accentHex,
   onSelectDevice,
 }: IpAddressVisualProps) {
   const reduced = useReducedMotion() ?? false;
@@ -107,7 +106,7 @@ export default function IpAddressVisual({
       />
 
       {/* Top Bar — Subnet Mask Selector */}
-      <div className="z-10 flex flex-wrap items-center justify-between gap-2 w-full max-w-4xl bg-[#111111] border border-white/10 rounded-xl px-5 py-2.5 text-xs shadow-lg">
+      <div className="z-10 flex flex-wrap items-center justify-between gap-2 w-full max-w-4xl bg-(--sd-surface) border border-white/10 rounded-xl px-5 py-2.5 text-xs shadow-lg">
         <div className="flex flex-wrap items-center gap-3">
           <span className="font-mono text-zinc-400">Subnet Mask:</span>
           <div className="join">
@@ -148,14 +147,14 @@ export default function IpAddressVisual({
       <div className="relative flex-1 w-full max-w-5xl flex flex-col @3xl:flex-row items-center justify-center @3xl:justify-between gap-4 @3xl:gap-6 my-4 @3xl:px-4">
         {/* Local Network Container */}
         <div
-          className={`relative w-full @3xl:w-auto @3xl:flex-1 p-3 pt-5 @xl:p-5 rounded-2xl border transition-all duration-300 ${
+          className={`relative w-full @3xl:w-auto @3xl:flex-1 p-3 pt-5 @xl:p-5 rounded-2xl border transition-colors duration-300 ${
             activeSubnetMask === "/24"
               ? "bg-emerald-500/5 border-emerald-500/30"
               : "bg-blue-500/5 border-blue-500/30"
           }`}
         >
           {/* Subnet Label */}
-          <div className="absolute -top-3 left-4 px-2.5 py-0.5 rounded text-[10px] font-mono font-bold bg-[#111111] border border-white/10 text-zinc-300 shadow">
+          <div className="absolute -top-3 left-4 px-2.5 py-0.5 rounded text-[10px] font-mono font-bold bg-(--sd-surface) border border-white/10 text-zinc-300 shadow">
             {activeSubnetMask === "/24"
               ? "Local Subnet (192.168.1.0/24)"
               : "Expanded LAN (192.168.0.0/16)"}
@@ -172,10 +171,10 @@ export default function IpAddressVisual({
                   onClick={() => handleDeviceClick(device.id)}
                   onMouseEnter={() => setHoveredId(device.id)}
                   onMouseLeave={() => setHoveredId(null)}
-                  className={`relative flex flex-col items-center gap-2 p-2 @xl:p-3.5 rounded-xl border text-center transition-all ${
+                  className={`relative flex flex-col items-center gap-2 p-2 @xl:p-3.5 rounded-xl border text-center transition-colors ${
                     isSelected
                       ? "bg-amber-400/15 border-amber-400 shadow-xl shadow-amber-400/15 ring-2 ring-amber-400/30"
-                      : "bg-[#161616] border-white/10 hover:border-white/20"
+                      : "bg-(--sd-surface-2) border-white/10 hover:border-white/20"
                   }`}
                 >
                   <div className="w-10 h-10 rounded-xl flex items-center justify-center bg-zinc-800 text-xl border border-white/10">
@@ -214,10 +213,10 @@ export default function IpAddressVisual({
           onClick={() => handleDeviceClick("router")}
           onMouseEnter={() => setHoveredId("router")}
           onMouseLeave={() => setHoveredId(null)}
-          className={`z-10 flex flex-col items-center gap-2 p-4 rounded-2xl border text-center transition-all ${
+          className={`z-10 flex flex-col items-center gap-2 p-4 rounded-2xl border text-center transition-colors ${
             currentSelected === "router" || isNATActive
               ? "bg-amber-400/20 border-amber-400 shadow-2xl shadow-amber-400/25 ring-2 ring-amber-400/30"
-              : "bg-[#161616] border-white/10 hover:border-white/20"
+              : "bg-(--sd-surface-2) border-white/10 hover:border-white/20"
           }`}
         >
           <div className="w-12 h-12 rounded-xl flex items-center justify-center bg-amber-400/20 text-2xl border border-amber-400/40">
@@ -259,10 +258,10 @@ export default function IpAddressVisual({
               onClick={() => handleDeviceClick(device.id)}
               onMouseEnter={() => setHoveredId(device.id)}
               onMouseLeave={() => setHoveredId(null)}
-              className={`z-10 flex flex-col items-center gap-2 p-4 rounded-2xl border text-center transition-all ${
+              className={`z-10 flex flex-col items-center gap-2 p-4 rounded-2xl border text-center transition-colors ${
                 isSelected
                   ? "bg-blue-400/20 border-blue-400 shadow-2xl shadow-blue-400/25 ring-2 ring-blue-400/30"
-                  : "bg-[#161616] border-white/10 hover:border-white/20"
+                  : "bg-(--sd-surface-2) border-white/10 hover:border-white/20"
               }`}
             >
               <div className="w-12 h-12 rounded-xl flex items-center justify-center bg-blue-400/20 text-2xl border border-blue-400/40">
@@ -290,7 +289,7 @@ export default function IpAddressVisual({
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 10 }}
-            className="z-20 w-full max-w-2xl bg-[#121214] border border-amber-400/40 rounded-xl p-3.5 text-xs flex flex-col gap-1 shadow-2xl backdrop-blur-md"
+            className="z-20 w-full max-w-2xl bg-(--sd-surface) border border-amber-400/40 rounded-xl p-3.5 text-xs flex flex-col gap-1 shadow-2xl backdrop-blur-md"
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="font-bold text-amber-400 flex items-center gap-2">

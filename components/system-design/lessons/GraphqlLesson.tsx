@@ -44,24 +44,24 @@ export default function GraphqlLesson({ topic, group, lesson }: GraphqlLessonPro
         <div className="space-y-3 text-xs text-zinc-300">
           <div>
             <p className="font-bold text-fuchsia-400 mb-1 font-mono text-[11px]">
-              ⭐ Why GraphQL Was Created:
+              Why GraphQL Was Created:
             </p>
             <div className="space-y-1 text-[10px] text-zinc-400">
               <p>
-                🚨 <strong>Over-fetching in REST:</strong> Fixed endpoints return full bulky objects when you only need a single field.
+                <strong>Over-fetching in REST:</strong> Fixed endpoints return full bulky objects when you only need a single field.
               </p>
               <p>
-                🚨 <strong>Under-fetching in REST:</strong> Clients must fire multiple roundtrips to assemble related resources.
+                <strong>Under-fetching in REST:</strong> Clients must fire multiple roundtrips to assemble related resources.
               </p>
               <p>
-                🛡️ <strong>GraphQL Solution:</strong> Single roundtrip to <code className="text-fuchsia-300">POST /graphql</code> returning precisely the selected schema fields.
+                <strong>GraphQL Solution:</strong> Single roundtrip to <code className="text-fuchsia-300">POST /graphql</code> returning precisely the selected schema fields.
               </p>
             </div>
           </div>
 
-          <div className="bg-[#18181b] border border-fuchsia-400/30 p-2.5 rounded-xl space-y-1">
+          <div className="bg-(--sd-surface-2) border border-fuchsia-400/30 p-2.5 rounded-xl space-y-1">
             <p className="font-bold text-fuchsia-400 text-[11px]">
-              📋 The 3 Operations in GraphQL:
+              The 3 Operations in GraphQL:
             </p>
             <p className="text-[10px] text-zinc-400 leading-relaxed font-mono">
               1. <strong>Query:</strong> Read data (GET equivalent)<br/>
@@ -71,7 +71,7 @@ export default function GraphqlLesson({ topic, group, lesson }: GraphqlLessonPro
           </div>
 
           <div className="bg-fuchsia-400/10 border border-fuchsia-400/30 p-2 rounded-xl text-[10px] text-fuchsia-300 font-mono">
-            💡 <strong>Pro-Tip:</strong> Use DataLoader in production GraphQL servers to prevent the notorious N+1 database query waterfall!
+            <strong>Tip:</strong> Use DataLoader in production GraphQL servers to prevent the notorious N+1 database query waterfall!
           </div>
         </div>
       }

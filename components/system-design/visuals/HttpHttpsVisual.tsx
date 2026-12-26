@@ -4,7 +4,6 @@ import { useState } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import type {
   HttpHttpsVisualState,
-  HttpsPhase,
 } from "@/lib/system-design/lessons/web-apis/http-https";
 
 interface HttpHttpsVisualProps {
@@ -21,7 +20,7 @@ function WebBrowserCard({ active, secured }: { active?: boolean; secured?: boole
         borderColor: active ? (secured ? "#34d399" : "#f87171") : "rgba(255,255,255,0.1)",
       }}
       transition={{ duration: 0.3 }}
-      className={`p-3.5 rounded-xl border bg-[#161616] flex flex-col items-center gap-1.5 transition-all text-center min-w-[120px] ${
+      className={`p-3.5 rounded-xl border bg-(--sd-surface-2) flex flex-col items-center gap-1.5 transition-colors text-center min-w-[120px] ${
         active
           ? secured
             ? "shadow-lg shadow-emerald-400/20 ring-2 ring-emerald-400/30"
@@ -54,7 +53,7 @@ function WebServerCard({ active, secured }: { active?: boolean; secured?: boolea
         borderColor: active ? color : "rgba(255,255,255,0.1)",
       }}
       transition={{ duration: 0.3 }}
-      className={`p-3.5 rounded-xl border bg-[#161616] flex flex-col items-center gap-1.5 text-center min-w-[120px] transition-all ${
+      className={`p-3.5 rounded-xl border bg-(--sd-surface-2) flex flex-col items-center gap-1.5 text-center min-w-[120px] transition-colors ${
         active ? `shadow-lg shadow-${secured ? "emerald" : "red"}-400/20 ring-2 ring-${secured ? "emerald" : "red"}-400/30` : "hover:border-white/30"
       }`}
     >
@@ -92,7 +91,7 @@ function ThreatActorIcon({ type }: { type: "forgery" | "theft" | "eavesdrop" }) 
   );
 }
 
-export default function HttpHttpsVisual({ visualState, accentHex }: HttpHttpsVisualProps) {
+export default function HttpHttpsVisual({ visualState }: HttpHttpsVisualProps) {
   const reduced = useReducedMotion() ?? false;
   const [viewMode, setViewMode] = useState<"handshake" | "comparison">("handshake");
 
@@ -114,10 +113,10 @@ export default function HttpHttpsVisual({ visualState, accentHex }: HttpHttpsVis
       />
 
       {/* ── HEADER BANNER ─────────────────────────────────────────────────── */}
-      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-emerald-400/30 rounded-2xl px-5 py-2.5 flex flex-col @3xl:flex-row @3xl:flex-wrap items-center justify-between gap-3 shadow-xl">
+      <div className="z-10 w-full max-w-5xl bg-(--sd-surface) border border-emerald-400/30 rounded-2xl px-5 py-2.5 flex flex-col @3xl:flex-row @3xl:flex-wrap items-center justify-between gap-3 shadow-xl">
         <div>
-          <h2 className="text-base font-bold text-emerald-400 font-mono tracking-wide flex items-center gap-2">
-            <span>🔐</span> HTTP vs HTTPS &amp; Working of HTTPS (TLS Handshake)
+          <h2 className="ls-visual-title">
+            HTTP vs HTTPS &amp; Working of HTTPS (TLS Handshake)
           </h2>
           <p className="text-xs text-zinc-400">
             Plaintext vulnerability vs 4-Phase TLS Security Pipeline
@@ -125,7 +124,7 @@ export default function HttpHttpsVisual({ visualState, accentHex }: HttpHttpsVis
         </div>
 
         {/* View Mode Join Toggle */}
-        <div className="join flex-wrap justify-center max-w-full bg-[#18181b] border border-white/10 p-0.5 rounded-lg">
+        <div className="join flex-wrap justify-center max-w-full bg-(--sd-surface-2) border border-white/10 p-0.5 rounded-lg">
           <button
             className={`join-item btn btn-xs font-mono ${
               viewMode === "handshake"
@@ -151,7 +150,7 @@ export default function HttpHttpsVisual({ visualState, accentHex }: HttpHttpsVis
 
       {/* ── VIEW MODE 1: WORKING OF HTTPS (TLS HANDSHAKE PIPELINE) ───────── */}
       {viewMode === "handshake" && (
-        <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-2xl p-4 flex flex-col gap-4 shadow-xl">
+        <div className="z-10 w-full max-w-5xl bg-(--sd-surface) border border-white/10 rounded-2xl p-4 flex flex-col gap-4 shadow-xl">
           {/* Phase Indicators Bar */}
           <div className="grid grid-cols-2 @xl:grid-cols-4 gap-2">
             {[
@@ -164,10 +163,10 @@ export default function HttpHttpsVisual({ visualState, accentHex }: HttpHttpsVis
               return (
                 <div
                   key={p.id}
-                  className={`p-2 rounded-xl border text-center font-mono transition-all ${
+                  className={`p-2 rounded-xl border text-center font-mono transition-colors ${
                     isActive
                       ? "bg-emerald-500/15 border-emerald-400 text-emerald-300 ring-1 ring-emerald-400/30 shadow-lg shadow-emerald-400/10"
-                      : "bg-[#18181b] border-white/10 text-zinc-400"
+                      : "bg-(--sd-surface-2) border-white/10 text-zinc-400"
                   }`}
                 >
                   <p className="text-[11px] font-bold">{p.title}</p>
@@ -178,7 +177,7 @@ export default function HttpHttpsVisual({ visualState, accentHex }: HttpHttpsVis
           </div>
 
           {/* Center Stage Diagram: Client <---> Server with Animated Packets */}
-          <div className="relative flex flex-col @2xl:flex-row items-center justify-between gap-4 p-5 bg-[#18181b] border border-white/10 rounded-xl overflow-hidden">
+          <div className="relative flex flex-col @2xl:flex-row items-center justify-between gap-4 p-5 bg-(--sd-surface-2) border border-white/10 rounded-xl overflow-hidden">
             {/* Left: Client */}
             <WebBrowserCard active={true} secured={activePhase === "data-transmission"} />
 
@@ -326,7 +325,7 @@ export default function HttpHttpsVisual({ visualState, accentHex }: HttpHttpsVis
       {viewMode === "comparison" && (
         <div className="z-10 w-full max-w-5xl flex flex-col gap-4">
           {/* HTTP Row (Unencrypted - Not Secure) */}
-          <div className="bg-[#121214] border border-red-500/30 rounded-2xl p-4 flex flex-col gap-3 shadow-lg">
+          <div className="bg-(--sd-surface) border border-red-500/30 rounded-2xl p-4 flex flex-col gap-3 shadow-lg">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="px-3 py-1 rounded-md bg-red-500 text-white font-mono font-bold text-xs">
                 HTTP (Port 80)
@@ -339,7 +338,7 @@ export default function HttpHttpsVisual({ visualState, accentHex }: HttpHttpsVis
               </div>
             </div>
 
-            <div className="flex flex-col @2xl:flex-row items-center justify-between gap-4 p-3 bg-[#18181b] border border-red-500/20 rounded-xl">
+            <div className="flex flex-col @2xl:flex-row items-center justify-between gap-4 p-3 bg-(--sd-surface-2) border border-red-500/20 rounded-xl">
               <WebBrowserCard active={false} secured={false} />
               <div className="flex-1 flex flex-col items-center">
                 <span className="text-red-400 font-mono text-xs font-bold mb-1">
@@ -370,7 +369,7 @@ export default function HttpHttpsVisual({ visualState, accentHex }: HttpHttpsVis
           </div>
 
           {/* HTTPS Row (Encrypted - Secured) */}
-          <div className="bg-[#121214] border border-emerald-500/30 rounded-2xl p-4 flex flex-col gap-3 shadow-lg">
+          <div className="bg-(--sd-surface) border border-emerald-500/30 rounded-2xl p-4 flex flex-col gap-3 shadow-lg">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="px-3 py-1 rounded-md bg-emerald-500 text-black font-mono font-bold text-xs">
                 HTTPS (Port 443)
@@ -380,7 +379,7 @@ export default function HttpHttpsVisual({ visualState, accentHex }: HttpHttpsVis
               </span>
             </div>
 
-            <div className="flex flex-col @2xl:flex-row items-center justify-between gap-4 p-3 bg-[#18181b] border border-emerald-500/20 rounded-xl">
+            <div className="flex flex-col @2xl:flex-row items-center justify-between gap-4 p-3 bg-(--sd-surface-2) border border-emerald-500/20 rounded-xl">
               <WebBrowserCard active={true} secured={true} />
               <div className="flex-1 flex flex-col items-center">
                 <span className="text-emerald-400 font-mono text-xs font-bold mb-1">
@@ -413,12 +412,12 @@ export default function HttpHttpsVisual({ visualState, accentHex }: HttpHttpsVis
       )}
 
       {/* ── BOTTOM SUMMARY BAR ────────────────────────────────────────────── */}
-      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-xl p-3 grid grid-cols-1 @3xl:grid-cols-2 gap-3 text-xs font-mono">
-        <div className="bg-[#18181b] border border-red-500/30 p-2.5 rounded-lg">
+      <div className="z-10 w-full max-w-5xl bg-(--sd-surface) border border-white/10 rounded-xl p-3 grid grid-cols-1 @3xl:grid-cols-2 gap-3 text-xs font-mono">
+        <div className="bg-(--sd-surface-2) border border-red-500/30 p-2.5 rounded-lg">
           <p className="font-bold text-red-400">HTTP (Port 80):</p>
           <p className="text-zinc-300 text-[10px]">Plaintext transmission. Vulnerable to forgery, theft, and eavesdropping.</p>
         </div>
-        <div className="bg-[#18181b] border border-emerald-400/30 p-2.5 rounded-lg">
+        <div className="bg-(--sd-surface-2) border border-emerald-400/30 p-2.5 rounded-lg">
           <p className="font-bold text-emerald-400">HTTPS (Port 443):</p>
           <p className="text-zinc-300 text-[10px]">HTTP over TLS. Uses Asymmetric key exchange + Symmetric Session Key encryption.</p>
         </div>

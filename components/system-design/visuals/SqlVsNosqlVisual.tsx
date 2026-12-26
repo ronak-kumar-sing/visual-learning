@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import {
   SQL_VS_NOSQL_COMPARISON,
   type SqlVsNosqlVisualState,
@@ -16,9 +16,9 @@ interface SqlVsNosqlVisualProps {
 function SqlTableCard({ name, columns }: { name: string; columns: string[] }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 8 }}
+      initial={false}
       animate={{ opacity: 1, y: 0 }}
-      className="p-3.5 rounded-xl border bg-[#161616] border-blue-400/30 font-mono text-xs flex flex-col gap-2 min-w-[170px] shadow-lg shadow-blue-400/5"
+      className="p-3.5 rounded-xl border bg-(--sd-surface-2) border-blue-400/30 font-mono text-xs flex flex-col gap-2 min-w-[170px] shadow-lg shadow-blue-400/5"
     >
       <div className="flex items-center gap-2 border-b border-white/10 pb-1.5 text-blue-400 font-bold">
         <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="#60a5fa" strokeWidth="1.5">
@@ -32,7 +32,7 @@ function SqlTableCard({ name, columns }: { name: string; columns: string[] }) {
         {columns.map((col, idx) => (
           <div key={idx} className="flex items-center justify-between">
             <span className="text-zinc-200">{col}</span>
-            <span className="text-zinc-500">{idx === 0 ? "PK" : idx === 1 ? "FK" : "VAL"}</span>
+            <span className="text-zinc-400">{idx === 0 ? "PK" : idx === 1 ? "FK" : "VAL"}</span>
           </div>
         ))}
       </div>
@@ -43,9 +43,9 @@ function SqlTableCard({ name, columns }: { name: string; columns: string[] }) {
 function NoSqlDocCard({ collection, json }: { collection: string; json: string }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 8 }}
+      initial={false}
       animate={{ opacity: 1, y: 0 }}
-      className="p-3.5 rounded-xl border bg-[#161616] border-emerald-400/30 font-mono text-xs flex flex-col gap-2 min-w-[200px] shadow-lg shadow-emerald-400/5"
+      className="p-3.5 rounded-xl border bg-(--sd-surface-2) border-emerald-400/30 font-mono text-xs flex flex-col gap-2 min-w-[200px] shadow-lg shadow-emerald-400/5"
     >
       <div className="flex items-center gap-2 border-b border-white/10 pb-1.5 text-emerald-400 font-bold">
         <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="#34d399" strokeWidth="1.5">
@@ -54,7 +54,7 @@ function NoSqlDocCard({ collection, json }: { collection: string; json: string }
         </svg>
         <span>{collection}</span>
       </div>
-      <pre className="p-2 rounded bg-[#09090b] text-[10px] text-emerald-300 overflow-x-auto leading-relaxed border border-white/5">
+      <pre className="p-2 rounded bg-(--sd-code-bg) text-[10px] text-emerald-300 overflow-x-auto leading-relaxed border border-white/5">
         {json}
       </pre>
     </motion.div>
@@ -63,7 +63,6 @@ function NoSqlDocCard({ collection, json }: { collection: string; json: string }
 
 export default function SqlVsNosqlVisual({
   visualState,
-  accentHex,
 }: SqlVsNosqlVisualProps) {
   const reduced = useReducedMotion() ?? false;
   const [tabMode, setTabMode] = useStepState(visualState, (s): "sql" | "nosql" | "cap" | "matrix" => s.activeModel);
@@ -85,10 +84,10 @@ export default function SqlVsNosqlVisual({
       />
 
       {/* ── HEADER BANNER ─────────────────────────────────────────────────── */}
-      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-blue-400/30 rounded-2xl px-5 py-2.5 flex flex-col @3xl:flex-row @3xl:flex-wrap items-center justify-between gap-3 shadow-xl">
+      <div className="z-10 w-full max-w-5xl bg-(--sd-surface) border border-blue-400/30 rounded-2xl px-5 py-2.5 flex flex-col @3xl:flex-row @3xl:flex-wrap items-center justify-between gap-3 shadow-xl">
         <div>
-          <h2 className="text-base font-bold text-blue-400 font-mono tracking-wide flex items-center gap-2">
-            <span>⚖️</span> SQL (Relational) vs NoSQL (Non-Relational)
+          <h2 className="ls-visual-title">
+            SQL (Relational) vs NoSQL (Non-Relational)
           </h2>
           <p className="text-xs text-zinc-400">
             Structured Relational Tables &amp; ACID vs Flexible Distributed Documents &amp; BASE
@@ -96,7 +95,7 @@ export default function SqlVsNosqlVisual({
         </div>
 
         {/* Mode Switcher */}
-        <div className="join flex-wrap justify-center max-w-full bg-[#18181b] border border-white/10 p-0.5 rounded-lg">
+        <div className="join flex-wrap justify-center max-w-full bg-(--sd-surface-2) border border-white/10 p-0.5 rounded-lg">
           <button
             className={`join-item btn btn-xs font-mono ${
               tabMode === "sql"
@@ -142,13 +141,13 @@ export default function SqlVsNosqlVisual({
 
       {/* ── MODE 1: SQL RELATIONAL MODEL ──────────────────────────────────── */}
       {tabMode === "sql" && (
-        <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-2xl p-4 flex flex-col gap-4 shadow-xl">
+        <div className="z-10 w-full max-w-5xl bg-(--sd-surface) border border-white/10 rounded-2xl p-4 flex flex-col gap-4 shadow-xl">
           <div className="flex items-center justify-between border-b border-white/10 pb-2">
             <span className="badge badge-info font-mono font-bold">SQL Schema Architecture (PostgreSQL / MySQL)</span>
             <span className="text-blue-400 font-mono text-xs">Foreign Key Relational Joins · Strict ACID</span>
           </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-6 p-4 bg-[#18181b] border border-white/10 rounded-xl">
+          <div className="flex flex-wrap items-center justify-center gap-6 p-4 bg-(--sd-surface-2) border border-white/10 rounded-xl">
             <SqlTableCard
               name="Users Table"
               columns={["user_id: INT", "name: VARCHAR", "email: VARCHAR"]}
@@ -187,13 +186,13 @@ export default function SqlVsNosqlVisual({
 
       {/* ── MODE 2: NOSQL DOCUMENT MODEL ──────────────────────────────────── */}
       {tabMode === "nosql" && (
-        <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-2xl p-4 flex flex-col gap-4 shadow-xl">
+        <div className="z-10 w-full max-w-5xl bg-(--sd-surface) border border-white/10 rounded-2xl p-4 flex flex-col gap-4 shadow-xl">
           <div className="flex items-center justify-between border-b border-white/10 pb-2">
             <span className="badge badge-success font-mono font-bold text-black">NoSQL Document Architecture (MongoDB)</span>
             <span className="text-emerald-400 font-mono text-xs">Embedded JSON · Horizontal Sharding</span>
           </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-6 p-4 bg-[#18181b] border border-white/10 rounded-xl">
+          <div className="flex flex-wrap items-center justify-center gap-6 p-4 bg-(--sd-surface-2) border border-white/10 rounded-xl">
             <NoSqlDocCard
               collection="users.json (Embedded Document)"
               json={`{
@@ -215,7 +214,7 @@ export default function SqlVsNosqlVisual({
 
       {/* ── MODE 3: CAP THEOREM ───────────────────────────────────────────── */}
       {tabMode === "cap" && (
-        <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-2xl p-4 flex flex-col gap-4 shadow-xl font-mono text-xs">
+        <div className="z-10 w-full max-w-5xl bg-(--sd-surface) border border-white/10 rounded-2xl p-4 flex flex-col gap-4 shadow-xl font-mono text-xs">
           <div className="flex items-center justify-between border-b border-white/10 pb-2">
             <span className="badge badge-warning font-mono font-bold">CAP Theorem Guarantees</span>
             <span className="text-amber-400">Pick 2: Consistency, Availability, Partition Tolerance</span>
@@ -224,10 +223,10 @@ export default function SqlVsNosqlVisual({
           <div className="grid grid-cols-1 @3xl:grid-cols-3 gap-3">
             <button
               onClick={() => setCapFocus("cp")}
-              className={`p-3.5 rounded-xl border text-left space-y-1.5 transition-all ${
+              className={`p-3.5 rounded-xl border text-left space-y-1.5 transition-colors ${
                 capFocus === "cp"
                   ? "bg-amber-500/20 border-amber-400 text-amber-300 ring-2 ring-amber-400/30"
-                  : "bg-[#18181b] border-white/10 text-zinc-400"
+                  : "bg-(--sd-surface-2) border-white/10 text-zinc-400"
               }`}
             >
               <span className="badge badge-xs badge-warning font-bold">CP Systems</span>
@@ -239,10 +238,10 @@ export default function SqlVsNosqlVisual({
 
             <button
               onClick={() => setCapFocus("ap")}
-              className={`p-3.5 rounded-xl border text-left space-y-1.5 transition-all ${
+              className={`p-3.5 rounded-xl border text-left space-y-1.5 transition-colors ${
                 capFocus === "ap"
                   ? "bg-emerald-500/20 border-emerald-400 text-emerald-300 ring-2 ring-emerald-400/30"
-                  : "bg-[#18181b] border-white/10 text-zinc-400"
+                  : "bg-(--sd-surface-2) border-white/10 text-zinc-400"
               }`}
             >
               <span className="badge badge-xs badge-success font-bold">AP Systems</span>
@@ -254,10 +253,10 @@ export default function SqlVsNosqlVisual({
 
             <button
               onClick={() => setCapFocus("ca")}
-              className={`p-3.5 rounded-xl border text-left space-y-1.5 transition-all ${
+              className={`p-3.5 rounded-xl border text-left space-y-1.5 transition-colors ${
                 capFocus === "ca"
                   ? "bg-blue-500/20 border-blue-400 text-blue-300 ring-2 ring-blue-400/30"
-                  : "bg-[#18181b] border-white/10 text-zinc-400"
+                  : "bg-(--sd-surface-2) border-white/10 text-zinc-400"
               }`}
             >
               <span className="badge badge-xs badge-info font-bold">CA Systems</span>
@@ -272,7 +271,7 @@ export default function SqlVsNosqlVisual({
 
       {/* ── MODE 4: COMPARISON MATRIX ─────────────────────────────────────── */}
       {tabMode === "matrix" && (
-        <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-2xl p-4 overflow-x-auto shadow-xl font-mono text-xs">
+        <div className="z-10 w-full max-w-5xl bg-(--sd-surface) border border-white/10 rounded-2xl p-4 overflow-x-auto shadow-xl font-mono text-xs">
           <table className="table table-sm w-full">
             <thead>
               <tr className="border-b border-white/10 text-zinc-400 text-[11px]">
@@ -295,8 +294,8 @@ export default function SqlVsNosqlVisual({
       )}
 
       {/* ── BOTTOM QUICK DIFFERENCE BAR ────────────────────────────────────── */}
-      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-xl p-3 grid grid-cols-1 @3xl:grid-cols-2 gap-3 text-xs font-mono">
-        <div className="bg-[#18181b] border border-blue-400/30 p-2.5 rounded-lg flex items-center gap-2.5">
+      <div className="z-10 w-full max-w-5xl bg-(--sd-surface) border border-white/10 rounded-xl p-3 grid grid-cols-1 @3xl:grid-cols-2 gap-3 text-xs font-mono">
+        <div className="bg-(--sd-surface-2) border border-blue-400/30 p-2.5 rounded-lg flex items-center gap-2.5">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" strokeWidth="2">
             <rect x="3" y="3" width="18" height="18" rx="2" />
             <line x1="3" y1="9" x2="21" y2="9" />
@@ -307,7 +306,7 @@ export default function SqlVsNosqlVisual({
           </div>
         </div>
 
-        <div className="bg-[#18181b] border border-emerald-400/30 p-2.5 rounded-lg flex items-center gap-2.5">
+        <div className="bg-(--sd-surface-2) border border-emerald-400/30 p-2.5 rounded-lg flex items-center gap-2.5">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#34d399" strokeWidth="2">
             <circle cx="12" cy="12" r="9" />
             <path d="M12 8v8M8 12h8" />

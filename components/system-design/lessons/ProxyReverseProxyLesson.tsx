@@ -49,22 +49,22 @@ export default function ProxyReverseProxyLesson({
           {/* Quick Difference Summary */}
           <div>
             <p className="font-bold text-amber-400 mb-1 font-mono text-[11px]">
-              ⚡ Quick Difference Summary:
+              Quick Difference Summary:
             </p>
             <div className="space-y-1 font-mono text-[10px]">
-              <div className="bg-[#18181b] border border-amber-400/30 p-1.5 rounded flex items-center gap-2">
+              <div className="bg-(--sd-surface-2) border border-amber-400/30 p-1.5 rounded flex items-center gap-2">
                 <span>🛡️</span>
                 <div>
                   <strong className="text-amber-400">Reverse Proxy:</strong> Front door for servers
                 </div>
               </div>
-              <div className="bg-[#18181b] border border-teal-400/30 p-1.5 rounded flex items-center gap-2">
+              <div className="bg-(--sd-surface-2) border border-teal-400/30 p-1.5 rounded flex items-center gap-2">
                 <span>⚙️</span>
                 <div>
                   <strong className="text-teal-400">Gateway Proxy:</strong> Control layer for APIs
                 </div>
               </div>
-              <div className="bg-[#18181b] border border-blue-400/30 p-1.5 rounded flex items-center gap-2">
+              <div className="bg-(--sd-surface-2) border border-blue-400/30 p-1.5 rounded flex items-center gap-2">
                 <span>⚖️</span>
                 <div>
                   <strong className="text-blue-400">Load Balancer:</strong> Traffic distributor
@@ -74,9 +74,9 @@ export default function ProxyReverseProxyLesson({
           </div>
 
           {/* Key Use Case Highlights */}
-          <div className="bg-[#18181b] border border-white/10 p-2.5 rounded-xl space-y-1.5 text-[10px] leading-relaxed">
+          <div className="bg-(--sd-surface-2) border border-white/10 p-2.5 rounded-xl space-y-1.5 text-[10px] leading-relaxed">
             <p className="font-bold text-zinc-200 font-mono">
-              💡 Common Architectural Roles:
+              Common Architectural Roles:
             </p>
             <p className="text-zinc-400">
               • <strong>Reverse Proxy:</strong> SSL termination, static caching &amp; origin protection.

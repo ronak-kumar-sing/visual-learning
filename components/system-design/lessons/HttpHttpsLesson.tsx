@@ -51,13 +51,13 @@ export default function HttpHttpsLesson({
           </p>
           <ul className="list-disc pl-4 space-y-1 text-zinc-400">
             <li>
-              🚨 <strong>HTTP (Port 80):</strong> Plaintext transmission. Vulnerable to Message Forgery, Data Theft, and Eavesdropping.
+              <strong>HTTP (Port 80):</strong> Plaintext transmission. Vulnerable to Message Forgery, Data Theft, and Eavesdropping.
             </li>
             <li>
-              🛡️ <strong>HTTPS (Port 443):</strong> Secured via 4-Phase TLS Handshake (TCP Handshake ➔ Certificate Check ➔ Key Exchange ➔ Data Transmission).
+              <strong>HTTPS (Port 443):</strong> Secured via 4-Phase TLS Handshake (TCP Handshake ➔ Certificate Check ➔ Key Exchange ➔ Data Transmission).
             </li>
             <li>
-              🔑 <strong>Hybrid Encryption:</strong> Asymmetric encryption for key exchange + Symmetric Session Key for fast payload encryption.
+              <strong>Hybrid Encryption:</strong> Asymmetric encryption for key exchange + Symmetric Session Key for fast payload encryption.
             </li>
           </ul>
         </div>

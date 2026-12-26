@@ -1,8 +1,7 @@
 "use client";
 
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import {
-  SAMPLE_BTREE_NODES,
   type IndexingVisualState,
 } from "@/lib/system-design/lessons/db-internals/indexing";
 import { useStepState } from "@/hooks/useStepState";
@@ -14,9 +13,7 @@ interface IndexingVisualProps {
 
 export default function IndexingVisual({
   visualState,
-  accentHex,
 }: IndexingVisualProps) {
-  const reduced = useReducedMotion() ?? false;
   const [tabMode, setTabMode] = useStepState(visualState, (s): "btree" | "scan" | "hash-compare" => s.lookupMode === "full-scan" ? "scan" : "btree");
   const [selectedTarget, setSelectedTarget] = useStepState(visualState, (s) => s.targetId);
 
@@ -47,10 +44,10 @@ export default function IndexingVisual({
       />
 
       {/* ── HEADER BANNER ─────────────────────────────────────────────────── */}
-      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-orange-400/30 rounded-2xl px-5 py-2.5 flex flex-col @3xl:flex-row @3xl:flex-wrap items-center justify-between gap-3 shadow-xl">
+      <div className="z-10 w-full max-w-5xl bg-(--sd-surface) border border-orange-400/30 rounded-2xl px-5 py-2.5 flex flex-col @3xl:flex-row @3xl:flex-wrap items-center justify-between gap-3 shadow-xl">
         <div>
-          <h2 className="text-base font-bold text-orange-400 font-mono tracking-wide flex items-center gap-2">
-            <span>🌳</span> Database Indexing &amp; B-Tree Traversal
+          <h2 className="ls-visual-title">
+            Database Indexing &amp; B-Tree Traversal
           </h2>
           <p className="text-xs text-zinc-400">
             Trading write overhead for O(log n) search performance · B-Tree vs Hash Index
@@ -58,7 +55,7 @@ export default function IndexingVisual({
         </div>
 
         {/* Mode Switcher */}
-        <div className="join flex-wrap justify-center max-w-full bg-[#18181b] border border-white/10 p-0.5 rounded-lg">
+        <div className="join flex-wrap justify-center max-w-full bg-(--sd-surface-2) border border-white/10 p-0.5 rounded-lg">
           <button
             className={`join-item btn btn-xs font-mono ${
               tabMode === "btree"
@@ -94,7 +91,7 @@ export default function IndexingVisual({
 
       {/* ── MODE 1: B-TREE INDEX SEEK TRAVERSAL ───────────────────────────── */}
       {tabMode === "btree" && (
-        <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-2xl p-4 flex flex-col gap-4 shadow-xl">
+        <div className="z-10 w-full max-w-5xl bg-(--sd-surface) border border-white/10 rounded-2xl p-4 flex flex-col gap-4 shadow-xl">
           {/* Target Selector Buttons */}
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-2">
             <span className="font-mono text-xs text-zinc-300 font-bold">
@@ -105,7 +102,7 @@ export default function IndexingVisual({
                   : `SELECT * FROM users WHERE id = ${selectedTarget}`}
               </code>
             </span>
-            <div className="join flex-wrap justify-center max-w-full bg-[#18181b] border border-white/10 p-0.5 rounded-lg">
+            <div className="join flex-wrap justify-center max-w-full bg-(--sd-surface-2) border border-white/10 p-0.5 rounded-lg">
               {[20, 40, 70, 90].map((id) => (
                 <button
                   key={id}
@@ -123,14 +120,14 @@ export default function IndexingVisual({
           </div>
 
           {/* B-Tree Graph Stage */}
-          <div className="relative flex flex-col items-center gap-4 p-4 bg-[#18181b] border border-white/10 rounded-xl">
+          <div className="relative flex flex-col items-center gap-4 p-4 bg-(--sd-surface-2) border border-white/10 rounded-xl">
             {/* Level 1: Root Node */}
             <motion.div
               animate={{
                 scale: activePath.includes("root") ? 1.05 : 1,
                 borderColor: activePath.includes("root") ? "#fb923c" : "rgba(255,255,255,0.1)",
               }}
-              className="px-4 py-2 rounded-xl border bg-[#161616] font-mono text-xs flex items-center gap-2 shadow-lg"
+              className="px-4 py-2 rounded-xl border bg-(--sd-surface-2) font-mono text-xs flex items-center gap-2 shadow-lg"
             >
               <span className="text-zinc-400 text-[10px]">Root Page:</span>
               <span className="badge badge-xs badge-warning font-bold">[ 50 ]</span>
@@ -149,7 +146,7 @@ export default function IndexingVisual({
                   scale: activePath.includes("int-left") ? 1.05 : 1,
                   borderColor: activePath.includes("int-left") ? "#fb923c" : "rgba(255,255,255,0.1)",
                 }}
-                className="px-3.5 py-1.5 rounded-xl border bg-[#161616] font-mono text-xs flex items-center gap-2 shadow"
+                className="px-3.5 py-1.5 rounded-xl border bg-(--sd-surface-2) font-mono text-xs flex items-center gap-2 shadow"
               >
                 <span className="text-zinc-400 text-[10px]">Internal:</span>
                 <span className="badge badge-xs badge-info font-bold">[ &lt; 25 ]</span>
@@ -160,7 +157,7 @@ export default function IndexingVisual({
                   scale: activePath.includes("int-right") ? 1.05 : 1,
                   borderColor: activePath.includes("int-right") ? "#fb923c" : "rgba(255,255,255,0.1)",
                 }}
-                className="px-3.5 py-1.5 rounded-xl border bg-[#161616] font-mono text-xs flex items-center gap-2 shadow"
+                className="px-3.5 py-1.5 rounded-xl border bg-(--sd-surface-2) font-mono text-xs flex items-center gap-2 shadow"
               >
                 <span className="text-zinc-400 text-[10px]">Internal:</span>
                 <span className="badge badge-xs badge-info font-bold">[ &gt; 50, &lt; 75 ]</span>
@@ -183,8 +180,8 @@ export default function IndexingVisual({
                       scale: isActive ? 1.04 : 1,
                       borderColor: isActive ? "#34d399" : "rgba(255,255,255,0.1)",
                     }}
-                    className={`p-2.5 rounded-xl border bg-[#161616] font-mono text-xs flex flex-col gap-1 transition-all ${
-                      isActive ? "ring-2 ring-emerald-400/30 shadow-lg shadow-emerald-400/10" : "opacity-60"
+                    className={`p-2.5 rounded-xl border bg-(--sd-surface-2) font-mono text-xs flex flex-col gap-1 transition-colors ${
+                      isActive ? "ring-2 ring-emerald-400/30 shadow-lg shadow-emerald-400/10" : "opacity-95"
                     }`}
                   >
                     <div className="flex items-center justify-between">
@@ -198,7 +195,7 @@ export default function IndexingVisual({
             </div>
           </div>
 
-          <div className="p-2.5 rounded-xl bg-[#161616] border border-orange-400/20 font-mono text-xs flex items-center justify-between">
+          <div className="p-2.5 rounded-xl bg-(--sd-surface-2) border border-orange-400/20 font-mono text-xs flex items-center justify-between">
             <span className="text-zinc-400 text-[11px]">{isWrite ? "Extra Work on Every Write:" : "Pages Read in Tree Traversal:"}</span>
             <span className="text-emerald-400 font-bold text-xs bg-black/60 px-3 py-1 rounded border border-white/5">
               {isWrite ? "Leaf page split, tree rebalance and WAL append" : "3 Page Reads (0.8 ms) vs 1,000,000 in Full Scan!"}
@@ -209,18 +206,18 @@ export default function IndexingVisual({
 
       {/* ── MODE 2: FULL TABLE SCAN ───────────────────────────────────────── */}
       {tabMode === "scan" && (
-        <div className="z-10 w-full max-w-5xl bg-[#121214] border border-red-500/30 rounded-2xl p-4 flex flex-col gap-4 shadow-xl font-mono text-xs">
+        <div className="z-10 w-full max-w-5xl bg-(--sd-surface) border border-red-500/30 rounded-2xl p-4 flex flex-col gap-4 shadow-xl font-mono text-xs">
           <div className="flex items-center justify-between border-b border-white/10 pb-2">
             <span className="badge badge-error font-bold text-white">Full Table Scan (Sequential O(N) I/O)</span>
             <span className="text-red-400">Scanning 1,000,000 disk pages sequentially</span>
           </div>
 
-          <div className="p-4 rounded-xl bg-[#18181b] border border-red-500/20 space-y-3">
+          <div className="p-4 rounded-xl bg-(--sd-surface-2) border border-red-500/20 space-y-3">
             <div className="flex items-center justify-between text-[11px]">
               <span className="text-zinc-300">Disk I/O Head Travel Progress:</span>
               <span className="text-red-400 font-bold">100% Scan (450 ms)</span>
             </div>
-            <div className="w-full h-3 rounded-full bg-[#09090b] border border-white/5 overflow-hidden p-0.5">
+            <div className="w-full h-3 rounded-full bg-(--sd-code-bg) border border-white/5 overflow-hidden p-0.5">
               <motion.div
                 initial={{ width: 0 }}
                 animate={{ width: "100%" }}
@@ -238,7 +235,7 @@ export default function IndexingVisual({
       {/* ── MODE 3: B-TREE VS HASH INDEX ──────────────────────────────────── */}
       {tabMode === "hash-compare" && (
         <div className="z-10 w-full max-w-5xl grid grid-cols-1 @3xl:grid-cols-2 gap-4 font-mono text-xs">
-          <div className="bg-[#121214] border border-orange-400/30 rounded-2xl p-4 space-y-3 shadow-lg">
+          <div className="bg-(--sd-surface) border border-orange-400/30 rounded-2xl p-4 space-y-3 shadow-lg">
             <span className="badge badge-warning font-bold">B-Tree Index (Default in RDBMS)</span>
             <div className="space-y-1.5 text-[11px] text-zinc-300">
               <p>⚡ <strong>Time Complexity:</strong> $O(\log N)$ logarithmic seek.</p>
@@ -247,7 +244,7 @@ export default function IndexingVisual({
             </div>
           </div>
 
-          <div className="bg-[#121214] border border-blue-400/30 rounded-2xl p-4 space-y-3 shadow-lg">
+          <div className="bg-(--sd-surface) border border-blue-400/30 rounded-2xl p-4 space-y-3 shadow-lg">
             <span className="badge badge-info font-bold">Hash Index (Exact Match)</span>
             <div className="space-y-1.5 text-[11px] text-zinc-300">
               <p>⚡ <strong>Time Complexity:</strong> $O(1)$ constant time lookup.</p>
@@ -259,8 +256,8 @@ export default function IndexingVisual({
       )}
 
       {/* ── BOTTOM QUICK DIFFERENCE BAR ────────────────────────────────────── */}
-      <div className="z-10 w-full max-w-5xl bg-[#121214] border border-white/10 rounded-xl p-3 grid grid-cols-1 @3xl:grid-cols-2 gap-3 text-xs font-mono">
-        <div className="bg-[#18181b] border border-orange-400/30 p-2.5 rounded-lg flex items-center gap-2.5">
+      <div className="z-10 w-full max-w-5xl bg-(--sd-surface) border border-white/10 rounded-xl p-3 grid grid-cols-1 @3xl:grid-cols-2 gap-3 text-xs font-mono">
+        <div className="bg-(--sd-surface-2) border border-orange-400/30 p-2.5 rounded-lg flex items-center gap-2.5">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fb923c" strokeWidth="2">
             <polygon points="12 2 2 22 22 22" />
           </svg>
@@ -270,7 +267,7 @@ export default function IndexingVisual({
           </div>
         </div>
 
-        <div className="bg-[#18181b] border border-red-400/30 p-2.5 rounded-lg flex items-center gap-2.5">
+        <div className="bg-(--sd-surface-2) border border-red-400/30 p-2.5 rounded-lg flex items-center gap-2.5">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f87171" strokeWidth="2">
             <path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
           </svg>
